@@ -15,3 +15,8 @@ Funcionalidades Principales:
 * Matrícula de Estudiantes: Maneja el proceso de inscripción de nuevos estudiantes y la actualización de información para los que ya están matriculados, asegurando una base de datos precisa y actualizada.
 
 * Cálculo de Año Escolar: Automatiza el cálculo del progreso y cumplimiento del año escolar, tomando en cuenta la asistencia, notas y otros factores clave para determinar si un estudiante ha completado con éxito su año académico.
+
+Integrantes:
+* David Malte - A00368867
+* Alejandro Muñoz
+* Santiago Castillo
