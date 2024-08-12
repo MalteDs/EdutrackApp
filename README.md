@@ -19,4 +19,4 @@ Funcionalidades Principales:
 Integrantes:
 * David Malte - A00368867
 * Alejandro Muñoz
-* Santiago Castillo
+* Santiago Castillo - A00395559
