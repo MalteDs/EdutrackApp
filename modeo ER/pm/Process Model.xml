@@ -1,0 +1,7 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<ProcessModel class="oracle.dbtools.crest.model.design.process.ProcessModel" name="Process Model" id="059061EF-2C59-BD85-1D02-975B6247679C">
+<createdBy>User</createdBy>
+<createdTime>2024-08-13 01:11:06 UTC</createdTime>
+<ownerDesignName>modeo ER</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+</ProcessModel>

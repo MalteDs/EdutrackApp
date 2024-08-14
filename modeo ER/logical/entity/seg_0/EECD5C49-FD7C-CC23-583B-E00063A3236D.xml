@@ -1,0 +1,94 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="EECD5C49-FD7C-CC23-583B-E00063A3236D" name="INSTITUCIÓN">
+<createdBy>User</createdBy>
+<createdTime>2024-08-14 16:53:46 UTC</createdTime>
+<ownerDesignName>modeo ER</ownerDesignName>
+<engineerTo>
+<item key="B029E17B-20B2-EEC6-16D2-ED1457212929" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id" id="157330C8-C7DF-FEAC-A0B2-B1AAFC466BBA">
+<createdBy>User</createdBy>
+<createdTime>2024-08-14 16:54:04 UTC</createdTime>
+<ownerDesignName>modeo ER</ownerDesignName>
+<engineerTo>
+<item key="B029E17B-20B2-EEC6-16D2-ED1457212929" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="nombre" id="A2FB8552-ECCA-97BD-70D5-CBA5369BE7DF">
+<createdBy>User</createdBy>
+<createdTime>2024-08-14 16:54:08 UTC</createdTime>
+<ownerDesignName>modeo ER</ownerDesignName>
+<engineerTo>
+<item key="B029E17B-20B2-EEC6-16D2-ED1457212929" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="correo" id="55ED197E-A7DE-7712-72FA-77652CE72A0D">
+<createdBy>User</createdBy>
+<createdTime>2024-08-14 16:54:15 UTC</createdTime>
+<ownerDesignName>modeo ER</ownerDesignName>
+<engineerTo>
+<item key="B029E17B-20B2-EEC6-16D2-ED1457212929" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="contraseña" id="A40A5A22-3296-C9E6-8014-9E98865E0999">
+<createdBy>User</createdBy>
+<createdTime>2024-08-14 16:54:19 UTC</createdTime>
+<ownerDesignName>modeo ER</ownerDesignName>
+<engineerTo>
+<item key="B029E17B-20B2-EEC6-16D2-ED1457212929" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="dirección" id="EB18DCA5-B8A1-9023-F612-EF56306CB71C">
+<createdBy>User</createdBy>
+<createdTime>2024-08-14 16:54:35 UTC</createdTime>
+<ownerDesignName>modeo ER</ownerDesignName>
+<engineerTo>
+<item key="B029E17B-20B2-EEC6-16D2-ED1457212929" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="nit" id="84DCE472-0624-B8FC-467A-AD9984B9406D">
+<createdBy>User</createdBy>
+<createdTime>2024-08-14 16:54:41 UTC</createdTime>
+<ownerDesignName>modeo ER</ownerDesignName>
+<engineerTo>
+<item key="B029E17B-20B2-EEC6-16D2-ED1457212929" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="B5575089-DB32-E2C5-A5CB-48F4D972BCA5" name="INSTITUCIÓN PK">
+<createdBy>User</createdBy>
+<createdTime>2024-08-14 16:54:07 UTC</createdTime>
+<ownerDesignName>modeo ER</ownerDesignName>
+<engineerTo>
+<item key="B029E17B-20B2-EEC6-16D2-ED1457212929" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>157330C8-C7DF-FEAC-A0B2-B1AAFC466BBA</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>
