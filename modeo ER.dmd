@@ -1,8 +1,0 @@
-<?xml version = '1.0' encoding = 'UTF-8'?>
-<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="modeo ER" id="3598C4DB-274E-4335-079C-BF11129C6051" version="3.5">
-<createdBy>User</createdBy>
-<createdTime>2024-08-13 01:11:06 UTC</createdTime>
-<ownerDesignName>modeo ER</ownerDesignName>
-<capitalNames>false</capitalNames>
-<designId>3598C4DB-274E-4335-079C-BF11129C6051</designId>
-</OSDM_Design>

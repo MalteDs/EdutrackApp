@@ -1,7 +1,0 @@
-<?xml version = '1.0' encoding = 'UTF-8'?>
-<LogicalDesign class="oracle.dbtools.crest.model.design.logical.LogicalDesign" name="Logical" id="26966838-D496-3F8B-0B14-F47AD2492755" mainViewID="8E29A0B3-1A4E-F62F-213D-A2E490CFBFAF">
-<createdBy>User</createdBy>
-<createdTime>2024-08-13 01:11:06 UTC</createdTime>
-<ownerDesignName>modeo ER</ownerDesignName>
-<shouldBeOpen>false</shouldBeOpen>
-</LogicalDesign>

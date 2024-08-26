@@ -1,0 +1,13 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="mer" id="B260551A-FB63-2107-2BD3-D8027F84A445" version="3.5">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:12:32 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>B260551A-FB63-2107-2BD3-D8027F84A445</designId>
+<usedDesignStorageDescriptors>
+<designDescr class="oracle.dbtools.crest.model.design.Design$DesignStorageDesc" id="B260551A-FB63-2107-2BD3-D8027F84A445">
+<designStoragePath>C:\Users\alejo\Documents\SEMESTRE 6\COMPUNET_II\MER</designStoragePath>
+</designDescr>
+</usedDesignStorageDescriptors>
+</OSDM_Design>
