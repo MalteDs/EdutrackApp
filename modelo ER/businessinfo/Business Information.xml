@@ -1,7 +1,0 @@
-<?xml version = '1.0' encoding = 'UTF-8'?>
-<BusinessInfoDesign class="oracle.dbtools.crest.model.businessinfo.BusinessInfoDesign" name="Business Information" id="030B6135-05EB-3C13-1783-7EED6C824EDD">
-<createdBy>User</createdBy>
-<createdTime>2024-08-13 01:11:06 UTC</createdTime>
-<ownerDesignName>modeo ER</ownerDesignName>
-<shouldBeOpen>false</shouldBeOpen>
-</BusinessInfoDesign>

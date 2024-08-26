@@ -1,0 +1,94 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="B81B6280-3191-A96E-80D7-B30C8B5CA0E8" name="Teaching">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:40:04 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id" id="971C8986-8DA7-1061-98EB-BD2678C676E0">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:40:16 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="name" id="EAAFC001-6DE6-0446-D471-6AFCFB5BD99F">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:40:34 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="email" id="9742EAA7-33E2-D75E-24AD-C60E9A802E47">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:40:46 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="phone_number" id="C11AE1DC-C30E-2913-9826-98E89AF897D1">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:41:07 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="password" id="14BE5B01-83EA-B841-7303-470E82EC57A6">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:41:28 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="6F067B64-86B3-4538-D6A6-9EAA5D0ED4EE" name="Teaching PK">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:40:24 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>971C8986-8DA7-1061-98EB-BD2678C676E0</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

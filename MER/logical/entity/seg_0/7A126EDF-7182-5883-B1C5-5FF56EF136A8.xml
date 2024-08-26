@@ -1,0 +1,113 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="7A126EDF-7182-5883-B1C5-5FF56EF136A8" name="Classes">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:25:01 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id" id="CD6ACE87-3D24-7B00-CE55-A862D90A59E0">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:26:19 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="start_time" id="40E98673-98DE-8771-E709-78A57837C74C">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:26:43 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="end_time" id="127D1DE4-FED8-F66B-99A3-10C082A1C5EF">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:27:16 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="classroom" id="60CBEA9F-D387-6DED-E97A-3C33F024B80F">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:28:16 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="days" id="9FE564F2-C7A0-3F95-5C6C-E2FD7605535E">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:28:35 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id1" id="4A1A0CF9-97F1-E453-D807-82B2C40723C1">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:48:19 UTC</createdTime>
+<generatorID>E66CEB42-32D1-CEFD-EB8A-F96A3F93A288</generatorID>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<referedAttribute>9F0884E4-5C8C-6BDC-D30F-33CE5F68E185</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
+<dataTypeSize>10</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id2" id="83C23F76-D3BA-79F4-BDB8-8C6820C12C2C">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:48:57 UTC</createdTime>
+<generatorID>E14A6D7D-A8D8-EEB0-AE2D-1A5A2D4C64AF</generatorID>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<referedAttribute>994C0EDB-C7CB-DC71-3DC8-DC3F09252C33</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+</Entity>

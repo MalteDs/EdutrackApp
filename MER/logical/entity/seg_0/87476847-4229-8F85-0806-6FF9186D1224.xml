@@ -1,0 +1,118 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="87476847-4229-8F85-0806-6FF9186D1224" name="Institution">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:43:03 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id" id="176D8DB5-C0C7-A696-0F78-D68DE2F2A35D">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:43:58 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="name" id="D429990F-9F25-DD74-68AB-7C0AD1815567">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:44:07 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<use>0</use>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="email" id="1F879267-8467-981C-BCE8-E1F311406667">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:44:16 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="password" id="95574EAC-2DE2-DD72-F34A-F144467FAC9F">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:44:28 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="address" id="C91085C8-49F5-71EF-5C06-206059E81185">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:44:43 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="nit" id="359B389B-2322-D858-C0AA-76EF6941A69A">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:45:23 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id1" id="498F708B-DC68-BE32-19F2-376F3431271C">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:49:59 UTC</createdTime>
+<generatorID>CD908A9F-10A6-1BB6-465D-410790BDB735</generatorID>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<referedAttribute>971C8986-8DA7-1061-98EB-BD2678C676E0</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="BD1B33D7-0886-7DB6-3BB0-782C68412BF0" name="Institution PK">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-21 18:44:06 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="8FCE6407-2602-0705-7AE1-232B2ED7FC26" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>176D8DB5-C0C7-A696-0F78-D68DE2F2A35D</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>
