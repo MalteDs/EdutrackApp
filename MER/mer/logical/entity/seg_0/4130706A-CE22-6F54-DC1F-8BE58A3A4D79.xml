@@ -1,5 +1,5 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="4130706A-CE22-6F54-DC1F-8BE58A3A4D79" name="Student">
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="4130706A-CE22-6F54-DC1F-8BE58A3A4D79" name="User">
 <createdBy>alejo</createdBy>
 <createdTime>2024-08-27 00:28:30 UTC</createdTime>
 <ownerDesignName>mer</ownerDesignName>

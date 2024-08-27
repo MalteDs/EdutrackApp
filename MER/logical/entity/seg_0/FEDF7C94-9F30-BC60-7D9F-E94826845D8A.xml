@@ -1,0 +1,47 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="FEDF7C94-9F30-BC60-7D9F-E94826845D8A" name="permissions">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-27 00:34:40 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="9A0CD086-E382-9684-8722-3CC86293A003" value="true"/>
+<item key="3F7AAF1C-EF66-7680-069F-943ACD069880" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="description" id="94BDF57E-9C54-9EBD-414A-4EEA880ED580">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-27 00:35:47 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="9A0CD086-E382-9684-8722-3CC86293A003" value="true"/>
+<item key="3F7AAF1C-EF66-7680-069F-943ACD069880" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="name" id="18739509-74C7-3428-7081-849AEB9DF00B">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-27 00:37:22 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="9A0CD086-E382-9684-8722-3CC86293A003" value="true"/>
+<item key="3F7AAF1C-EF66-7680-069F-943ACD069880" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+</Entity>

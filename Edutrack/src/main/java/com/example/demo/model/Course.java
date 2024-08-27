@@ -1,39 +1,25 @@
 package com.example.demo.model;
 
-import java.io.Serializable;
-
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
 @Entity
 @Table(name = "course")
-public class Course implements Serializable{
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private String id;
-	
-	private String name;
-	private Integer capacity;
-	
-	public String getId() {
-		return id;
-	}
-	public void setId(String id) {
-		this.id = id;
-	}
-	public String getName() {
-		return name;
-	}
-	public void setName(String name) {
-		this.name = name;
-	}
-	public Integer getCapacity() {
-		return capacity;
-	}
-	public void setCapacity(Integer capacity) {
-		this.capacity = capacity;
-	}
-	
+public class Course {
+    @Id
+    @Column(name = "id", nullable = false, length = 10)
+    private String id;
+
+    @Column(name = "name", nullable = false, length = 25)
+    private String name;
+
+    @Column(name = "capacity", nullable = false)
+    private Integer capacity;
+
 }

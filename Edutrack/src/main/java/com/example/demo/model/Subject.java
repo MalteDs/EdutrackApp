@@ -1,61 +1,31 @@
 package com.example.demo.model;
 
-import java.io.Serializable;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import java.math.BigDecimal;
 
+@Getter
+@Setter
 @Entity
 @Table(name = "subject")
-public class Subject implements Serializable {
+public class Subject {
+    @Id
+    @Column(name = "id", nullable = false, length = 4000)
+    private String id;
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private String id;
-	
-	private String name;
-	private String description;
-	private double min_passing_grade;
-	private String grades_name;
-	private String teacher_id;
-	
-	public String getId() {
-		return id;
-	}
-	public void setId(String id) {
-		this.id = id;
-	}
-	public String getName() {
-		return name;
-	}
-	public void setName(String name) {
-		this.name = name;
-	}
-	public String getDescription() {
-		return description;
-	}
-	public void setDescription(String description) {
-		this.description = description;
-	}
-	public double getMin_passing_grade() {
-		return min_passing_grade;
-	}
-	public void setMin_passing_grade(double min_passing_grade) {
-		this.min_passing_grade = min_passing_grade;
-	}
-	public String getGrades_name() {
-		return grades_name;
-	}
-	public void setGrades_name(String grades_name) {
-		this.grades_name = grades_name;
-	}
-	public String getTeacher_id() {
-		return teacher_id;
-	}
-	public void setTeacher_id(String teacher_id) {
-		this.teacher_id = teacher_id;
-	}
+    @Column(name = "name", nullable = false, length = 4000)
+    private String name;
+
+    @Column(name = "description", nullable = false, length = 4000)
+    private String description;
+
+    @Column(name = "minimum_passing_grade")
+    private BigDecimal minimumPassingGrade;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "grades_name", nullable = false)
+    private Grade gradesName;
+
 }

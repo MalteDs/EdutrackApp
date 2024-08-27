@@ -90,23 +90,6 @@
 <logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
-<Attribute name="id1" id="769342C5-2B48-92AA-97D4-6DCE434A7BA1">
-<createdBy>alejo</createdBy>
-<createdTime>2024-08-27 00:28:30 UTC</createdTime>
-<generatorID>B2422FA6-B5C1-346B-920B-21FDAFB9E9BA</generatorID>
-<ownerDesignName>mer</ownerDesignName>
-<importedID>AF871277-AF24-3723-78C8-C64E20E224EC</importedID>
-<engineerTo>
-<item key="9A0CD086-E382-9684-8722-3CC86293A003" value="true"/>
-<item key="3F7AAF1C-EF66-7680-069F-943ACD069880" value="true"/>
-</engineerTo>
-<nullsAllowed>true</nullsAllowed>
-<referedAttribute>87849C6B-6F5C-9E68-D490-914EDC609186</referedAttribute>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
-</Attribute>
 </attributes>
 <identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
 <identifier id="F1026490-8F58-24F3-40F8-C5AE936032A0" name="Subject PK">
