@@ -1,0 +1,97 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="EE38D538-671D-DFDD-295E-DDFA58CDD7DC" name="Grades">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-27 00:28:30 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<importedID>E0D81665-7ACD-61FF-B899-AE556492546D</importedID>
+<engineerTo>
+<item key="9A0CD086-E382-9684-8722-3CC86293A003" value="true"/>
+<item key="3F7AAF1C-EF66-7680-069F-943ACD069880" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="name" id="014067F9-3962-F9CA-5E86-2765A19A2B1F">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-27 00:28:30 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<importedID>13C6CB32-192C-D7CB-DFE3-A5583391A77D</importedID>
+<engineerTo>
+<item key="9A0CD086-E382-9684-8722-3CC86293A003" value="true"/>
+<item key="3F7AAF1C-EF66-7680-069F-943ACD069880" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="final_grade" id="D052DF7F-A22F-AB91-59A2-9FCED34CA3F1">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-27 00:28:30 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<importedID>0B2B14CB-0093-FFFB-21B6-1B21179AA234</importedID>
+<engineerTo>
+<item key="9A0CD086-E382-9684-8722-3CC86293A003" value="true"/>
+<item key="3F7AAF1C-EF66-7680-069F-943ACD069880" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT020</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="observations" id="9217BEDB-5280-B8CA-3ECE-14F849C1AD87">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-27 00:28:30 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<importedID>2A4FAA9C-8025-843A-1B82-1B80853B92F2</importedID>
+<engineerTo>
+<item key="9A0CD086-E382-9684-8722-3CC86293A003" value="true"/>
+<item key="3F7AAF1C-EF66-7680-069F-943ACD069880" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="id1" id="CD80C6DA-4420-7FB8-2BE3-BE51173EFF11">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-27 00:29:49 UTC</createdTime>
+<generatorID>9C69C7EC-4DD6-1359-1D6E-16FA89BEBCDF</generatorID>
+<ownerDesignName>mer</ownerDesignName>
+<engineerTo>
+<item key="9A0CD086-E382-9684-8722-3CC86293A003" value="true"/>
+<item key="3F7AAF1C-EF66-7680-069F-943ACD069880" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<referedAttribute>44833624-103B-031E-DC96-1B1D6EACC4DC</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>A3A3C77D-0366-9768-FF89-1C25E56881C8</logicalDatatype>
+<dataTypeSize>10</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="9D5AF40D-1EDD-6C59-CB9E-B6683EEA6A5C" name="Grades PK">
+<createdBy>alejo</createdBy>
+<createdTime>2024-08-27 00:28:30 UTC</createdTime>
+<ownerDesignName>mer</ownerDesignName>
+<importedID>83EA853F-934D-0F17-390A-634036190150</importedID>
+<engineerTo>
+<item key="9A0CD086-E382-9684-8722-3CC86293A003" value="true"/>
+<item key="3F7AAF1C-EF66-7680-069F-943ACD069880" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>014067F9-3962-F9CA-5E86-2765A19A2B1F</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>
