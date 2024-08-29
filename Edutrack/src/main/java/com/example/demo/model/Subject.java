@@ -12,13 +12,13 @@ import java.math.BigDecimal;
 @Table(name = "subject")
 public class Subject {
     @Id
-    @Column(name = "id", nullable = false, length = 4000)
+    @Column(name = "id", nullable = false, length = Integer.MAX_VALUE)
     private String id;
 
-    @Column(name = "name", nullable = false, length = 4000)
+    @Column(name = "name", nullable = false, length = Integer.MAX_VALUE)
     private String name;
 
-    @Column(name = "description", nullable = false, length = 4000)
+    @Column(name = "description", nullable = false, length = Integer.MAX_VALUE)
     private String description;
 
     @Column(name = "minimum_passing_grade")

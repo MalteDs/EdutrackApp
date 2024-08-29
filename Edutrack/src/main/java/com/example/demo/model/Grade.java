@@ -12,13 +12,13 @@ import java.math.BigDecimal;
 @Table(name = "grades")
 public class Grade {
     @Id
-    @Column(name = "name", nullable = false, length = 4000)
+    @Column(name = "name", nullable = false, length = Integer.MAX_VALUE)
     private String name;
 
     @Column(name = "final_grade", nullable = false)
     private BigDecimal finalGrade;
 
-    @Column(name = "observations", length = 4000)
+    @Column(name = "observations", length = Integer.MAX_VALUE)
     private String observations;
 
     @ManyToOne(fetch = FetchType.LAZY)

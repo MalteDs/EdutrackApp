@@ -7,19 +7,19 @@ import lombok.Setter;
 @Getter
 @Setter
 @Entity
-@Table(name = "teacher")
-public class Teacher {
+@Table(name = "userrole")
+public class Userrole {
     @EmbeddedId
-    private TeacherId id;
+    private UserroleId id;
 
     @MapsId("userCourseId")
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_course_id", nullable = false)
     private User userCourse;
 
-    @MapsId("scheduleScheduleId")
+    @MapsId("roleRoleId")
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "schedule_schedule_id", nullable = false)
-    private Schedule scheduleSchedule;
+    @JoinColumn(name = "role_role_id", nullable = false)
+    private Role roleRole;
 
 }

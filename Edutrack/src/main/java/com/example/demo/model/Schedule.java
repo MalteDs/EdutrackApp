@@ -3,7 +3,6 @@ package com.example.demo.model;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.annotations.ColumnDefault;
 
 @Getter
 @Setter
@@ -11,24 +10,31 @@ import org.hibernate.annotations.ColumnDefault;
 @Table(name = "schedule")
 public class Schedule {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @ColumnDefault("nextval('schedule_schedule_id_seq'")
-    @Column(name = "schedule_id", nullable = false)
-    private Integer id;
+    @Column(name = "id", nullable = false, length = Integer.MAX_VALUE)
+    private String id;
 
-    @Column(name = "id", nullable = false, length = 4000)
-    private String id1;
-
-    @Column(name = "start_time", length = 4000)
+    @Column(name = "start_time", length = Integer.MAX_VALUE)
     private String startTime;
 
-    @Column(name = "end_time", length = 4000)
+    @Column(name = "end_time", length = Integer.MAX_VALUE)
     private String endTime;
 
-    @Column(name = "classroom", length = 4000)
+    @Column(name = "classroom", length = Integer.MAX_VALUE)
     private String classroom;
 
-    @Column(name = "days", length = 4000)
+    @Column(name = "days", length = Integer.MAX_VALUE)
     private String days;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "course_id", nullable = false)
+    private Course course;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "subject_id")
+    private Subject subject;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_course_id", nullable = false)
+    private User userCourse;
 
 }

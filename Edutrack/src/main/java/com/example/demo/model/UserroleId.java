@@ -12,8 +12,8 @@ import java.util.Objects;
 @Getter
 @Setter
 @Embeddable
-public class Relation12Id implements Serializable {
-    private static final long serialVersionUID = 7816342002201674669L;
+public class UserroleId implements Serializable {
+    private static final long serialVersionUID = 3095484627834070549L;
     @Column(name = "user_course_id", nullable = false, length = 10)
     private String userCourseId;
 
@@ -24,7 +24,7 @@ public class Relation12Id implements Serializable {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || Hibernate.getClass(this) != Hibernate.getClass(o)) return false;
-        Relation12Id entity = (Relation12Id) o;
+        UserroleId entity = (UserroleId) o;
         return Objects.equals(this.userCourseId, entity.userCourseId) &&
                 Objects.equals(this.roleRoleId, entity.roleRoleId);
     }

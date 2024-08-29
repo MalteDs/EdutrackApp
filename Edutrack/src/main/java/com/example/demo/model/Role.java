@@ -1,6 +1,9 @@
 package com.example.demo.model;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.ColumnDefault;
@@ -11,15 +14,14 @@ import org.hibernate.annotations.ColumnDefault;
 @Table(name = "role")
 public class Role {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @ColumnDefault("nextval('role_role_id_seq'")
     @Column(name = "role_id", nullable = false)
     private Integer id;
 
-    @Column(name = "name", nullable = false, length = 4000)
+    @Column(name = "name", nullable = false, length = Integer.MAX_VALUE)
     private String name;
 
-    @Column(name = "description", length = 4000)
+    @Column(name = "description", length = Integer.MAX_VALUE)
     private String description;
 
 }
