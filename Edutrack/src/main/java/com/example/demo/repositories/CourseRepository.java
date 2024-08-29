@@ -7,5 +7,5 @@ import com.example.demo.model.Course;
 
 @Repository
 public interface CourseRepository extends JpaRepository<Course, String> {
-
+	Course findByName(String name);
 }
