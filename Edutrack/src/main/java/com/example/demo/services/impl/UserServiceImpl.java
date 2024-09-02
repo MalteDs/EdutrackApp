@@ -28,5 +28,20 @@ public class UserServiceImpl implements UserService{
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'authenticateUser'");
     }
+
+	@Override
+	public void assignScheduleTeacher(String scheduleId) {
+		// TODO Auto-generated method stub
+	}
+
+	@Override
+	public void assignCourseStudent(String courseId) {
+		// TODO Auto-generated method stub
+	}
+
+	@Override
+	public void logout() {
+		// TODO Auto-generated method stub
+	}
     
 }
