@@ -1,5 +1,11 @@
 package com.example.demo.services.interfaces;
 
-public class PermissionService {
+import java.util.List;
+import com.example.demo.model.Permission;
 
+public interface PermissionService {
+
+	public List<Permission> showAllPermissions();
+	public void savePermission(Permission permission); 
+	public void deletePermission(Permission permission);
 }

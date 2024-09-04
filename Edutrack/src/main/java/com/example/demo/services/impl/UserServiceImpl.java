@@ -2,7 +2,10 @@ package com.example.demo.services.impl;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
+import com.example.demo.model.Course;
 import com.example.demo.model.User;
+import com.example.demo.repositories.CourseRepository;
+import com.example.demo.repositories.ScheduleRepository;
 import com.example.demo.repositories.UserRepository;
 import com.example.demo.services.interfaces.UserService;
 import org.springframework.stereotype.Service;
@@ -12,6 +15,12 @@ public class UserServiceImpl implements UserService{
 
     @Autowired
     private UserRepository userRepository;
+    
+    @Autowired
+    private CourseRepository courseRepo;
+    
+    @Autowired
+    private ScheduleRepository scheduleRepo;
 
     @Override
     public void saveUser(User user) {
@@ -30,13 +39,15 @@ public class UserServiceImpl implements UserService{
     }
 
 	@Override
-	public void assignScheduleTeacher(String scheduleId) {
-		// TODO Auto-generated method stub
+	public void assignScheduleTeacher(String name,String scheduleId) {
+		
 	}
 
 	@Override
-	public void assignCourseStudent(String courseId) {
-		// TODO Auto-generated method stub
+	public void assignCourseStudent(String name,String courseName) {
+		User usertemp=findByUsername(name);
+		Course course=courseRepo.findByName(courseName);
+		usertemp.setCourse(course);
 	}
 
 	@Override

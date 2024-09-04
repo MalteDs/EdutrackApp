@@ -31,4 +31,10 @@ public class User {
     @JoinColumn(name = "course_id", nullable = false)
     private Course course;
 
+	public void setCourse(Course course) {
+		this.course = course;
+	}
+    
+    
+
 }

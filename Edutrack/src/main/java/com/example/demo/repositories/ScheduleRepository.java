@@ -8,4 +8,5 @@ import com.example.demo.model.Schedule;
 @Repository
 public interface ScheduleRepository extends JpaRepository<Schedule, String>{
 
+	
 }
