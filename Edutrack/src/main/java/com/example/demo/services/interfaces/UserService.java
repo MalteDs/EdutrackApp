@@ -1,7 +1,11 @@
 package com.example.demo.services.interfaces;
 
 
+import java.util.List;
+
+import com.example.demo.model.Role;
 import com.example.demo.model.User;
+import com.example.demo.model.Userrole;
 
 public interface UserService {
     //Manage user
@@ -12,14 +16,14 @@ public interface UserService {
     
     
     //Manage sesion
-    public User authenticateUser(String username, String password);
+    public boolean authenticateUser(String username, String password);
     public void logout();
     
     //Manage Students
     public void assignCourseStudent(String name,String CourseName);
     
     //Manage User-Rol
-    public void assignRole(String username);
-    public void deleteRole(String username);
-    public User findByRole(String name);
+    public void assignRole(Userrole userRole);
+    public void deleteRole(Userrole userRole);
+    public List<User> findByRole(Role rolName);
 }

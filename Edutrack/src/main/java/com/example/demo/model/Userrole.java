@@ -22,4 +22,28 @@ public class Userrole {
     @JoinColumn(name = "role_role_id", nullable = false)
     private Role roleRole;
 
+	public UserroleId getId() {
+		return id;
+	}
+
+	public void setId(UserroleId id) {
+		this.id = id;
+	}
+
+	public User getUserCourse() {
+		return userCourse;
+	}
+
+	public void setUserCourse(User userCourse) {
+		this.userCourse = userCourse;
+	}
+
+	public Role getRoleRole() {
+		return roleRole;
+	}
+
+	public void setRoleRole(Role roleRole) {
+		this.roleRole = roleRole;
+	}
+
 }

@@ -1,9 +1,15 @@
 package com.example.demo.services.impl;
 
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.example.demo.model.Course;
+import com.example.demo.model.Role;
 import com.example.demo.model.User;
+import com.example.demo.model.Userrole;
 import com.example.demo.repositories.CourseRepository;
 import com.example.demo.repositories.ScheduleRepository;
 import com.example.demo.repositories.UserRepository;
@@ -22,10 +28,6 @@ public class UserServiceImpl implements UserService{
     
     @Autowired
     private CourseRepository courseRepo;
-    
-    @Autowired
-    private ScheduleRepository scheduleRepo;
-
     
     /*
 	 * Manage User
@@ -53,9 +55,17 @@ public class UserServiceImpl implements UserService{
 	 * Manage sesion
 	 */
     @Override
-    public User authenticateUser(String username, String password) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'authenticateUser'");
+    public boolean authenticateUser(String username, String password) {
+    	try {
+        	User authUser=findByUsername(username);
+        	if(authUser.getPassword().equals(password)) {
+        		return true;
+        	}
+    	}
+    	catch(Exception e){
+    		
+    	}
+    	return false;
     }
 	@Override
 	public void logout() {
@@ -76,16 +86,22 @@ public class UserServiceImpl implements UserService{
 	 * Manage User-Rol
 	 */
 	@Override
-	public void assignRole(String username) {
+	public void assignRole(Userrole userRole) {
+		userRoleRepository.save(userRole);
+	}
+	@Override
+	public void deleteRole(Userrole userRole) {
+		// TODO Auto-generated method stub
+		userRoleRepository.delete(userRole);
+	}
+	@Override
+	public List<User> findByRole(Role rolName) {
+		List<Userrole> userRolList = userRoleRepository.findByRoleRole(rolName);
+		List<User> userList = new ArrayList<User>();
 		
-	}
-	@Override
-	public void deleteRole(String username) {
-		// TODO Auto-generated method stub
-	}
-	@Override
-	public User findByRole(String name) {
-		// TODO Auto-generated method stub
-		return null;
+		for (Userrole userRol : userRolList) {
+			userList.add(userRol.getUserCourse());
+		}
+		return userList;
 	}
 }
