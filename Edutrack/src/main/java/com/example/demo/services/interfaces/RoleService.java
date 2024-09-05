@@ -8,4 +8,9 @@ public interface RoleService {
 	public Role findByName(String name);
 	public void saveRole(Role rol);
 	public void delete(Role rol);
+	
+	//managa permission
+	public void  addPermission(Rolepermission rolPer);
+	public List<Rolepermission>  searchRolebyPermission(Permission permissionsPermissions);
+	public List<Rolepermission>  findByRoleRole(Role roleRole);
 }

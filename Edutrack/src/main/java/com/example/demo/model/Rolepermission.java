@@ -22,4 +22,28 @@ public class Rolepermission {
     @JoinColumn(name = "permissions_permissions_id", nullable = false)
     private Permission permissionsPermissions;
 
+	public RolepermissionId getId() {
+		return id;
+	}
+
+	public void setId(RolepermissionId id) {
+		this.id = id;
+	}
+
+	public Role getRoleRole() {
+		return roleRole;
+	}
+
+	public void setRoleRole(Role roleRole) {
+		this.roleRole = roleRole;
+	}
+
+	public Permission getPermissionsPermissions() {
+		return permissionsPermissions;
+	}
+
+	public void setPermissionsPermissions(Permission permissionsPermissions) {
+		this.permissionsPermissions = permissionsPermissions;
+	}
+
 }
