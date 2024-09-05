@@ -4,11 +4,22 @@ package com.example.demo.services.interfaces;
 import com.example.demo.model.User;
 
 public interface UserService {
-    
-    public void saveUser(User user);
+    //Manage user
+    public void createUser(User user);
     public User findByUsername(String name);
+    public void UpdateUser(String username);
+    public void deleteUser(String username);
+    
+    
+    //Manage sesion
     public User authenticateUser(String username, String password);
-    public void assignScheduleTeacher(String name,String scheduleId);
-    public void assignCourseStudent(String name,String CourseName);
     public void logout();
+    
+    //Manage Students
+    public void assignCourseStudent(String name,String CourseName);
+    
+    //Manage User-Rol
+    public void assignRole(String username);
+    public void deleteRole(String username);
+    public User findByRole(String name);
 }

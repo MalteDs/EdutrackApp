@@ -23,6 +23,9 @@ public class User {
 
     @Column(name = "birthdate")
     private LocalDate birthdate;
+    
+    @Column(name = "username", length = Integer.MAX_VALUE)
+    private String username;
 
     @Column(name = "password", length = Integer.MAX_VALUE)
     private String password;
@@ -33,6 +36,58 @@ public class User {
 
 	public void setCourse(Course course) {
 		this.course = course;
+	}
+
+	public String getId() {
+		return id;
+	}
+
+	public void setId(String id) {
+		this.id = id;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public String getIdentificationNumber() {
+		return identificationNumber;
+	}
+
+	public void setIdentificationNumber(String identificationNumber) {
+		this.identificationNumber = identificationNumber;
+	}
+
+	public LocalDate getBirthdate() {
+		return birthdate;
+	}
+
+	public void setBirthdate(LocalDate birthdate) {
+		this.birthdate = birthdate;
+	}
+
+	public String getUsername() {
+		return username;
+	}
+
+	public void setUsername(String username) {
+		this.username = username;
+	}
+
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
+	public Course getCourse() {
+		return course;
 	}
     
     
