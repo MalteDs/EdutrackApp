@@ -4,9 +4,10 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.annotations.ColumnDefault;
 
 @Getter
 @Setter
@@ -14,7 +15,7 @@ import org.hibernate.annotations.ColumnDefault;
 @Table(name = "permissions")
 public class Permission {
     @Id
-    @ColumnDefault("nextval('permissions_permissions_id_seq'")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "permissions_id", nullable = false)
     private Integer id;
 
