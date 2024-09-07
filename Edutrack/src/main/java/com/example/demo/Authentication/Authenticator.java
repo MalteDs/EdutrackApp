@@ -10,8 +10,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import com.example.demo.services.interfaces.AuthenticationService;
-import com.example.demo.model.User;
-import com.example.demo.repositories.AuthenticationRepository; 
 
 @Component
 public class Authenticator implements CommandLineRunner {
@@ -20,46 +18,38 @@ public class Authenticator implements CommandLineRunner {
 
     @Autowired
     private AuthenticationService authenticationService;
+
     @Autowired
     private PasswordEncoder passwordEncoder;
-    
-    @Autowired
-    private AuthenticationRepository authenticationRepository;
-
-    public boolean authenticate(String username, String password) {
-        User user = authenticationRepository.findByUsername(username);
-        if (user != null) {
-            return passwordEncoder.matches(password, user.getPassword());
-        }
-        return false;
-    }
 
     @Override
     public void run(String... args) throws Exception {
-        try (Scanner scanner = new Scanner(System.in)) {
-            logger.info("Register a new user");
-            logger.info("Username: ");
-            String username = scanner.nextLine();
-            logger.info("Password: ");
-            String password = scanner.nextLine();
+        Scanner scanner = new Scanner(System.in);
+        logger.info("Register a new user");
 
-            authenticationService.registerUser(username, password);
-            logger.info("User registered successfully!");
-
-            logger.info("Login");
-            logger.info("Username: ");
-            String loginUsername = scanner.nextLine();
-            logger.info("Password: ");
-            String loginPassword = scanner.nextLine();
-
-            User user = authenticationService.authenticateUser(loginUsername, loginPassword);
-            if (user != null) {
-                logger.info("Login successful!");
-            } else {
-                logger.info("Login failed!");
-            }
-        } catch (Exception e) {
-            logger.error("An error occurred: ", e);
+        System.out.print("Username: ");
+        String username = null;
+        if (scanner.hasNextLine()) {
+            username = scanner.nextLine();
+        } else {
+            logger.error("No input found for username.");
+            return;
         }
+
+        System.out.print("Password: ");
+        String password = null;
+        if (scanner.hasNextLine()) {
+            password = scanner.nextLine();
+        } else {
+            logger.error("No input found for password.");
+            return;
+        }
+
+        // Codificar la contraseña
+        String encodedPassword = passwordEncoder.encode(password);
+
+        // Registrar el usuario
+        authenticationService.registerUser(username, encodedPassword);
+        logger.info("User registered successfully");
     }
 }

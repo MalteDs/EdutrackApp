@@ -23,7 +23,7 @@ public class GradeServiceImpl implements GradeService{
 	@Override
 	public BigDecimal findGradeByStudent(String name) {
 		
-		return gradeRepository.findGradeByStudent(name);
+		return gradeRepository.findGradeByUser_Id(name);
 	}
 
 }
