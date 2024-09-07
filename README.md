@@ -14,6 +14,55 @@ Funcionalidades Principales:
   
 * Cálculo de Año Escolar: Automatiza el cálculo del progreso y cumplimiento del año escolar, tomando en cuenta la asistencia, notas y otros factores clave para determinar si un estudiante ha completado con éxito su año académico (Opcional).
 
+## Instrucciones para ejecutar el proyecto
+
+### Requisitos previos
+1. **Instalar PostgreSQL**: Asegúrate de que PostgreSQL esté instalado en el nuevo PC.
+
+### Crear la base de datos
+1. Abre una terminal y conéctate a PostgreSQL como superusuario (por ejemplo, `postgres`):
+
+    ```sh
+    psql -U postgres
+    ```
+
+2. Ejecuta el siguiente comando SQL para crear la base de datos:
+
+    ```sql
+    CREATE DATABASE edutrack;
+    ```
+
+### Configurar la aplicación
+1. Asegúrate de que el archivo `application.properties` en tu proyecto tenga la configuración correcta para la base de datos, utilizando el superusuario y su contraseña. Por defecto, el usuario y la contraseña son `postgres` y `postgres`, pero pueden ser distintos según la configuración de tu PostgreSQL:
+
+    ```java-properties
+    spring.datasource.url=jdbc:postgresql://localhost:5432/edutrack
+    spring.datasource.username=postgres
+    spring.datasource.password=postgres
+    spring.datasource.driverClassName=org.postgresql.Driver
+
+    # Configuración de JPA e Hibernate
+    spring.jpa.hibernate.ddl-auto=create
+    spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+    spring.jpa.show-sql=true
+    spring.jpa.properties.hibernate.globally_quoted_identifiers=true
+    ```
+
+### Ejecutar la aplicación
+1. Para ejecutar la aplicación, puedes usar el siguiente comando en la terminal:
+
+    ```sh
+    ./gradlew bootRun
+    ```
+
+### Ejecutar los tests
+1. Para ejecutar los tests, utiliza el siguiente comando en la terminal:
+
+    ```sh
+    ./gradlew test
+    ```
+
+
 Integrantes:
 * David Malte - A00368867
 * Alejandro Muñoz - A00395672
