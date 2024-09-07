@@ -7,5 +7,5 @@ import java.util.List;
 
 
 public interface PermissionRepository extends JpaRepository<Permission, Integer> {
-	Permission findfindByName(String name);
+	Permission findByName(String name);
 }
