@@ -18,10 +18,10 @@ public class AuthenticationServiceImpl implements AuthenticationService {
 
     @Override
     public void registerUser(String username, String password) {
-        if (username == null || username.isEmpty()) {
+        if (username == null || username.trim().isEmpty()) {
             throw new IllegalArgumentException("Username cannot be null or empty");
         }
-        if (password == null || password.isEmpty()) {
+        if (password == null || password.trim().isEmpty()) {
             throw new IllegalArgumentException("Password cannot be null or empty");
         }
         if (authenticationRepository.findByUsername(username) != null) {
