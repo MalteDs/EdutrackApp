@@ -3058,6 +3058,7 @@ alter table if exists "userrole" add constraint "FKik7ioctyxhcniv39yopc957lr" fo
 org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "user" no encontrada
 Table "user" not found; SQL statement:
 alter table if exists "userrole" add constraint "FKkg1mv9hhsmoodo2j5ryicolk7" foreign key ("user_course_id") references "user" [42102-224]
+<<<<<<< HEAD
 
 2024-09-06 00:02:56.454214-05:00 jdbc[3]: exception
 org.h2.jdbc.JdbcSQLFeatureNotSupportedException: Caracteristica no soportada: "Index on column: ""id"" CHARACTER LARGE OBJECT NOT NULL"
@@ -3983,3 +3984,5 @@ alter table if exists "userrole" add constraint "FKik7ioctyxhcniv39yopc957lr" fo
 org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "user" no encontrada
 Table "user" not found; SQL statement:
 alter table if exists "userrole" add constraint "FKkg1mv9hhsmoodo2j5ryicolk7" foreign key ("user_course_id") references "user" [42102-224]
+=======
+>>>>>>> main
