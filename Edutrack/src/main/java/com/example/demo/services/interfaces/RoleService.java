@@ -11,6 +11,6 @@ public interface RoleService {
 	
 	//managa permission
 	public void  addPermission(Rolepermission rolPer);
-	public List<Rolepermission>  searchRolebyPermission(Permission permissionsPermissions);
-	public List<Rolepermission>  findByRoleRole(Role roleRole);
+	public List<Rolepermission>  searchRolebyPermission(Permission permission);
+	public List<Rolepermission>  findByRole(Role role);
 }

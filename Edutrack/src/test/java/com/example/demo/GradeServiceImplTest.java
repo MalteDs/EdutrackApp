@@ -42,14 +42,16 @@ public class GradeServiceImplTest {
     }
 
     @Test
+    public void testFindGradeByUserId() {
+        when(gradeRepository.findGradeByUser_Id("John Doe")).thenReturn(new BigDecimal(9));
+        BigDecimal grade = gradeService.findGradeByUserId("John Doe");
+        assertEquals(new BigDecimal(9), grade);
+    }
+
+    @Test
     public void testFindGradeByStudent() {
-        // Simular el valor de retorno de la búsqueda
-        when(gradeRepository.findGradeByStudent("John Doe")).thenReturn(new BigDecimal(9));
-
-        // Llamar al método del servicio
+        when(gradeRepository.findGradeByUser_Id("John Doe")).thenReturn(new BigDecimal(9));
         BigDecimal grade = gradeService.findGradeByStudent("John Doe");
-
-        // Verificar que el resultado sea el esperado
         assertEquals(new BigDecimal(9), grade);
     }
 }

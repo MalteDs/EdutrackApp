@@ -23,7 +23,7 @@ public class Grade {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_course_id")
-    private User userCourse;
+    private User user;
 
 	public String getName() {
 		return name;
@@ -49,12 +49,12 @@ public class Grade {
 		this.observations = observations;
 	}
 
-	public User getUserCourse() {
-		return userCourse;
+	public User getUser() {
+		return user;
 	}
 
-	public void setUserCourse(User userCourse) {
-		this.userCourse = userCourse;
+	public void setUser(User userCourse) {
+		this.user = user;
 	}
 
 }

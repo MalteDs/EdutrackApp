@@ -8,6 +8,6 @@ import org.springframework.stereotype.Repository;
 import com.example.demo.model.Grade;
 
 @Repository
-public interface GradeRepository extends JpaRepository<Grade, String>{
-	BigDecimal findGradeByStudent(String name);
+public interface GradeRepository extends JpaRepository<Grade, String> {
+    BigDecimal findGradeByUser_Id(String userId);
 }

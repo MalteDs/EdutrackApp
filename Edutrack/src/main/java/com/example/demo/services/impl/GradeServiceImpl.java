@@ -21,9 +21,13 @@ public class GradeServiceImpl implements GradeService{
 	}
 
 	@Override
-	public BigDecimal findGradeByStudent(String name) {
-		
-		return gradeRepository.findGradeByStudent(name);
-	}
+    public BigDecimal findGradeByUserId(String userId) {
+        return gradeRepository.findGradeByUser_Id(userId);
+    }
+
+    @Override
+    public BigDecimal findGradeByStudent(String studentName) {
+        return gradeRepository.findGradeByUser_Id(studentName);
+    }
 
 }
