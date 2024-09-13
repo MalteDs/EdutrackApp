@@ -16,7 +16,7 @@ public interface UserService {
     
     
     //Manage sesion
-    public boolean authenticateUser(String username, String password);
+    public User authenticateUser(String username, String password);
     public void logout();
     
     //Manage Students

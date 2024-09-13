@@ -1,4 +1,4 @@
-package com.example.demo.config;
+package com.example.demo.configs;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -6,12 +6,16 @@ import org.springframework.security.config.annotation.authentication.builders.Au
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.web.SecurityFilterChain;
+
+import com.example.demo.repositories.CourseRepository;
+import com.example.demo.services.interfaces.UserService;
+
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Configuration
 @EnableWebSecurity
-public class SecurityConfig {
+public class ApplicationConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -35,4 +39,16 @@ public class SecurityConfig {
             .password(passwordEncoder().encode("password"))
             .roles("USER");
     }
+
+    /* @Bean
+    public BookRepository bookRepository(){
+        return new BookRepository();
+    }
+
+    @Bean
+    public BookService bookService() {
+        return new BookService(bookRepository());
+    }*/
+
 }
+

@@ -4,6 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.example.demo.model.Course;
 import com.example.demo.model.Role;
@@ -16,7 +20,7 @@ import com.example.demo.services.interfaces.UserService;
 import org.springframework.stereotype.Service;
 
 @Service
-public class UserServiceImpl implements UserService{
+public class UserServiceImpl implements UserService, UserDetailsService{
 
     @Autowired
     private UserRepository userRepository;
@@ -32,8 +36,24 @@ public class UserServiceImpl implements UserService{
 	 */
     @Override
     public void createUser(User user) {
-        userRepository.save(user);
+    	boolean isValid=registerUser(user.getUsername(),user.getPassword());
+    	if (isValid) {
+    		userRepository.save(user);
+    	} 
     }
+    private boolean registerUser(String username, String password) {
+        if (username == null || username.trim().isEmpty()) {
+            return false;
+        }
+        if (password == null || password.trim().isEmpty()) {
+        	return false;
+        }
+        if (userRepository.findByUsername(username) != null) {
+        	return false;
+        }
+        return true;
+    }
+    
     @Override
     public User findByUsername(String username) {
         return userRepository.findByUsername(username);
@@ -52,18 +72,13 @@ public class UserServiceImpl implements UserService{
 	/*
 	 * Manage sesion
 	 */
-    @Override
-    public boolean authenticateUser(String username, String password) {
-    	try {
-        	User authUser=findByUsername(username);
-        	if(authUser.getPassword().equals(password)) {
-        		return true;
-        	}
-    	}
-    	catch(Exception e){
-    		
-    	}
-    	return false;
+	@Override
+    public User authenticateUser(String username, String password) {
+        User user = userRepository.findByUsername(username);
+        if (user != null && passwordEncoder.matches(password, user.getPassword())) {
+            return user;
+        }
+        return null;
     }
 	@Override
 	public void logout() {
@@ -102,4 +117,19 @@ public class UserServiceImpl implements UserService{
 		}
 		return userList;
 	}
+	
+	
+	 @Autowired
+	    private PasswordEncoder passwordEncoder;
+
+	@Override
+	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	   
+
+
+	    
 }
