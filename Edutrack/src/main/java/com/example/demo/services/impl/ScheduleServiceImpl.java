@@ -18,9 +18,4 @@ public class ScheduleServiceImpl implements ScheduleService{
 		// TODO Auto-generated method stub
 		return scheduleRepo.findAll();
 	}
-	
-	
-	
-	
-
 }
