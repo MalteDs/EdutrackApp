@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 import com.example.demo.model.Grade;
 
 public interface GradeService {
-	public void assignFinalGrade(Grade grade);
-	public BigDecimal findGradeByStudent(String name);
+	void assignFinalGrade(Grade grade);
+    BigDecimal findGradeByUserId(String userId);
+    BigDecimal findGradeByStudent(String studentName);
 }

@@ -6,6 +6,10 @@ import java.util.UUID;
 import java.time.LocalDate;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -34,9 +38,12 @@ public class UserServiceImpl implements UserService {
     private PasswordEncoder passwordEncoder; // Para la codificación de contraseñas
 
     /*
-     * Manejo de Usuario
-     */
-
+	 * Manage User
+	 */
+    @Override
+    public void createUser(User user) {
+        userRepository.save(user);
+    }
     @Override
     public User findByUsername(String username) {
         return userRepository.findByUsername(username);
