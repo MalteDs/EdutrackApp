@@ -41,10 +41,6 @@ public class UserServiceImpl implements UserService {
 	 * Manage User
 	 */
     @Override
-    public void createUser(User user) {
-        userRepository.save(user);
-    }
-    @Override
     public User findByUsername(String username) {
         return userRepository.findByUsername(username);
     }
@@ -185,27 +181,26 @@ public class UserServiceImpl implements UserService {
         }
     }
 
-    /*
-     * Manejo de Roles de Usuario
-     */
-    @Override
-    public void assignRole(Userrole userRole) {
-        userRoleRepository.save(userRole);
-    }
-
-    @Override
-    public void deleteRole(Userrole userRole) {
-        userRoleRepository.delete(userRole);
-    }
-
-    @Override
-    public List<User> findByRole(Role rolName) {
-        List<Userrole> userRolList = userRoleRepository.findByRoleRole(rolName);
-        List<User> userList = new ArrayList<>();
-
-        for (Userrole userRol : userRolList) {
-            userList.add(userRol.getUserCourse());
-        }
-        return userList;
-    }
+	/*
+	 * Manage User-Rol
+	 */
+	@Override
+	public void assignRole(Userrole userRole) {
+		userRoleRepository.save(userRole);
+	}
+	@Override
+	public void deleteRole(Userrole userRole) {
+		// TODO Auto-generated method stub
+		userRoleRepository.delete(userRole);
+	}
+	@Override
+	public List<User> findByRole(Role rolName) {
+		List<Userrole> userRolList = userRoleRepository.findByRoleRole(rolName);
+		List<User> userList = new ArrayList<User>();
+		
+		for (Userrole userRol : userRolList) {
+			userList.add(userRol.getUserCourse());
+		}
+		return userList;
+	}
 }
