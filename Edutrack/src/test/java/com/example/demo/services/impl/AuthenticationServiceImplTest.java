@@ -2,7 +2,6 @@ package com.example.demo.services.impl;
 
 import com.example.demo.model.User;
 import com.example.demo.repositories.AuthenticationRepository;
-import com.example.demo.services.interfaces.AuthenticationService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;

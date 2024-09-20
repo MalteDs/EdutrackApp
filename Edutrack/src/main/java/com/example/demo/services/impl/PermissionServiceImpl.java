@@ -15,7 +15,7 @@ public class PermissionServiceImpl implements PermissionService {
 	
 	@Override
 	public List<Permission> showAllPermissions() {
-		// TODO Auto-generated method stub
+
 		return permissionRepo.findAll();
 	}
 

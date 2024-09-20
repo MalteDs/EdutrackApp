@@ -24,32 +24,33 @@ public class Authenticator implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        Scanner scanner = new Scanner(System.in);
-        logger.info("Register a new user");
+        try (Scanner scanner = new Scanner(System.in)) {
+            logger.info("Register a new user");
 
-        System.out.print("Username: ");
-        String username = null;
-        if (scanner.hasNextLine()) {
-            username = scanner.nextLine();
-        } else {
-            logger.error("No input found for username.");
-            return;
+            System.out.print("Username: ");
+            String username = null;
+            if (scanner.hasNextLine()) {
+                username = scanner.nextLine();
+            } else {
+                logger.error("No input found for username.");
+                return;
+            }
+
+            System.out.print("Password: ");
+            String password = null;
+            if (scanner.hasNextLine()) {
+                password = scanner.nextLine();
+            } else {
+                logger.error("No input found for password.");
+                return;
+            }
+
+            // Codificar la contraseña
+            String encodedPassword = passwordEncoder.encode(password);
+
+            // Registrar el usuario
+            authenticationService.registerUser(username, encodedPassword);
         }
-
-        System.out.print("Password: ");
-        String password = null;
-        if (scanner.hasNextLine()) {
-            password = scanner.nextLine();
-        } else {
-            logger.error("No input found for password.");
-            return;
-        }
-
-        // Codificar la contraseña
-        String encodedPassword = passwordEncoder.encode(password);
-
-        // Registrar el usuario
-        authenticationService.registerUser(username, encodedPassword);
         logger.info("User registered successfully");
     }
 }

@@ -54,7 +54,7 @@ public class Grade {
 	}
 
 	public void setUser(User userCourse) {
-		this.user = user;
+		this.user = userCourse;
 	}
 
 }

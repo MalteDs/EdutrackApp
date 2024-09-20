@@ -15,7 +15,6 @@ public class ScheduleServiceImpl implements ScheduleService{
 	
 	@Override
 	public List<Schedule> showAllSchedules() {
-		// TODO Auto-generated method stub
 		return scheduleRepo.findAll();
 	}
 }

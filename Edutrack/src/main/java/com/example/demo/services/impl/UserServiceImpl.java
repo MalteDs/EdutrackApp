@@ -26,10 +26,7 @@ public class UserServiceImpl implements UserService{
     
     @Autowired
     private CourseRepository courseRepo;
-    
-    /*
-	 * Manage User
-	 */
+
     @Override
     public void createUser(User user) {
         userRepository.save(user);
@@ -41,12 +38,10 @@ public class UserServiceImpl implements UserService{
     }
 	@Override
 	public void UpdateUser(String username) {
-		// TODO Auto-generated method stub
 		
 	}
 	@Override
 	public void deleteUser(String username) {
-		// TODO Auto-generated method stub
 	}
 	
 	
@@ -68,7 +63,7 @@ public class UserServiceImpl implements UserService{
     }
 	@Override
 	public void logout() {
-		// TODO Auto-generated method stub
+	
 	}
 	
 	/*
@@ -90,7 +85,6 @@ public class UserServiceImpl implements UserService{
 	}
 	@Override
 	public void deleteRole(Userrole userRole) {
-		// TODO Auto-generated method stub
 		userRoleRepository.delete(userRole);
 	}
 	@Override
