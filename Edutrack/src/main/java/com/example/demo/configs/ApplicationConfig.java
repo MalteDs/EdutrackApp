@@ -36,7 +36,7 @@ public class ApplicationConfig {
     public void configure(AuthenticationManagerBuilder auth) throws Exception {
         auth.inMemoryAuthentication()
             .withUser("user")
-            .password(passwordEncoder().encode("password"))
+            .password(passwordEncoder().encode("12345"))
             .roles("USER");
     }
 

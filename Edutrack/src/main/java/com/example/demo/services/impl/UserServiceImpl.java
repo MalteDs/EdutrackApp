@@ -195,7 +195,7 @@ public class UserServiceImpl implements UserService {
 	}
 	@Override
 	public List<User> findByRole(Role rolName) {
-		List<Userrole> userRolList = userRoleRepository.findByRoleRole(rolName);
+		List<Userrole> userRolList = userRoleRepository.findByRole(rolName);
 		List<User> userList = new ArrayList<User>();
 		
 		for (Userrole userRol : userRolList) {

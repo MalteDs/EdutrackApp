@@ -17,8 +17,8 @@ public class UserroleId implements Serializable {
     @Column(name = "user_course_id", nullable = false, length = 10)
     private String userCourseId;
 
-    @Column(name = "role_role_id", nullable = false)
-    private Integer roleRoleId;
+    @Column(name = "role_id", nullable = false)
+    private Integer roleId;
 
     @Override
     public boolean equals(Object o) {
@@ -26,12 +26,12 @@ public class UserroleId implements Serializable {
         if (o == null || Hibernate.getClass(this) != Hibernate.getClass(o)) return false;
         UserroleId entity = (UserroleId) o;
         return Objects.equals(this.userCourseId, entity.userCourseId) &&
-                Objects.equals(this.roleRoleId, entity.roleRoleId);
+                Objects.equals(this.roleId, entity.roleId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(userCourseId, roleRoleId);
+        return Objects.hash(userCourseId, roleId);
     }
 
 }
