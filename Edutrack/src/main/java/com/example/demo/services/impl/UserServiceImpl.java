@@ -6,6 +6,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.example.demo.model.Course;
+import com.example.demo.exeptions.IllegalArgumentException;
 import com.example.demo.model.Role;
 import com.example.demo.model.User;
 import com.example.demo.model.Userrole;
@@ -36,12 +37,35 @@ public class UserServiceImpl implements UserService{
     public User findByUsername(String username) {
         return userRepository.findByUsername(username);
     }
+	
 	@Override
-	public void UpdateUser(String username) {
+	public void UpdateUser (String username, User updatedUser) {
+
+    User existingUser = findByUsername(username);
+		if (existingUser != null) {
+
+			existingUser.setName(updatedUser.getName());
+			existingUser.setId(updatedUser.getId());
+			existingUser.setCourse(updatedUser.getCourse());
+			existingUser.setIdentificationNumber(updatedUser.getIdentificationNumber());
+			existingUser.setBirthdate(updatedUser.getBirthdate());
+			existingUser.setGrades(updatedUser.getGrades());
+			existingUser.setPassword(updatedUser.getPassword());
+			existingUser.setUsername(updatedUser.getUsername());
+
+			userRepository.save(existingUser);
+		}else {
+			throw new IllegalArgumentException("Not found the user");
 		
+		}
 	}
+
 	@Override
 	public void deleteUser(String username) {
+		User user = findByUsername(username);
+		if (user != null) {
+			userRepository.deleteById(user.getId());
+		}
 	}
 	
 	
@@ -97,4 +121,6 @@ public class UserServiceImpl implements UserService{
 		}
 		return userList;
 	}
+
+
 }

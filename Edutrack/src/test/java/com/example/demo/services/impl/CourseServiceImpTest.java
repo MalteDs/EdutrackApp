@@ -13,7 +13,7 @@ import static org.mockito.Mockito.when;
 public class CourseServiceImpTest {
 
     @InjectMocks
-    private CourseServiceImp courseService;
+    private CourseServiceImpl courseService;
 
     @Mock
     private CourseRepository courseRepository;

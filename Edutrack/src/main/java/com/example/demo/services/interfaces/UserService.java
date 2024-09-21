@@ -11,7 +11,7 @@ public interface UserService {
     //Manage user
     public void createUser(User user);
     public User findByUsername(String name);
-    public void UpdateUser(String username);
+    public void UpdateUser(String username, User user);
     public void deleteUser(String username);
     
     

@@ -79,7 +79,7 @@ class UserServiceImplTest {
     @Test
     void updateUser_NotImplemented() {
         // Act
-        userService.UpdateUser("testuser");
+        userService.UpdateUser("testuser",new User());
 
         // No hay implementación todavía
     }
