@@ -13,8 +13,8 @@
         <p>Una plataforma para la gestión educativa.</p>
 
         <div class="actions">
-            <a th:href="@{/admin/users}" class="btn">Gestión de Usuarios</a>
-            <a th:href="@{/admin/roles}" class="btn">Gestión de Roles</a>
+            <a th:href="@{/admin/users}" class="btn" sec:authorize="isAuthenticated()">Gestión de Usuarios</a>
+            <a th:href="@{/admin/roles}" class="btn" sec:authorize="isAuthenticated()">Gestión de Roles</a>
         </div>
     </div>
 </body>

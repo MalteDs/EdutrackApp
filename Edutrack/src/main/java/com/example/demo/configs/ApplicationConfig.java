@@ -43,15 +43,25 @@ public class ApplicationConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            .csrf().disable() 
+            .csrf().disable() // Deshabilitamos CSRF para simplificar las pruebas
             .authorizeHttpRequests()
-                .requestMatchers("/", "/index.html", "/css/**", "/js/**", "/images/**").permitAll()
-                .anyRequest().authenticated()
+                .requestMatchers("/", "/index.html", "/css/**", "/js/**", "/images/**", "/login").permitAll()  // Permitimos el acceso a estas rutas sin autenticación
+                .requestMatchers("/admin/**").authenticated()  // Cualquier otra ruta bajo /admin requiere autenticación
+                .anyRequest().authenticated()  // El resto de las rutas también requieren autenticación
                 .and()
-            .formLogin().disable()
-            .httpBasic();
+            .formLogin()
+                .loginPage("/login")  // Página de login personalizada
+                .permitAll()  // Permitimos a cualquiera ver la página de login
+                .defaultSuccessUrl("/", true)  // Redirigimos al inicio después del login
+                .and()
+            .logout()
+                .logoutUrl("/logout")
+                .logoutSuccessUrl("/login?logout")  // Redirigir a la página de login después de cerrar sesión
+                .permitAll();
+
         return http.build();
     }
+
 
 
     /* @Bean
