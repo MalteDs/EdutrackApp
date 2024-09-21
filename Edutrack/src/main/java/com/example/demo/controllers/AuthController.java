@@ -6,15 +6,15 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class AuthController {
 
-    // Controlador para la página de inicio
-    @GetMapping("/")
-    public String index() {
-        return "index"; 
-    }
-
-    // Controlador para la página de login
+    // Página de inicio de sesión
     @GetMapping("/login")
     public String login() {
         return "auth/login"; 
+    }
+
+    // Página de registro de usuario
+    @GetMapping("/register")
+    public String register() {
+        return "auth/register"; 
     }
 }
