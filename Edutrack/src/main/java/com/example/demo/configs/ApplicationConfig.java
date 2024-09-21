@@ -17,16 +17,16 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 @EnableWebSecurity
 public class ApplicationConfig {
 
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http
-            .authorizeHttpRequests()
-                .anyRequest().authenticated()
-                .and()
-            .formLogin().disable()
-            .httpBasic();
-        return http.build();
-    }
+    // @Bean
+    // public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    //     http
+    //         .authorizeHttpRequests()
+    //             .anyRequest().authenticated()
+    //             .and()
+    //         .formLogin().disable()
+    //         .httpBasic();
+    //     return http.build();
+    // }
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -39,6 +39,20 @@ public class ApplicationConfig {
             .password(passwordEncoder().encode("12345"))
             .roles("USER");
     }
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http
+            .csrf().disable() 
+            .authorizeHttpRequests()
+                .requestMatchers("/", "/index.html", "/css/**", "/js/**", "/images/**").permitAll()
+                .anyRequest().authenticated()
+                .and()
+            .formLogin().disable()
+            .httpBasic();
+        return http.build();
+    }
+
 
     /* @Bean
     public BookRepository bookRepository(){
