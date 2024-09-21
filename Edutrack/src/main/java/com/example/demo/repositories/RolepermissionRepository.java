@@ -9,6 +9,6 @@ import com.example.demo.model.Permission;
 import com.example.demo.model.Role;
 
 public interface RolepermissionRepository extends JpaRepository<Rolepermission, RolepermissionId> {
-	List<Rolepermission> searchRolebyPermission(Permission permission);
+    List<Rolepermission> findByPermission(Permission permission); 
     List<Rolepermission> findByRole(Role role);
 }

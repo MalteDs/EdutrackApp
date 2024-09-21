@@ -13,6 +13,6 @@ import com.example.demo.model.User;
 
 public interface UserRoleRepository extends JpaRepository<Userrole, UserroleId> {
 	
-	List<Userrole> findByRoleRole(Role roleRole);
+	List<Userrole> findByRole(Role role);
 	List<Userrole> findByUserCourse(User userCourse);
 }

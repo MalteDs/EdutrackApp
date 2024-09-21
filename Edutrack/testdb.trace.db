@@ -3059,8 +3059,12 @@ org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "user" no encontrada
 Table "user" not found; SQL statement:
 alter table if exists "userrole" add constraint "FKkg1mv9hhsmoodo2j5ryicolk7" foreign key ("user_course_id") references "user" [42102-224]
 <<<<<<< HEAD
+2024-09-07 22:27:31.773049-05:00 jdbc[3]: exception
+=======
+<<<<<<< HEAD
 
 2024-09-06 00:02:56.454214-05:00 jdbc[3]: exception
+>>>>>>> 6251a7c0d8b4a48a02201c8180c15f090c9b77b1
 org.h2.jdbc.JdbcSQLFeatureNotSupportedException: Caracteristica no soportada: "Index on column: ""id"" CHARACTER LARGE OBJECT NOT NULL"
 Feature not supported: "Index on column: ""id"" CHARACTER LARGE OBJECT NOT NULL"; SQL statement:
 create table "user" ("id" clob not null, "birthdate" date, "identification_number" varchar(10), "name" clob, "password" clob, "username" clob, "course_id" varchar(10) not null, primary key ("id")) [50100-224]
@@ -3126,7 +3130,11 @@ create table "user" ("id" clob not null, "birthdate" date, "identification_numbe
 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
 	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
+<<<<<<< HEAD
+2024-09-07 22:27:31.792049-05:00 jdbc[3]: exception
+=======
 2024-09-06 00:02:56.494074-05:00 jdbc[3]: exception
+>>>>>>> 6251a7c0d8b4a48a02201c8180c15f090c9b77b1
 org.h2.jdbc.JdbcSQLFeatureNotSupportedException: Caracteristica no soportada: "Index on column: ""name"" CHARACTER LARGE OBJECT NOT NULL"
 Feature not supported: "Index on column: ""name"" CHARACTER LARGE OBJECT NOT NULL"; SQL statement:
 create table "grades" ("name" clob not null, "final_grade" numeric(38,2) not null, "observations" clob, "user_course_id" clob, primary key ("name")) [50100-224]
@@ -3192,6 +3200,17 @@ create table "grades" ("name" clob not null, "final_grade" numeric(38,2) not nul
 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
 	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
+<<<<<<< HEAD
+2024-09-07 22:27:31.799050-05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "create table ""permissions"" (""permissions_id"" integer default nextval('permissions_permissions_id_seq' [*]not null, ""description"" clob, ""name"" clob not null, primary key (""permissions_id""))"; se esperaba "AND, OR, ,, )"
+Syntax error in SQL statement "create table ""permissions"" (""permissions_id"" integer default nextval('permissions_permissions_id_seq' [*]not null, ""description"" clob, ""name"" clob not null, primary key (""permissions_id""))"; expected "AND, OR, ,, )"; SQL statement:
+create table "permissions" ("permissions_id" integer default nextval('permissions_permissions_id_seq' not null, "description" clob, "name" clob not null, primary key ("permissions_id")) [42001-224]
+2024-09-07 22:27:31.803051-05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "create table ""role"" (""role_id"" integer default nextval('role_role_id_seq' [*]not null, ""description"" clob, ""name"" clob not null, primary key (""role_id""))"; se esperaba "AND, OR, ,, )"
+Syntax error in SQL statement "create table ""role"" (""role_id"" integer default nextval('role_role_id_seq' [*]not null, ""description"" clob, ""name"" clob not null, primary key (""role_id""))"; expected "AND, OR, ,, )"; SQL statement:
+create table "role" ("role_id" integer default nextval('role_role_id_seq' not null, "description" clob, "name" clob not null, primary key ("role_id")) [42001-224]
+2024-09-07 22:27:31.807048-05:00 jdbc[3]: exception
+=======
 2024-09-06 00:02:56.510392-05:00 jdbc[3]: exception
 org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "create table ""permissions"" (""permissions_id"" integer default nextval('permissions_permissions_id_seq' [*]not null, ""description"" clob, ""name"" clob not null, primary key (""permissions_id""))"; se esperaba "AND, OR, ,, )"
 Syntax error in SQL statement "create table ""permissions"" (""permissions_id"" integer default nextval('permissions_permissions_id_seq' [*]not null, ""description"" clob, ""name"" clob not null, primary key (""permissions_id""))"; expected "AND, OR, ,, )"; SQL statement:
@@ -3201,6 +3220,7 @@ org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "cre
 Syntax error in SQL statement "create table ""role"" (""role_id"" integer default nextval('role_role_id_seq' [*]not null, ""description"" clob, ""name"" clob not null, primary key (""role_id""))"; expected "AND, OR, ,, )"; SQL statement:
 create table "role" ("role_id" integer default nextval('role_role_id_seq' not null, "description" clob, "name" clob not null, primary key ("role_id")) [42001-224]
 2024-09-06 00:02:56.539010-05:00 jdbc[3]: exception
+>>>>>>> 6251a7c0d8b4a48a02201c8180c15f090c9b77b1
 org.h2.jdbc.JdbcSQLFeatureNotSupportedException: Caracteristica no soportada: "Index on column: ""id"" CHARACTER LARGE OBJECT NOT NULL"
 Feature not supported: "Index on column: ""id"" CHARACTER LARGE OBJECT NOT NULL"; SQL statement:
 create table "schedule" ("id" clob not null, "classroom" clob, "days" clob, "end_time" clob, "start_time" clob, "course_id" varchar(10) not null, "subject_id" clob, "user_course_id" clob not null, primary key ("id")) [50100-224]
@@ -3266,7 +3286,11 @@ create table "schedule" ("id" clob not null, "classroom" clob, "days" clob, "end
 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
 	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
+<<<<<<< HEAD
+2024-09-07 22:27:31.815049-05:00 jdbc[3]: exception
+=======
 2024-09-06 00:02:56.555020-05:00 jdbc[3]: exception
+>>>>>>> 6251a7c0d8b4a48a02201c8180c15f090c9b77b1
 org.h2.jdbc.JdbcSQLFeatureNotSupportedException: Caracteristica no soportada: "Index on column: ""id"" CHARACTER LARGE OBJECT NOT NULL"
 Feature not supported: "Index on column: ""id"" CHARACTER LARGE OBJECT NOT NULL"; SQL statement:
 create table "subject" ("id" clob not null, "description" clob not null, "minimum_passing_grade" numeric(38,2), "name" clob not null, "grades_name" clob not null, primary key ("id")) [50100-224]
@@ -3332,6 +3356,24 @@ create table "subject" ("id" clob not null, "description" clob not null, "minimu
 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
 	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
+<<<<<<< HEAD
+2024-09-07 22:27:31.825064-05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "permissions" no encontrada
+Table "permissions" not found; SQL statement:
+alter table if exists "rolepermissions" add constraint "FKffmctrlwgg7v0508knwipuib9" foreign key ("permissions_permissions_id") references "permissions" [42102-224]
+2024-09-07 22:27:31.829087-05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "role" no encontrada
+Table "role" not found; SQL statement:
+alter table if exists "rolepermissions" add constraint "FK6mn4tg2fl047dywwuc9fp3g7w" foreign key ("role_role_id") references "role" [42102-224]
+2024-09-07 22:27:31.835591-05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "role" no encontrada
+Table "role" not found; SQL statement:
+alter table if exists "userrole" add constraint "FKik7ioctyxhcniv39yopc957lr" foreign key ("role_role_id") references "role" [42102-224]
+2024-09-07 22:27:31.839594-05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "user" no encontrada
+Table "user" not found; SQL statement:
+alter table if exists "userrole" add constraint "FKkg1mv9hhsmoodo2j5ryicolk7" foreign key ("user_course_id") references "user" [42102-224]
+=======
 2024-09-06 00:02:56.574068-05:00 jdbc[3]: exception
 org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "permissions" no encontrada
 Table "permissions" not found; SQL statement:
@@ -3986,3 +4028,4 @@ Table "user" not found; SQL statement:
 alter table if exists "userrole" add constraint "FKkg1mv9hhsmoodo2j5ryicolk7" foreign key ("user_course_id") references "user" [42102-224]
 =======
 >>>>>>> main
+>>>>>>> 6251a7c0d8b4a48a02201c8180c15f090c9b77b1

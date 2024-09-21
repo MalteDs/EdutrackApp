@@ -12,15 +12,16 @@ public class Rolepermission {
     @EmbeddedId
     private RolepermissionId id;
 
-    @MapsId("roleRoleId")
+    @MapsId("roleId")
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "role_role_id", nullable = false)
-    private Role roleRole;
+    @JoinColumn(name = "role_id", nullable = false)
+    private Role role;
 
-    @MapsId("permissionsPermissionsId")
+    @MapsId("permissionsId")
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "permissions_permissions_id", nullable = false)
-    private Permission permissionsPermissions;
+    @JoinColumn(name = "permissions_id", nullable = false)
+    private Permission permission;
+
 
 	public RolepermissionId getId() {
 		return id;
@@ -30,20 +31,20 @@ public class Rolepermission {
 		this.id = id;
 	}
 
-	public Role getRoleRole() {
-		return roleRole;
+	public Role getRole() {
+		return role;
 	}
 
-	public void setRoleRole(Role roleRole) {
-		this.roleRole = roleRole;
+	public void setRole(Role role) {
+		this.role = role;
 	}
 
-	public Permission getPermissionsPermissions() {
-		return permissionsPermissions;
+	public Permission getPermissions() {
+		return permission;
 	}
 
-	public void setPermissionsPermissions(Permission permissionsPermissions) {
-		this.permissionsPermissions = permissionsPermissions;
+	public void setPermissions(Permission permission) {
+		this.permission = permission;
 	}
 
 }

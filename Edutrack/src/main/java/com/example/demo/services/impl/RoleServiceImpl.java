@@ -49,7 +49,7 @@ public class RoleServiceImpl implements RoleService {
 
     @Override
     public List<Rolepermission> searchRolebyPermission(Permission permission) {
-        return rolPermissionRepo.searchRolebyPermission(permission);
+        return rolPermissionRepo.findByPermission(permission);
     }
 
     @Override
