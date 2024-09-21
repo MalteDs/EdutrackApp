@@ -55,8 +55,7 @@ public class UserServiceImpl implements UserService{
 
 			userRepository.save(existingUser);
 		}else {
-			throw new IllegalArgumentException("Not found the user");
-		
+			throw new IllegalArgumentException("Not found the user in the BD");
 		}
 	}
 
