@@ -1,7 +1,8 @@
-package com.example.demo.services.impl;
+package com.example.demo;
 
 import com.example.demo.model.Schedule;
 import com.example.demo.repositories.ScheduleRepository;
+import com.example.demo.services.impl.ScheduleServiceImpl;
 import com.example.demo.services.interfaces.ScheduleService;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
