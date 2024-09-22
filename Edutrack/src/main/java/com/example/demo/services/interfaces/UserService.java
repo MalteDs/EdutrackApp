@@ -1,7 +1,6 @@
 package com.example.demo.services.interfaces;
 
 import java.util.List;
-import java.util.UUID;
 import java.time.LocalDate;
 
 import com.example.demo.model.Role;
