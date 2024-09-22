@@ -1,7 +1,8 @@
-package com.example.demo.services.impl;
+package com.example.demo;
 
 import com.example.demo.model.Course;
 import com.example.demo.repositories.CourseRepository;
+import com.example.demo.services.impl.CourseServiceImp;
 import com.example.demo.services.interfaces.CourseService;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;

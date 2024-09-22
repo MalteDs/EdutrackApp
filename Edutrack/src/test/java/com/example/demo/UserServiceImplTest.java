@@ -1,3 +1,4 @@
+package com.example.demo;
 import com.example.demo.model.Course;
 import com.example.demo.model.Role;
 import com.example.demo.model.User;

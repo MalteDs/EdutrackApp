@@ -1,0 +1,63 @@
+package com.example.demo.configs;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.web.SecurityFilterChain;
+
+import com.example.demo.services.impl.UserServiceImpl;
+
+import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig  {
+
+
+    private UserServiceImpl myUserDetailService;
+    
+    @Autowired
+    public void setMyUserDetailService(UserServiceImpl myUserDetailService) {
+    	this.myUserDetailService=myUserDetailService;
+    }
+    
+
+    @Bean
+	SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+		http
+			.authorizeHttpRequests((authorize) -> authorize
+				.requestMatchers("/", "/login", "/register", "/css/**", "/images/**").permitAll()  // acceso público a login, register y recursos estáticos
+				.anyRequest().authenticated()  // Requiere autenticación para las demás rutas
+			)
+			.formLogin((form) -> form
+				.loginPage("/login")
+				.defaultSuccessUrl("/", true)  // Redirige a la página de inicio después del login
+				.permitAll()
+			)
+			.logout((logout) -> logout
+				.logoutSuccessUrl("/")  // Redirige al inicio después de logout
+				.permitAll()
+			);
+			// .requiresChannel()  // Requiere HTTPS para todas las rutas
+			// .anyRequest().requiresSecure();  // Requiere que las peticiones sean hechas sobre HTTPS
+
+		return http.build();
+	}
+
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+		return PasswordEncoderFactories.createDelegatingPasswordEncoder();
+	}
+    
+    public void configureGlobal(AuthenticationManagerBuilder auth) throws Exception {
+        auth.userDetailsService(myUserDetailService).passwordEncoder(passwordEncoder());
+    }
+
+}
+
