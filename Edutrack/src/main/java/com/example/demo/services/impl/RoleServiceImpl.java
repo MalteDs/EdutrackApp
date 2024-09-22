@@ -7,7 +7,9 @@ import org.springframework.stereotype.Service;
 
 import com.example.demo.model.Role;
 import com.example.demo.model.Rolepermission;
+import com.example.demo.model.User;
 import com.example.demo.model.Permission;
+import com.example.demo.repositories.PermissionRepository;
 import com.example.demo.repositories.RoleRepository;
 import com.example.demo.repositories.RolepermissionRepository;
 import com.example.demo.services.interfaces.RoleService;
@@ -20,6 +22,9 @@ public class RoleServiceImpl implements RoleService {
 
     @Autowired
     private RolepermissionRepository rolPermissionRepo;
+    
+    @Autowired
+    private PermissionRepository permissionRepository;
 
     @Override
     public List<Role> showAllRoles() {
@@ -56,4 +61,9 @@ public class RoleServiceImpl implements RoleService {
     public List<Rolepermission> findByRole(Role roleRole) {
         return rolPermissionRepo.findByRole(roleRole);
     }
+
+	@Override
+	public List<Permission> getUserPermissions(User user) {
+		return permissionRepository.findByUser(user.getId());
+	}
 }

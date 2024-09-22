@@ -9,7 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -21,10 +21,11 @@ import com.example.demo.model.Userrole;
 import com.example.demo.repositories.CourseRepository;
 import com.example.demo.repositories.UserRepository;
 import com.example.demo.repositories.UserRoleRepository;
+import com.example.demo.services.interfaces.RoleService;
 import com.example.demo.services.interfaces.UserService;
 
 @Service
-public class UserServiceImpl implements UserService {
+public class UserServiceImpl implements UserService, UserDetailsService {
 
     @Autowired
     private UserRepository userRepository;
@@ -34,21 +35,23 @@ public class UserServiceImpl implements UserService {
 
     @Autowired
     private CourseRepository courseRepo;
-
-<<<<<<< HEAD
-=======
     @Autowired
-    private PasswordEncoder passwordEncoder; // Para la codificación de contraseñas
+    private RoleService roleService;
+
+    
+    //Constraseñas
+	private PasswordEncoder passwordEncoder() {
+	    return PasswordEncoderFactories.createDelegatingPasswordEncoder();  // Obtener el encoder directamente
+	}
 
     /*
 	 * Manage User
 	 */
->>>>>>> main
     @Override
     public User findByUsername(String username) {
         return userRepository.findByUsername(username);
     }
-<<<<<<< HEAD
+
 	
 	@Override
 	public void UpdateUser (String username, User updatedUser) {
@@ -70,20 +73,11 @@ public class UserServiceImpl implements UserService {
 			throw new IllegalArgumentException("Not found the user in the BD");
 		}
 	}
-
-	@Override
-	public void deleteUser(String username) {
-		User user = findByUsername(username);
-		if (user != null) {
-			userRepository.deleteById(user.getId());
-		}
-	}
 	
 	
 	/*
 	 * Manage sesion
 	 */
-=======
 
     @Override
     public void updateUser(User updatedUser) {
@@ -157,7 +151,7 @@ public class UserServiceImpl implements UserService {
         User user = new User();
         user.setId(UUID.randomUUID().toString()); // Generar un ID único
         user.setUsername(username);
-        user.setPassword(passwordEncoder.encode(password)); // Codificar la contraseña
+        user.setPassword(passwordEncoder().encode(password)); // Codificar la contraseña
         user.setName(name);
         user.setIdentificationNumber(identificationNumber);
         user.setBirthdate(birthdate);
@@ -167,8 +161,6 @@ public class UserServiceImpl implements UserService {
         userRepository.save(user);
     }
 
-
->>>>>>> main
     @Override
     public boolean authenticateUser(String username, String password) {
         // Validar si el nombre de usuario es nulo o vacío
@@ -193,35 +185,34 @@ public class UserServiceImpl implements UserService {
         User user = userRepository.findByUsername(username);
         
         // Verificar si el usuario existe y la contraseña es correcta
-        if (user != null && passwordEncoder.matches(password, user.getPassword())) {
+        if (user != null && passwordEncoder().matches(password, user.getPassword())) {
             return true;
         }
         
         return false;
     }
 
+    
+    @Override
+	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+		
+        User user = userRepository.findByUsername(username);
+        if(user == null) {
+            throw new UsernameNotFoundException("User not found");
+        }
+        List<String> roles = roleService.getUserPermissions(user).stream().map(p -> p.getName()).toList();
+        UserDetails userDetails = org.springframework.security.core.userdetails.User.builder()
+            .username(user.getUsername())
+            .password("{noop}"+user.getPassword())
+            .roles(roles.toArray(new String[roles.size()]))
+            .build();
+        return userDetails;
+	}
 
     
-
-
-    @Override
-    public void logout() {
-        // Manejo de sesión o tokens, si aplica.
-    }
-
     /*
      * Manejo de Estudiantes
      */
-    @Override
-    public void assignCourseStudent(String name, String courseName) {
-        User usertemp = findByUsername(name);
-        Course course = courseRepo.findByName(courseName);
-        if (usertemp != null && course != null) {
-            usertemp.setCourse(course);
-            userRepository.save(usertemp);
-        }
-    }
-<<<<<<< HEAD
 	@Override
 	public void logout() {
 	
@@ -236,8 +227,6 @@ public class UserServiceImpl implements UserService {
 		Course course=courseRepo.findByName(courseName);
 		usertemp.setCourse(course);
 	}
-=======
->>>>>>> main
 
 	/*
 	 * Manage User-Rol

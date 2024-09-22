@@ -11,11 +11,8 @@ import com.example.demo.model.Userrole;
 public interface UserService {
     // Manage user
     public User findByUsername(String name);
-<<<<<<< HEAD
     public void UpdateUser(String username, User user);
-=======
     public void updateUser(User updatedUser);
->>>>>>> main
     public void deleteUser(String username);
 
     // Manage session (authentication)

@@ -1,3 +1,4 @@
+package com.example.demo;
 import com.example.demo.model.Course;
 import com.example.demo.model.Role;
 import com.example.demo.model.User;
@@ -5,11 +6,7 @@ import com.example.demo.model.Userrole;
 import com.example.demo.repositories.CourseRepository;
 import com.example.demo.repositories.UserRepository;
 import com.example.demo.repositories.UserRoleRepository;
-<<<<<<< HEAD:Edutrack/src/test/java/com/example/demo/services/impl/UserServiceImplTest.java
-=======
 import com.example.demo.services.impl.UserServiceImpl;
-
->>>>>>> main:Edutrack/src/test/java/com/example/demo/UserServiceImplTest.java
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -27,12 +24,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-
-<<<<<<< HEAD:Edutrack/src/test/java/com/example/demo/services/impl/UserServiceImplTest.java
-=======
-
-
->>>>>>> main:Edutrack/src/test/java/com/example/demo/UserServiceImplTest.java
 class UserServiceImplTest {
 
     @Mock
@@ -61,7 +52,6 @@ class UserServiceImplTest {
     void testAssignCourseStudent() {
         // Arrange
         String username = "testuser";
-<<<<<<< HEAD:Edutrack/src/test/java/com/example/demo/services/impl/UserServiceImplTest.java
         User user = new User();
         when(userRepository.findByUsername(username)).thenReturn(user);
 
@@ -137,10 +127,7 @@ class UserServiceImplTest {
     void assignCourseStudent_ShouldAssignCourseToUser() {
         // Arrange
         String username = "testuser";
-        String courseName = "Math";
-=======
         String courseName = "Mathematics";
->>>>>>> main:Edutrack/src/test/java/com/example/demo/UserServiceImplTest.java
         User user = new User();
         Course course = new Course();
         course.setName(courseName);
@@ -222,7 +209,7 @@ class UserServiceImplTest {
         userRole2.setUserCourse(user2);
         List<Userrole> userRoles = Arrays.asList(userRole1, userRole2);
 
-        when(userRoleRepository.findByRoleRole(role)).thenReturn(userRoles);
+        when(userRoleRepository.findByRole(role)).thenReturn(userRoles);
 
         // Act
         List<User> users = userService.findByRole(role);
@@ -237,7 +224,7 @@ class UserServiceImplTest {
     void testFindByRoleWithNoRoles() {
         // Arrange
         Role role = new Role();
-        when(userRoleRepository.findByRoleRole(role)).thenReturn(Arrays.asList());
+        when(userRoleRepository.findByRole(role)).thenReturn(Arrays.asList());
 
         // Act
         List<User> users = userService.findByRole(role);
