@@ -9,7 +9,6 @@ import com.example.demo.model.Permission;
 public interface RoleRepository extends JpaRepository<Role, Integer>{
 	Role findByName(String name);
 
-	@Query("SELECT r FROM Role r JOIN r.rolepermissions rp WHERE rp.permission = :permission")
-	List<Role> searchRolebyPermission(Permission permission);
+	    
 	
 }

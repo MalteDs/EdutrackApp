@@ -5,7 +5,7 @@ import org.springframework.stereotype.Repository;
 import com.example.demo.model.User;
 import org.springframework.transaction.annotation.Transactional;
 @Repository
-public interface UserRepository extends JpaRepository<User, String> {
+public interface UserRepository extends JpaRepository<User, Integer> {
 
     // Devuelve un Optional para manejo seguro de nulos
     User findByUsername(String username);
