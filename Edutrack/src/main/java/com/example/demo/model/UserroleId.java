@@ -16,10 +16,13 @@ import java.util.Objects;
 @Embeddable
 public class UserroleId implements Serializable {
     private static final long serialVersionUID = 3095484627834070549L;
-    //@GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "user_course_id", nullable = false, length = 10)
+    
+    @Column(name = "user_id", nullable = false, length = 10)
     private Integer userCourseId;
-
+    
+	@Column(name = "role_id", nullable = false)
+    private Integer roleId;
+	
     public Integer getUserCourseId() {
 		return userCourseId;
 	}
@@ -36,8 +39,7 @@ public class UserroleId implements Serializable {
 		this.roleId = roleId;
 	}
 
-	@Column(name = "role_id", nullable = false)
-    private Integer roleId;
+
 
     @Override
     public boolean equals(Object o) {

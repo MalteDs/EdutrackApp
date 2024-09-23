@@ -16,7 +16,6 @@ import java.util.Objects;
 @Embeddable
 public class RolepermissionId implements Serializable {
     private static final long serialVersionUID = -8361773536897746941L;
-    //@GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "role_id", nullable = false)
     private Integer roleId;
 
@@ -26,13 +25,13 @@ public class RolepermissionId implements Serializable {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || Hibernate.getClass(this) != Hibernate.getClass(o)) return false;
-        RolepermissionId entity = (RolepermissionId) o;
-        return Objects.equals(this.roleId, entity.roleId) &&
-                Objects.equals(this.permissionsId, entity.permissionsId);
+        if (!(o instanceof RolepermissionId)) return false;
+        RolepermissionId that = (RolepermissionId) o;
+        return Objects.equals(roleId, that.roleId) && 
+               Objects.equals(permissionsId, that.permissionsId);
     }
 
-    @Override
+   @Override
     public int hashCode() {
         return Objects.hash(roleId, permissionsId);
     }

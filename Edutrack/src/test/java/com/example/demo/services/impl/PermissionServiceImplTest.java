@@ -42,7 +42,7 @@ public class PermissionServiceImplTest {
         List<Permission> result = permissionService.showAllPermissions();
 
         // Verificar el resultado
-        assertEquals(2, result.size());
+        assertEquals(2,  result.size());
         assertEquals(permission1, result.get(0));
         assertEquals(permission2, result.get(1));
     }

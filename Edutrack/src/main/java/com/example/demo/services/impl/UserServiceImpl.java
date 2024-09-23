@@ -2,10 +2,12 @@ package com.example.demo.services.impl;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.time.LocalDate;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.repository.CrudRepository;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -20,11 +22,13 @@ import com.example.demo.model.Role;
 import com.example.demo.model.User;
 import com.example.demo.model.Userrole;
 import com.example.demo.repositories.CourseRepository;
+import com.example.demo.repositories.RoleRepository;
 import com.example.demo.repositories.UserRepository;
 import com.example.demo.repositories.UserRoleRepository;
 import com.example.demo.services.interfaces.RoleService;
 import com.example.demo.services.interfaces.UserService;
 
+import jakarta.transaction.Transactional;
 import jakarta.annotation.PostConstruct;
 
 @Service
@@ -40,6 +44,8 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     private CourseRepository courseRepo;
     @Autowired
     private RoleService roleService;
+    @Autowired
+    private RoleRepository roleRepository;
 
     
     //Constraseñas
@@ -56,6 +62,9 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     }
 
     @Override
+    public List<User> getAllUsers() {
+        return userRepository.findAll();
+    }
     public List<User> findAllUsers() {
         return userRepository.findAll(); // Asegúrate de que userRepository tenga este método
     }
@@ -168,41 +177,11 @@ public class UserServiceImpl implements UserService, UserDetailsService {
         userRepository.save(user);
     }
 
-    @Override
-    public boolean authenticateUser(String username, String password) {
-        // Validar si el nombre de usuario es nulo o vacío
-        if (username == null || username.trim().isEmpty()) {
-            throw new IllegalArgumentException("El nombre de usuario no puede estar vacío");
-        }
 
-        // Validar si el nombre de usuario contiene caracteres especiales
-        if (!username.matches("[a-zA-Z0-9]*")) {
-            throw new IllegalArgumentException("El nombre de usuario no puede contener caracteres especiales");
-        }
-
-        // Validar si la contraseña es nula, vacía o demasiado corta
-        if (password == null || password.trim().isEmpty()) {
-            throw new IllegalArgumentException("La contraseña no puede estar vacía");
-        }
-        if (password.length() < 8) {
-            throw new IllegalArgumentException("La contraseña debe tener al menos 8 caracteres");
-        }
-
-        // Buscar el usuario en el repositorio
-        User user = userRepository.findByUsername(username);
-        
-        // Verificar si el usuario existe y la contraseña es correcta
-        if (user != null && passwordEncoder().matches(password, user.getPassword())) {
-            return true;
-        }
-        
-        return false;
-    }
 
     
     @Override
 	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-		// TODO Auto-generated method stub
         User user = userRepository.findByUsername(username);
         if(user == null) {
             throw new UsernameNotFoundException("User not found");
@@ -246,19 +225,30 @@ public class UserServiceImpl implements UserService, UserDetailsService {
             e.printStackTrace(); // Esto imprimirá el stack trace completo de la excepción
         }
  }
-	@Override
-	public void logout() {
-	
-	}
-	
 
 	/*
 	 * Manage User-Rol
 	 */
 	@Override
-	public void assignRole(Userrole userRole) {
-		userRoleRepository.save(userRole);
-	}
+    @Transactional
+    public void assignRole(Userrole userRole) {
+        if (userRole == null || userRole.getId() == null) {
+            throw new IllegalArgumentException("Userrole or its ID cannot be null");
+        }
+
+        // Verifica que el usuario y el rol existan antes de guardar
+        User user = userRole.getUser();
+        Role role = userRole.getRole();
+
+        if (user == null || role == null) {
+            throw new IllegalArgumentException("User or Role cannot be null in Userrole");
+        }
+
+        // Guarda la relación en la base de datos
+        userRoleRepository.save(userRole);
+    }
+
+
 	@Override
 	public void deleteRole(Userrole userRole) {
 		userRoleRepository.delete(userRole);
@@ -276,3 +266,4 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 
 
 }
+
