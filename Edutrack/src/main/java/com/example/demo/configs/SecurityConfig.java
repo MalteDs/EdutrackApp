@@ -9,7 +9,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
-
+import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
 import com.example.demo.services.impl.UserServiceImpl;
 
@@ -49,8 +49,10 @@ public class SecurityConfig  {
 				.permitAll()
 			)
 			.logout((logout) -> logout
-				.logoutSuccessUrl("/")  // Redirige al inicio después de logout
-				.permitAll()
+                .logoutUrl("/logout") 
+                .logoutRequestMatcher(new AntPathRequestMatcher("/logout", "GET")) // Permitir GET
+                .logoutSuccessUrl("/")  
+                .permitAll()
 			)
 			.exceptionHandling(exceptionHandling -> 
                 exceptionHandling.authenticationEntryPoint(new LoginUrlAuthenticationEntryPoint("/login") {
