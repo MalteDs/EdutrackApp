@@ -8,6 +8,8 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
+import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
+
 
 import com.example.demo.services.impl.UserServiceImpl;
 
@@ -34,7 +36,7 @@ public class SecurityConfig  {
     }
     
 
-   @Bean
+    @Bean
 	SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		http
 			.authorizeHttpRequests((authorize) -> authorize
@@ -43,7 +45,7 @@ public class SecurityConfig  {
 			)
 			.formLogin((form) -> form
 				.loginPage("/login")
-				.defaultSuccessUrl("/", true)  // Redirige a la página de inicio después del login
+				.successHandler(customAuthenticationSuccessHandler())
 				.permitAll()
 			)
 			.logout((logout) -> logout
@@ -55,12 +57,7 @@ public class SecurityConfig  {
                     @Override
                     protected String determineUrlToUseForThisRequest(HttpServletRequest request, HttpServletResponse response, AuthenticationException exception) {
                         String loginUrl = super.determineUrlToUseForThisRequest(request, response, exception);
-                        String schema = request.getHeader("x-forwarded-proto");
-                        String host = request.getHeader("x-forwarded-host");
-                        if (schema != null && host != null) {
-                            return schema + "://" + host + loginUrl;
-                        }
-                        return loginUrl;
+                        return buildUrlWithForwardedHeaders(request, loginUrl);
                     }
                 })
             );
@@ -70,6 +67,23 @@ public class SecurityConfig  {
 		return http.build();
 	}
 
+
+    @Bean
+    public AuthenticationSuccessHandler customAuthenticationSuccessHandler() {
+        return (request, response, authentication) -> {
+            String targetUrl = buildUrlWithForwardedHeaders(request, "/");
+            response.sendRedirect(targetUrl);
+        };
+    }
+
+    private String buildUrlWithForwardedHeaders(HttpServletRequest request, String path) {
+        String schema = request.getHeader("x-forwarded-proto");
+        String host = request.getHeader("x-forwarded-host");
+        if (schema != null && host != null) {
+            return schema + "://" + host + path;
+        }
+        return path;
+    }
 
     @Bean
     public PasswordEncoder passwordEncoder() {
