@@ -7,9 +7,9 @@ import com.example.demo.model.User;
 
 
 @Repository
-public interface UserRepository extends JpaRepository<User, String> {
+public interface UserRepository extends JpaRepository<User, Integer> {
 
 	User findByUsername(String username);
-	void deleteById(String id);
+	void deleteById(Integer id);
 	
 }

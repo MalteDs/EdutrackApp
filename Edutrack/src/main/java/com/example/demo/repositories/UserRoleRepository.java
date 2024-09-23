@@ -14,5 +14,5 @@ import com.example.demo.model.User;
 public interface UserRoleRepository extends JpaRepository<Userrole, UserroleId> {
 	
 	List<Userrole> findByRole(Role role);
-	List<Userrole> findByUserCourse(User userCourse);
+	List<Userrole> findByUser(User user);
 }

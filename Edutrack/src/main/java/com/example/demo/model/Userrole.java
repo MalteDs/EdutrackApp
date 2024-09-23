@@ -14,8 +14,8 @@ public class Userrole {
 
     @MapsId("userCourseId")
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "user_course_id", nullable = false)
-    private User userCourse;
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 
     @MapsId("roleId")
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -30,12 +30,12 @@ public class Userrole {
 		this.id = id;
 	}
 
-	public User getUserCourse() {
-		return userCourse;
+	public User getUser() {
+		return user;
 	}
 
 	public void setUserCourse(User userCourse) {
-		this.userCourse = userCourse;
+		this.user = userCourse;
 	}
 
 	public Role getRole() {

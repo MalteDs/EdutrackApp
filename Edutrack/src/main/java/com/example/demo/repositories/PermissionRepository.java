@@ -11,8 +11,8 @@ public interface PermissionRepository extends JpaRepository<Permission, Integer>
 	Permission findByName(String name);
 	
 	@Query(
-	        value = "Select p.* from permission p, user_role ur "+
-	                "where p.role_id = ur.role_id and ur.user_id = ?1",
+	        value = "Select p.* from permissions p, rolepermissions rp, userrole ur "+
+	                "where p.permissions_id = rp.permissions_id and  rp.role_id = ur.role_id and ur.user_id = ?1",
 	        nativeQuery = true)
-	List<Permission> findByUser(String id);
+	List<Permission> findByUser(Integer id);
 }

@@ -33,10 +33,7 @@ public class SecurityConfig  {
 			.authorizeHttpRequests((authorize) -> authorize
 				.anyRequest().authenticated()
 			)
-			.formLogin((form) -> form
-		            .loginPage("/login")
-		            .permitAll()
-		        );
+			.formLogin(Customizer.withDefaults());
 
 		return http.build();
 	}

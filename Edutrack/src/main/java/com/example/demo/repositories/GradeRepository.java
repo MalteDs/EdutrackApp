@@ -9,5 +9,5 @@ import com.example.demo.model.Grade;
 
 @Repository
 public interface GradeRepository extends JpaRepository<Grade, String> {
-    BigDecimal findGradeByUser_Id(String userId);
+    BigDecimal findGradeByUser_Id(Integer userId);
 }

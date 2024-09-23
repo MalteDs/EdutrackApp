@@ -7,14 +7,17 @@ import lombok.Setter;
 import java.time.LocalDate;
 import java.util.List;
 
+import org.hibernate.annotations.GenericGenerator;
+
 @Getter
 @Setter
 @Entity
 @Table(name = "\"User\"")
 public class User {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false, length = Integer.MAX_VALUE)
-    private String id;
+    private Integer id;
 
     @Column(name = "name", length = Integer.MAX_VALUE)
     private String name;
@@ -31,8 +34,8 @@ public class User {
     @Column(name = "password", length = Integer.MAX_VALUE)
     private String password;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "course_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = true)
+    @JoinColumn(name = "course_id", nullable = true)
     private Course course;
 
 	@OneToMany(mappedBy = "user")
@@ -42,11 +45,11 @@ public class User {
 		this.course = course;
 	}
 
-	public String getId() {
+	public Integer getId() {
 		return id;
 	}
 
-	public void setId(String id) {
+	public void setId(Integer id) {
 		this.id = id;
 	}
 
