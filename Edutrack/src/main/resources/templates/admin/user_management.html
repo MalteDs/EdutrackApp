@@ -16,7 +16,7 @@
             <tr>
                 <th>ID</th>
                 <th>Nombre</th>
-                <th>Username</th> <!-- Cambié "Email" a "Username" -->
+                <th>Username</th>
                 <th>Roles</th>
                 <th>Acciones</th>
             </tr>
@@ -25,16 +25,16 @@
             <tr th:each="user : ${users}">
                 <td th:text="${user.id}">ID</td>
                 <td th:text="${user.name}">Nombre</td>
-                <td th:text="${user.username}">Username</td> <!-- Cambié aquí -->
+                <td th:text="${user.username}">Username</td>
                 <td>
                     <!-- Mostrar los roles asociados a cada usuario -->
                     <ul>
-                        <li th:each="role : ${user.roles}" th:text="${role.name}">Rol</li>
+                        <li th:each="role : ${userRoles.get(user.id)}" th:text="${role.name}">Rol</li>
                     </ul>
                 </td>
                 <td>
                     <!-- Botón para eliminar roles de un usuario -->
-                    <button th:onclick="'window.location.href=\'/admin/users/remove-role/'+${user.id}+'\'">
+                    <button th:onclick="'window.location.href=\'/admin/users/remove-role/'+${user.id}+'\''">
                         Eliminar Rol
                     </button>
                 </td>
@@ -54,7 +54,7 @@
         <div>
             <label for="role">Rol</label>
             <select id="role" name="roleId" required>
-                <option th:each="role : ${roles}" th:value="${role.id}" th:text="${role.name}">Selecciona un rol</option>
+                <option th:each="role : ${allRoles}" th:value="${role.id}" th:text="${role.name}">Selecciona un rol</option>
             </select>
         </div>
         <button type="submit">Asignar Rol</button>

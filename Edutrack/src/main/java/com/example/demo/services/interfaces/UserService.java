@@ -2,6 +2,7 @@ package com.example.demo.services.interfaces;
 
 import java.util.List;
 import java.time.LocalDate;
+import java.util.Map;
 
 import com.example.demo.model.Role;
 import com.example.demo.model.User;
@@ -26,4 +27,5 @@ public interface UserService {
     public void deleteRole(Userrole userRole);
     public List<User> findByRole(Role roleName);
     List<User> findAllUsers();
+    public Map<String, Object> getAllUsersWithRoles();
 }

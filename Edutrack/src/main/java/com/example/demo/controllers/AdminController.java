@@ -6,9 +6,14 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.example.demo.services.interfaces.UserService;
+import com.example.demo.services.impl.UserServiceImpl;
 import com.example.demo.services.interfaces.RoleService;
 
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
+
+
 import com.example.demo.model.User;
 import com.example.demo.model.Role;
 @Controller
@@ -23,15 +28,18 @@ public class AdminController {
 
 
     @GetMapping("/admin/users")
-public String listUsers(Model model) {
-    List<User> users = userService.getAllUsersWithRoles();
-    List<Role> roles = roleService.getAllRoles();
+    public String listUsers(Model model) {
+        Map<String, Object> usersData = userService.getAllUsersWithRoles();
+        List<User> users = (List<User>) usersData.get("users");
+        Map<Integer, List<Role>> userRoles = (Map<Integer, List<Role>>) usersData.get("userRoles");
+        List<Role> allRoles = roleService.getAllRoles();
 
-    model.addAttribute("users", users);
-    model.addAttribute("roles", roles);
-    model.addAttribute("title", "Gestión de Usuarios");
-    return "admin/user_management"; 
-}
+        model.addAttribute("users", users);
+        model.addAttribute("userRoles", userRoles);
+        model.addAttribute("allRoles", allRoles);
+        model.addAttribute("title", "Gestión de Usuarios");
+        return "admin/user_management";
+    }
 
 
 

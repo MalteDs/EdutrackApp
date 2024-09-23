@@ -5,6 +5,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.time.LocalDate;
+import java.util.stream.Collectors;
+import java.util.Map;
+import java.util.HashMap;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.repository.CrudRepository;
@@ -264,6 +267,26 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 		return userList;
 	}
 
+    @Override
+    public Map<String, Object> getAllUsersWithRoles() {
+        List<User> users = userRepository.findAll();
+        Map<Integer, List<Role>> userRoles = new HashMap<>();
+        
+        for (User user : users) {
+            List<Role> roles = getRolesForUser(user);
+            userRoles.put(user.getId(), roles);
+        }
+        
+        Map<String, Object> result = new HashMap<>();
+        result.put("users", users);
+        result.put("userRoles", userRoles);
+        
+        return result;
+    }
 
+    public List<Role> getRolesForUser(User user) {
+        List<Userrole> userroles = userRoleRepository.findByUser(user);
+        return userroles.stream().map(Userrole::getRole).collect(Collectors.toList());
+    }
 }
 
