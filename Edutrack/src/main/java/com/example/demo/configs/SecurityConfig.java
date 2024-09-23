@@ -7,11 +7,16 @@ import org.springframework.security.config.annotation.authentication.builders.Au
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
 
 import com.example.demo.services.impl.UserServiceImpl;
 
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.security.core.AuthenticationException;
 
 @Configuration
 @EnableWebSecurity
@@ -41,7 +46,21 @@ public class SecurityConfig  {
 			.logout((logout) -> logout
 				.logoutSuccessUrl("/")  // Redirige al inicio después de logout
 				.permitAll()
-			);
+			)
+			.exceptionHandling(exceptionHandling -> 
+                exceptionHandling.authenticationEntryPoint(new LoginUrlAuthenticationEntryPoint("/login") {
+                    @Override
+                    protected String determineUrlToUseForThisRequest(HttpServletRequest request, HttpServletResponse response, AuthenticationException exception) {
+                        String loginUrl = super.determineUrlToUseForThisRequest(request, response, exception);
+                        String schema = request.getHeader("x-forwarded-proto");
+                        String host = request.getHeader("x-forwarded-host");
+                        if (schema != null && host != null) {
+                            return schema + "://" + host + loginUrl;
+                        }
+                        return loginUrl;
+                    }
+                })
+            );
 			// .requiresChannel()  // Requiere HTTPS para todas las rutas
 			// .anyRequest().requiresSecure();  // Requiere que las peticiones sean hechas sobre HTTPS
 
