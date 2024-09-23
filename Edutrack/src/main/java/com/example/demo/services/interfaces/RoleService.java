@@ -4,7 +4,7 @@ import com.example.demo.model.*;
 import java.util.List;
 
 public interface RoleService {
-	public List<Role> showAllRoles();
+	public List<Role> getAllRoles();
 	public Role findByName(String name);
 	public void saveRole(Role rol);
 	public void delete(Role rol);

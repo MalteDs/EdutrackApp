@@ -81,7 +81,7 @@ public class RoleController {
     @GetMapping("/getAllRoles")
     public ResponseEntity<List<Role>> getAllRoles() {
         try {
-            List<Role> roles = roleService.showAllRoles();
+            List<Role> roles = roleService.getAllRoles();
             return new ResponseEntity<>(roles, HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);

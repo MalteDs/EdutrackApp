@@ -29,7 +29,7 @@ public class RoleServiceImpl implements RoleService {
     private PermissionRepository permissionRepository;
 
     @Override
-    public List<Role> showAllRoles() {
+    public List<Role> getAllRoles() {
         return rolRepo.findAll();
     }
 
