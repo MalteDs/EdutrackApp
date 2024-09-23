@@ -5,29 +5,28 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <header>
+    <header th:fragment="header">
         <nav class="navbar">
             <div class="logo-container">
                 <img src="/images/Edutrack_logo.jpeg" alt="Logo de Edutrack" class="logo"/>
             </div>
             <ul>
                 <li><a th:href="@{/}" class="nav-link">Inicio</a></li>
-                <!-- solo mostrar estas opciones si el usuario está autenticado -->
                 <li sec:authorize="isAuthenticated()"><a th:href="@{/admin/users}" class="nav-link">Usuarios</a></li>
                 <li sec:authorize="isAuthenticated()"><a th:href="@{/admin/roles}" class="nav-link">Roles</a></li>
-                <li sec:authorize="isAuthenticated()"><a th:href="@{/logout}" class="nav-link">Cerrar Sesión</a></li>
-                <!-- Mostras estas opciones si el usuario no ha iniciado sesión -->
                 <li sec:authorize="!isAuthenticated()"><a th:href="@{/login}" class="nav-link" id="login">Iniciar Sesión</a></li>
                 <li sec:authorize="!isAuthenticated()"><a th:href="@{/register}" class="nav-link" id="register">Registrarse</a></li>
-                <!-- Mostrar el nombre del usuario y la opción de cerrar sesión si el usuario está autenticado -->
                 <li sec:authorize="isAuthenticated()">
-                    <a class="nav-link" id="user-name" href="#">{userName}</a>
-                    <ul class="dropdown">
-                        <li><a th:href="@{/logout}">Cerrar Sesión</a></li>
-                    </ul>
+                    <a class="nav-link" id="user-name" href="javascript:void(0);" onclick="toggleDropdown()">
+                        [[${#authentication.name}]]
+                    </a>
+                    <div class="dropdown-content" id="user-dropdown">
+                        <a th:href="@{/logout}">Cerrar Sesión</a>
+                    </div>
                 </li>
             </ul>
         </nav>
     </header>
+    <script src="/js/dropdown.js"></script>
 </body>
 </html>

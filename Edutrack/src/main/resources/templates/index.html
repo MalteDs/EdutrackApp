@@ -5,9 +5,8 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <!-- Incluir el header desde un fragmento -->
     <div th:replace="fragments/header :: header"></div>
-
+    
     <div class="index-container">
         <h2>Bienvenido a Edutrack</h2>
         <p>Una plataforma para la gestión educativa.</p>
@@ -17,5 +16,7 @@
             <a th:href="@{/admin/roles}" class="btn">Gestión de Roles</a>
         </div>
     </div>
+    <script src="/js/dropdown.js"></script>
+
 </body>
 </html>

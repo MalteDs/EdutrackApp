@@ -159,17 +159,30 @@ header {
     margin-left: 20px; /* Empuja el logo a la izquierda */
 }
 
-/* Dropdown menu styles */
-.dropdown {
+.dropdown-content {
     display: none; /* Ocultar el menú por defecto */
     position: absolute;
     background-color: #007bff;
+    min-width: 160px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 1; /* Para asegurarte de que aparezca sobre otros elementos */
 }
 
-.navbar ul li:hover .dropdown {
-    display: block; /* Mostrar el menú al pasar el ratón */
+.show {
+    display: block; /* Mostrar el menú al hacer clic */
 }
+
+.dropdown-content a {
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content a:hover {
+    background-color: #0056b3; /* Cambia el fondo al pasar el ratón */
+}
+
 
 /* Margen para el contenido general de la página */
 main {
