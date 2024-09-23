@@ -138,7 +138,7 @@ class UserServiceImplTest {
         userRole2.setUserCourse(user2);
         List<Userrole> userRoles = Arrays.asList(userRole1, userRole2);
 
-        when(userRoleRepository.findByRoleRole(role)).thenReturn(userRoles);
+        when(userRoleRepository.findByRole(role)).thenReturn(userRoles);
 
         // Act
         List<User> users = userService.findByRole(role);
@@ -153,7 +153,7 @@ class UserServiceImplTest {
     void testFindByRoleWithNoRoles() {
         // Arrange
         Role role = new Role();
-        when(userRoleRepository.findByRoleRole(role)).thenReturn(Arrays.asList());
+        when(userRoleRepository.findByRole(role)).thenReturn(Arrays.asList());
 
         // Act
         List<User> users = userService.findByRole(role);

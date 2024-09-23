@@ -64,7 +64,6 @@ public class RoleServiceImpl implements RoleService {
 
 	@Override
 	public List<Permission> getUserPermissions(User user) {
-		// TODO Auto-generated method stub
 		return permissionRepository.findByUser(user.getId());
 	}
 }
