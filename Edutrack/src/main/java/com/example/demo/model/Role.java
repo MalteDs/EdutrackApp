@@ -25,7 +25,35 @@ public class Role {
     @Column(name = "role_id", nullable = false)
     private Integer id;
 
-    @Column(name = "name", nullable = false, length = Integer.MAX_VALUE)
+    public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public String getDescription() {
+		return description;
+	}
+
+	public void setDescription(String description) {
+		this.description = description;
+	}
+
+	public List<Rolepermission> getRolepermissions() {
+		return rolepermissions;
+	}
+
+	public void setRolepermissions(List<Rolepermission> rolepermissions) {
+		this.rolepermissions = rolepermissions;
+	}
+
+	public void setId(Integer id) {
+		this.id = id;
+	}
+
+	@Column(name = "name", nullable = false, length = Integer.MAX_VALUE)
     private String name;
 
     @Column(name = "description", length = Integer.MAX_VALUE)
@@ -33,4 +61,8 @@ public class Role {
 
     @OneToMany(mappedBy = "role", cascade = CascadeType.ALL)
     private List<Rolepermission> rolepermissions;
+
+    public Integer getId() {
+		return id;
+	}
 }

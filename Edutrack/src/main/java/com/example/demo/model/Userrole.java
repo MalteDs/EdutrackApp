@@ -34,7 +34,7 @@ public class Userrole {
 		return user;
 	}
 
-	public void setUserCourse(User userCourse) {
+	public void setUser(User userCourse) {
 		this.user = userCourse;
 	}
 

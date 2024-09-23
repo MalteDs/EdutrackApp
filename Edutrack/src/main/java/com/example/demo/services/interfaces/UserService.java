@@ -26,4 +26,5 @@ public interface UserService {
     public void assignRole(Userrole userRole);
     public void deleteRole(Userrole userRole);
     public List<User> findByRole(Role roleName);
+    List<User> findAllUsers();
 }
