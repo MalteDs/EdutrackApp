@@ -10,8 +10,9 @@ import lombok.Setter;
 @Table(name = "schedule")
 public class Schedule {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false, length = Integer.MAX_VALUE)
-    private String id;
+    private Integer id;
 
     @Column(name = "start_time", length = Integer.MAX_VALUE)
     private String startTime;
@@ -37,11 +38,11 @@ public class Schedule {
     @JoinColumn(name = "user_course_id", nullable = false)
     private User userCourse;
 
-	public String getId() {
+	public Integer getId() {
 		return id;
 	}
 
-	public void setId(String id) {
+	public void setId(Integer id) {
 		this.id = id;
 	}
 

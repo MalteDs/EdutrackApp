@@ -8,6 +8,6 @@ import com.example.demo.model.Subject;
 
 
 @Repository
-public interface SubjectRepository extends JpaRepository<Subject, String>{
+public interface SubjectRepository extends JpaRepository<Subject, Integer>{
 	Subject findByName(String name);
 }

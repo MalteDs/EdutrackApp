@@ -214,13 +214,12 @@ public class UserServiceImpl implements UserService, UserDetailsService {
             User user = new User();
             user.setUsername("admin");
             user.setPassword(passwordEncoder().encode("admin"));
-            user.setName("Usuario");
+            user.setName("Alberto Admin");
             user.setIdentificationNumber("123456");
             user.setBirthdate(LocalDate.of(1990, 1, 1));
             user.setCourse(null);
             userRepository.save(user);
         } catch (Exception e) {
-            System.out.println("Error durante la inicialización del usuario: " + e.getMessage());
             e.printStackTrace(); // Esto imprimirá el stack trace completo de la excepción
         }
  }
