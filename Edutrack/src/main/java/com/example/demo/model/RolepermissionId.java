@@ -23,13 +23,13 @@ public class RolepermissionId implements Serializable {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || Hibernate.getClass(this) != Hibernate.getClass(o)) return false;
-        RolepermissionId entity = (RolepermissionId) o;
-        return Objects.equals(this.roleId, entity.roleId) &&
-                Objects.equals(this.permissionsId, entity.permissionsId);
+        if (!(o instanceof RolepermissionId)) return false;
+        RolepermissionId that = (RolepermissionId) o;
+        return Objects.equals(roleId, that.roleId) && 
+               Objects.equals(permissionsId, that.permissionsId);
     }
 
-    @Override
+   @Override
     public int hashCode() {
         return Objects.hash(roleId, permissionsId);
     }

@@ -11,8 +11,10 @@ import com.example.demo.model.User;
 import com.example.demo.model.Permission;
 import com.example.demo.repositories.PermissionRepository;
 import com.example.demo.repositories.RoleRepository;
-import com.example.demo.repositories.RolepermissionRepository;
+import com.example.demo.repositories.RolePermissionRepository;
 import com.example.demo.services.interfaces.RoleService;
+
+import jakarta.transaction.Transactional;
 
 @Service
 public class RoleServiceImpl implements RoleService {
@@ -21,7 +23,7 @@ public class RoleServiceImpl implements RoleService {
     private RoleRepository rolRepo;
 
     @Autowired
-    private RolepermissionRepository rolPermissionRepo;
+    private RolePermissionRepository rolPermissionRepo;
     
     @Autowired
     private PermissionRepository permissionRepository;
@@ -47,9 +49,14 @@ public class RoleServiceImpl implements RoleService {
     }
 
     @Override
+    @Transactional
     public void addPermission(Rolepermission rolPer) {
+        if (rolPer.getRole() == null || rolPer.getPermissions() == null) {
+            throw new IllegalArgumentException("Role and Permission must be set");
+        }
         rolPermissionRepo.save(rolPer);
     }
+    
 
 
     @Override

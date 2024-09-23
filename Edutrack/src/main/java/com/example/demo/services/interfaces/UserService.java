@@ -12,6 +12,7 @@ public interface UserService {
     public User findByUsername(String name);
     public void updateUser(User updatedUser);
     public void deleteUser(String username);
+    public List<User> getAllUsers();
 
     // Manage session (authentication)
     public boolean authenticateUser(String username, String password);
