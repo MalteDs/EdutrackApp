@@ -43,7 +43,7 @@ public class SecurityConfig  {
 	SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		http
 			.authorizeHttpRequests((authorize) -> authorize
-				.requestMatchers("/", "/login", "/register", "/css/**", "/images/**").permitAll()  // acceso público a login, register y recursos estáticos
+				.requestMatchers("/", "/login",  "/css/**", "/images/**").permitAll()  // acceso público a login, register y recursos estáticos
 				.anyRequest().authenticated()  // Requiere autenticación para las demás rutas
 			)
 			.formLogin((form) -> form
@@ -53,8 +53,10 @@ public class SecurityConfig  {
 			)
 			.logout((logout) -> logout
                 .logoutUrl("/logout") 
-                .logoutRequestMatcher(new AntPathRequestMatcher("/logout", "GET")) // Permitir GET
-                .logoutSuccessUrl("/")  
+                .logoutRequestMatcher(new AntPathRequestMatcher("/logout", "GET"))
+                .invalidateHttpSession(true)
+                .deleteCookies("JSESSIONID")// Permitir GET
+                .logoutSuccessUrl("/login")  
                 .permitAll()
 			)
 			.exceptionHandling(exceptionHandling -> 
