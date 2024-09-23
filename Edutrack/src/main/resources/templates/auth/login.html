@@ -5,6 +5,8 @@
 	<link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+    <header th:replace="fragments/header :: header"></header>
+
     <div class="form-container">
         <h2>Iniciar sesión</h2>
 			<div th:if = "${loginError}">
