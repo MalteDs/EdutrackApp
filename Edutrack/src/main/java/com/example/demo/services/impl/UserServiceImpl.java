@@ -14,6 +14,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.model.Course;
+import com.example.demo.exeptions.IllegalArgumentException;
 import com.example.demo.model.Role;
 import com.example.demo.model.User;
 import com.example.demo.model.Userrole;
@@ -34,7 +35,6 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 
     @Autowired
     private CourseRepository courseRepo;
-    
     @Autowired
     private RoleService roleService;
 
@@ -51,6 +51,33 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     public User findByUsername(String username) {
         return userRepository.findByUsername(username);
     }
+
+	
+	@Override
+	public void UpdateUser (String username, User updatedUser) {
+
+    User existingUser = findByUsername(username);
+		if (existingUser != null) {
+
+			existingUser.setName(updatedUser.getName());
+			existingUser.setId(updatedUser.getId());
+			existingUser.setCourse(updatedUser.getCourse());
+			existingUser.setIdentificationNumber(updatedUser.getIdentificationNumber());
+			existingUser.setBirthdate(updatedUser.getBirthdate());
+			existingUser.setGrades(updatedUser.getGrades());
+			existingUser.setPassword(updatedUser.getPassword());
+			existingUser.setUsername(updatedUser.getUsername());
+
+			userRepository.save(existingUser);
+		}else {
+			throw new IllegalArgumentException("Not found the user in the BD");
+		}
+	}
+	
+	
+	/*
+	 * Manage sesion
+	 */
 
     @Override
     public void updateUser(User updatedUser) {
@@ -134,7 +161,6 @@ public class UserServiceImpl implements UserService, UserDetailsService {
         userRepository.save(user);
     }
 
-
     @Override
     public boolean authenticateUser(String username, String password) {
         // Validar si el nombre de usuario es nulo o vacío
@@ -169,7 +195,6 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     
     @Override
 	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-		// TODO Auto-generated method stub
 		
         User user = userRepository.findByUsername(username);
         if(user == null) {
@@ -185,25 +210,23 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 	}
 
     
-
-
-    @Override
-    public void logout() {
-        // Manejo de sesión o tokens, si aplica.
-    }
-
     /*
      * Manejo de Estudiantes
      */
-    @Override
-    public void assignCourseStudent(String name, String courseName) {
-        User usertemp = findByUsername(name);
-        Course course = courseRepo.findByName(courseName);
-        if (usertemp != null && course != null) {
-            usertemp.setCourse(course);
-            userRepository.save(usertemp);
-        }
-    }
+	@Override
+	public void logout() {
+	
+	}
+	
+	/*
+	 * Manage Students
+	 */
+	@Override
+	public void assignCourseStudent(String name,String courseName) {
+		User usertemp=findByUsername(name);
+		Course course=courseRepo.findByName(courseName);
+		usertemp.setCourse(course);
+	}
 
 	/*
 	 * Manage User-Rol
@@ -214,7 +237,6 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 	}
 	@Override
 	public void deleteRole(Userrole userRole) {
-		// TODO Auto-generated method stub
 		userRoleRepository.delete(userRole);
 	}
 	@Override
@@ -227,4 +249,6 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 		}
 		return userList;
 	}
+
+
 }

@@ -10,6 +10,7 @@ import com.example.demo.model.Userrole;
 public interface UserService {
     // Manage user
     public User findByUsername(String name);
+    public void UpdateUser(String username, User user);
     public void updateUser(User updatedUser);
     public void deleteUser(String username);
 

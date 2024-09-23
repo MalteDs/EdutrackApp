@@ -1,8 +1,6 @@
-package com.example.demo;
+package com.example.demo.services.impl;
 import com.example.demo.model.Subject;
 import com.example.demo.repositories.SubjectRepository;
-import com.example.demo.services.impl.SubjectServiceImpl;
-import com.example.demo.services.interfaces.SubjectService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;

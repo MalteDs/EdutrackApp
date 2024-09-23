@@ -20,19 +20,16 @@ public class SubjectServiceImpl implements SubjectService{
 
 	@Override
 	public Subject findByName(String name) {
-		// TODO Auto-generated method stub
 		return subjectRepo.findByName(name);
 	}
 
 	@Override
 	public void save(Subject subject) {
-		// TODO Auto-generated method stub
 		subjectRepo.save(subject);
 	}
 
 	@Override
 	public void delete(Subject subject) {
-		// TODO Auto-generated method stub
 		subjectRepo.delete(subject);
 	}
 
