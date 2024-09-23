@@ -27,18 +27,27 @@ public class SecurityConfig  {
     
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+	SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		http
 			.authorizeHttpRequests((authorize) -> authorize
-				.anyRequest().authenticated()
+				.requestMatchers("/", "/login", "/register", "/css/**", "/images/**").permitAll()  // acceso público a login, register y recursos estáticos
+				.anyRequest().authenticated()  // Requiere autenticación para las demás rutas
 			)
 			.formLogin((form) -> form
-		            .loginPage("/login")
-		            .permitAll()
-		        );
+				.loginPage("/login")
+				.defaultSuccessUrl("/", true)  // Redirige a la página de inicio después del login
+				.permitAll()
+			)
+			.logout((logout) -> logout
+				.logoutSuccessUrl("/")  // Redirige al inicio después de logout
+				.permitAll()
+			);
+			// .requiresChannel()  // Requiere HTTPS para todas las rutas
+			// .anyRequest().requiresSecure();  // Requiere que las peticiones sean hechas sobre HTTPS
 
 		return http.build();
 	}
+
 
     @Bean
     public PasswordEncoder passwordEncoder() {

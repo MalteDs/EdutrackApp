@@ -104,13 +104,13 @@ th {
 /* Header y navegación */
 header {
     background-color: #007bff;
-    padding: 15px 0;
+    padding: 10px 20px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .navbar {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
 }
 
@@ -138,3 +138,40 @@ header {
     background-color: #0056b3;
 }
 
+.navbar ul li a#login:hover,
+.navbar ul li a#register:hover {
+    background-color: #ffcc00; /* Color diferente para los botones de iniciar sesión y registrarse */
+}
+
+.nav-link.active {
+    background-color: #0056b3; /* Estilo para el botón activo */
+}
+
+.logo {
+    width: 75px; /* Espacio para el logo */
+    height: auto; /* Altura del logo */
+    display: block; /* Hacer que el logo sea un bloque */
+    border-radius: 10px; /* Bordes redondeados para suavizar el diseño */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.logo-container {
+    margin-left: 20px; /* Empuja el logo a la izquierda */
+}
+
+/* Dropdown menu styles */
+.dropdown {
+    display: none; /* Ocultar el menú por defecto */
+    position: absolute;
+    background-color: #007bff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar ul li:hover .dropdown {
+    display: block; /* Mostrar el menú al pasar el ratón */
+}
+
+/* Margen para el contenido general de la página */
+main {
+    margin: 20px 40px; /* Añade margen horizontal a los lados */
+}
