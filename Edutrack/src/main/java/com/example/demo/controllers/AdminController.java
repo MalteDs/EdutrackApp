@@ -4,6 +4,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
+
 @Controller
 public class AdminController {
 
@@ -16,6 +17,8 @@ public class AdminController {
         return "admin/user_management"; 
     }
 
+
+
     // Página para la gestión de roles y permisos
     @GetMapping("/admin/roles")
     public String listRoles(Model model) {
@@ -25,4 +28,6 @@ public class AdminController {
 
         return "admin/role_management";
     }
+
+
 }

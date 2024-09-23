@@ -33,4 +33,8 @@ public class Role {
 
     @OneToMany(mappedBy = "role", cascade = CascadeType.ALL)
     private List<Rolepermission> rolepermissions;
+
+    public Integer getId() {
+		return id;
+	}
 }
