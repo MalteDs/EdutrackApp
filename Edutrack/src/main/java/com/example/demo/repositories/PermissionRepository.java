@@ -1,18 +1,20 @@
 package com.example.demo.repositories;
 
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
 import com.example.demo.model.Permission;
-import java.util.List;
 
 
 public interface PermissionRepository extends JpaRepository<Permission, Integer> {
 	Permission findByName(String name);
 	
-	@Query(
-	        value = "Select p.* from permission p, user_role ur "+
-	                "where p.role_id = ur.role_id and ur.user_id = ?1",
+	@Query(value="Select pe.* from permissions pe, rolepermissions  rp, userrole ur "
+			+ "where pe.permissions_id = rp.permissions_id "
+			+ "and ur.role_id = rp.role_id "
+			+ "and ur.user_id = ?1",
 	        nativeQuery = true)
-	List<Permission> findByUser(String id);
+	List<Permission> findByUser(Integer user);	
 }

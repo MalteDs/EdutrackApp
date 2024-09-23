@@ -8,6 +8,7 @@ import java.time.LocalDate;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.repository.CrudRepository;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -28,6 +29,7 @@ import com.example.demo.services.interfaces.RoleService;
 import com.example.demo.services.interfaces.UserService;
 
 import jakarta.transaction.Transactional;
+import jakarta.annotation.PostConstruct;
 
 @Service
 public class UserServiceImpl implements UserService, UserDetailsService {
@@ -63,6 +65,32 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     public List<User> getAllUsers() {
         return userRepository.findAll();
     }
+    public List<User> findAllUsers() {
+        return userRepository.findAll(); // Asegúrate de que userRepository tenga este método
+    }
+
+	
+	@Override
+	public void UpdateUser (String username, User updatedUser) {
+
+    User existingUser = findByUsername(username);
+		if (existingUser != null) {
+
+			existingUser.setName(updatedUser.getName());
+			existingUser.setId(updatedUser.getId());
+			existingUser.setCourse(updatedUser.getCourse());
+			existingUser.setIdentificationNumber(updatedUser.getIdentificationNumber());
+			existingUser.setBirthdate(updatedUser.getBirthdate());
+			existingUser.setGrades(updatedUser.getGrades());
+			existingUser.setPassword(updatedUser.getPassword());
+			existingUser.setUsername(updatedUser.getUsername());
+
+			userRepository.save(existingUser);
+		}else {
+			throw new IllegalArgumentException("Not found the user in the BD");
+		}
+	}
+	
 	
 	/*
 	 * Manage sesion
@@ -130,69 +158,39 @@ public class UserServiceImpl implements UserService, UserDetailsService {
             throw new IllegalArgumentException("El nombre de usuario ya existe");
         }
 
-        // Buscar el curso por el nombre
+        /*// Buscar el curso por el nombre
         Course course = courseRepo.findByName(courseName);
         if (course == null) {
             throw new IllegalArgumentException("El curso especificado no existe");
-        }
+        }*/
 
         // Crear el nuevo usuario
         User user = new User();
-        user.setId(UUID.randomUUID().toString()); // Generar un ID único
         user.setUsername(username);
         user.setPassword(passwordEncoder().encode(password)); // Codificar la contraseña
         user.setName(name);
         user.setIdentificationNumber(identificationNumber);
         user.setBirthdate(birthdate);
-        user.setCourse(course); // Asignar el curso
+        //user.setCourse(course); // Asignar el curso
 
         // Guardar el nuevo usuario
         userRepository.save(user);
     }
 
-    @Override
-    public boolean authenticateUser(String username, String password) {
-        // Validar si el nombre de usuario es nulo o vacío
-        if (username == null || username.trim().isEmpty()) {
-            throw new IllegalArgumentException("El nombre de usuario no puede estar vacío");
-        }
 
-        // Validar si el nombre de usuario contiene caracteres especiales
-        if (!username.matches("[a-zA-Z0-9]*")) {
-            throw new IllegalArgumentException("El nombre de usuario no puede contener caracteres especiales");
-        }
-
-        // Validar si la contraseña es nula, vacía o demasiado corta
-        if (password == null || password.trim().isEmpty()) {
-            throw new IllegalArgumentException("La contraseña no puede estar vacía");
-        }
-        if (password.length() < 8) {
-            throw new IllegalArgumentException("La contraseña debe tener al menos 8 caracteres");
-        }
-
-        // Buscar el usuario en el repositorio
-        User user = userRepository.findByUsername(username);
-        
-        // Verificar si el usuario existe y la contraseña es correcta
-        if (user != null && passwordEncoder().matches(password, user.getPassword())) {
-            return true;
-        }
-        
-        return false;
-    }
 
     
     @Override
 	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-		
         User user = userRepository.findByUsername(username);
         if(user == null) {
             throw new UsernameNotFoundException("User not found");
+            
         }
         List<String> roles = roleService.getUserPermissions(user).stream().map(p -> p.getName()).toList();
         UserDetails userDetails = org.springframework.security.core.userdetails.User.builder()
             .username(user.getUsername())
-            .password("{noop}"+user.getPassword())
+            .password(user.getPassword())
             .roles(roles.toArray(new String[roles.size()]))
             .build();
         return userDetails;
@@ -202,20 +200,31 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     /*
      * Manejo de Estudiantes
      */
-	@Override
-	public void logout() {
-	
-	}
-	
-	/*
-	 * Manage Students
-	 */
-	@Override
-	public void assignCourseStudent(String name,String courseName) {
-		User usertemp=findByUsername(name);
-		Course course=courseRepo.findByName(courseName);
-		usertemp.setCourse(course);
-	}
+    @Override
+    @PreAuthorize("hasAnyRole('Student')")
+    public void assignCourseStudent(String name, String courseName) {
+        User usertemp = findByUsername(name);
+        Course course = courseRepo.findByName(courseName);
+        if (usertemp != null && course != null) {
+            usertemp.setCourse(course);
+            userRepository.save(usertemp);
+        }
+    }
+    @PostConstruct
+    public void init() {
+    	try {
+            User user = new User();
+            user.setUsername("admin");
+            user.setPassword(passwordEncoder().encode("admin"));
+            user.setName("Alberto Admin");
+            user.setIdentificationNumber("123456");
+            user.setBirthdate(LocalDate.of(1990, 1, 1));
+            user.setCourse(null);
+            userRepository.save(user);
+        } catch (Exception e) {
+            e.printStackTrace(); // Esto imprimirá el stack trace completo de la excepción
+        }
+ }
 
 	/*
 	 * Manage User-Rol
@@ -228,7 +237,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
         }
 
         // Verifica que el usuario y el rol existan antes de guardar
-        User user = userRole.getUserCourse();
+        User user = userRole.getUser();
         Role role = userRole.getRole();
 
         if (user == null || role == null) {
@@ -250,10 +259,11 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 		List<User> userList = new ArrayList<User>();
 		
 		for (Userrole userRol : userRolList) {
-			userList.add(userRol.getUserCourse());
+			userList.add(userRol.getUser());
 		}
 		return userList;
 	}
 
 
 }
+

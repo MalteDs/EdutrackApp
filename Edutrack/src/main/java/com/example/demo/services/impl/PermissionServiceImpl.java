@@ -3,11 +3,13 @@ package com.example.demo.services.impl;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.example.demo.model.Permission;
 import com.example.demo.repositories.PermissionRepository;
 import com.example.demo.services.interfaces.PermissionService;
 
+@Service
 public class PermissionServiceImpl implements PermissionService {
 
 	@Autowired
@@ -26,6 +28,12 @@ public class PermissionServiceImpl implements PermissionService {
 	@Override
 	public void deletePermission(Permission permission) {
 		permissionRepo.delete(permission);
+	}
+
+
+	@Override
+	public Permission findByName(String name) {
+		return permissionRepo.findByName(name);  // Asegúrate de que este método esté definido en tu repositorio
 	}
 
 }

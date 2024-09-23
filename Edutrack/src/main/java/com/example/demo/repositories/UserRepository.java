@@ -2,14 +2,15 @@ package com.example.demo.repositories;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-
 import com.example.demo.model.User;
-
+import org.springframework.transaction.annotation.Transactional;
+import java.util.List;
 
 @Repository
-public interface UserRepository extends JpaRepository<User, String> {
+public interface UserRepository extends JpaRepository<User, Integer> {
 
-	User findByUsername(String username);
-	void deleteById(String id);
-	
+    // Devuelve un Optional para manejo seguro de nulos
+    User findByUsername(String username);
+    @Transactional
+    void deleteById(@SuppressWarnings("null") Integer id);
 }

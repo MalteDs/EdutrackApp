@@ -7,7 +7,6 @@ import com.example.demo.repositories.CourseRepository;
 import com.example.demo.repositories.UserRepository;
 import com.example.demo.repositories.UserRoleRepository;
 import com.example.demo.services.impl.UserServiceImpl;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -22,11 +21,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
-
-
-
 
 class UserServiceImplTest {
 
@@ -54,6 +49,81 @@ class UserServiceImplTest {
 
     @Test
     void testAssignCourseStudent() {
+        // Arrange
+        String username = "testuser";
+        User user = new User();
+        when(userRepository.findByUsername(username)).thenReturn(user);
+
+        // Act
+        User result = userService.findByUsername(username);
+
+        // Assert
+        assertEquals(user, result);
+        verify(userRepository, times(1)).findByUsername(username);
+    }
+
+    /*
+     * Test para UpdateUser()
+     */
+    @Test
+    void updateUser_NotImplemented() {
+        // Act
+        userService.UpdateUser("testuser",new User());
+
+        // No hay implementación todavía
+    }
+
+    /*
+     * Test para deleteUser()
+     */
+    @Test
+    void deleteUser_NotImplemented() {
+        // Act
+        userService.deleteUser("testuser");
+
+        // No hay implementación todavía
+    }
+
+    /*
+     * Test para authenticateUser()
+     */
+    @Test
+    void authenticateUser_ShouldReturnTrueWhenCredentialsAreCorrect() {
+        // Arrange
+        String username = "testuser";
+        String password = "password123";
+        User user = new User();
+        user.setPassword(password);
+        when(userRepository.findByUsername(username)).thenReturn(user);
+
+        // Act
+        boolean result = userService.authenticateUser(username, password);
+
+        // Assert
+        assertTrue(result);
+    }
+
+    @Test
+    void authenticateUser_ShouldReturnFalseWhenCredentialsAreIncorrect() {
+        // Arrange
+        String username = "testuser";
+        String password = "password123";
+        User user = new User();
+        user.setPassword("wrongpassword");
+        when(userRepository.findByUsername(username)).thenReturn(user);
+
+        // Act
+        boolean result = userService.authenticateUser(username, password);
+
+        // Assert
+        assertFalse(result);
+    }
+
+    /*
+     * Test para assignCourseStudent()
+     */
+    @Test
+    void assignCourseStudent_ShouldAssignCourseToUser() {
         // Arrange
         String username = "testuser";
         String courseName = "Mathematics";

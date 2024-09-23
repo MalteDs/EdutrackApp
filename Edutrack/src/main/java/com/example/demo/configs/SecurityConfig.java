@@ -3,16 +3,27 @@ package com.example.demo.configs;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.Customizer;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.ProviderManager;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
+import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
+import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
 import com.example.demo.services.impl.UserServiceImpl;
 
+import jakarta.annotation.PostConstruct;
+
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.security.core.AuthenticationException;
 
 @Configuration
 @EnableWebSecurity
@@ -21,9 +32,10 @@ public class SecurityConfig  {
 
     private UserServiceImpl myUserDetailService;
     
+    
     @Autowired
     public void setMyUserDetailService(UserServiceImpl myUserDetailService) {
-    	this.myUserDetailService=myUserDetailService;
+    this.myUserDetailService=myUserDetailService;
     }
     
 
@@ -31,18 +43,31 @@ public class SecurityConfig  {
 	SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		http
 			.authorizeHttpRequests((authorize) -> authorize
-				.requestMatchers("/", "/login", "/register", "/css/**", "/images/**").permitAll()  // acceso público a login, register y recursos estáticos
+				.requestMatchers("/", "/login",  "/css/**", "/images/**").permitAll()  // acceso público a login, register y recursos estáticos
 				.anyRequest().authenticated()  // Requiere autenticación para las demás rutas
 			)
 			.formLogin((form) -> form
 				.loginPage("/login")
-				.defaultSuccessUrl("/", true)  // Redirige a la página de inicio después del login
+				.successHandler(customAuthenticationSuccessHandler())
 				.permitAll()
 			)
 			.logout((logout) -> logout
-				.logoutSuccessUrl("/")  // Redirige al inicio después de logout
-				.permitAll()
-			);
+                .logoutUrl("/logout") 
+                .logoutRequestMatcher(new AntPathRequestMatcher("/logout", "GET"))
+                .invalidateHttpSession(true)
+                .deleteCookies("JSESSIONID")// Permitir GET
+                .logoutSuccessUrl("/login")  
+                .permitAll()
+			)
+			.exceptionHandling(exceptionHandling -> 
+                exceptionHandling.authenticationEntryPoint(new LoginUrlAuthenticationEntryPoint("/login") {
+                    @Override
+                    protected String determineUrlToUseForThisRequest(HttpServletRequest request, HttpServletResponse response, AuthenticationException exception) {
+                        String loginUrl = super.determineUrlToUseForThisRequest(request, response, exception);
+                        return buildUrlWithForwardedHeaders(request, loginUrl);
+                    }
+                })
+            );
 			// .requiresChannel()  // Requiere HTTPS para todas las rutas
 			// .anyRequest().requiresSecure();  // Requiere que las peticiones sean hechas sobre HTTPS
 
@@ -51,13 +76,38 @@ public class SecurityConfig  {
 
 
     @Bean
+    public AuthenticationSuccessHandler customAuthenticationSuccessHandler() {
+        return (request, response, authentication) -> {
+            String targetUrl = buildUrlWithForwardedHeaders(request, "/");
+            response.sendRedirect(targetUrl);
+        };
+    }
+
+    private String buildUrlWithForwardedHeaders(HttpServletRequest request, String path) {
+        String schema = request.getHeader("x-forwarded-proto");
+        String host = request.getHeader("x-forwarded-host");
+        if (schema != null && host != null) {
+            return schema + "://" + host + path;
+        }
+        return path;
+    }
+
+    @Bean
     public PasswordEncoder passwordEncoder() {
 		return PasswordEncoderFactories.createDelegatingPasswordEncoder();
 	}
     
-    public void configureGlobal(AuthenticationManagerBuilder auth) throws Exception {
-        auth.userDetailsService(myUserDetailService).passwordEncoder(passwordEncoder());
+    @Bean
+    public AuthenticationManager authenticationManager() {
+        DaoAuthenticationProvider authenticationProvider = new DaoAuthenticationProvider();
+        authenticationProvider.setUserDetailsService(myUserDetailService); // Usar el servicio personalizado
+        authenticationProvider.setPasswordEncoder(passwordEncoder());
+
+        ProviderManager providerManager = new ProviderManager(authenticationProvider);
+        providerManager.setEraseCredentialsAfterAuthentication(false); // Mantiene las credenciales después de la autenticación
+
+        return providerManager;
     }
 
-}
 
+}

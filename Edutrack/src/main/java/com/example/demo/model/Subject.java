@@ -12,8 +12,9 @@ import java.math.BigDecimal;
 @Table(name = "subject")
 public class Subject {
     @Id
-    @Column(name = "id", nullable = false, length = Integer.MAX_VALUE)
-    private String id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "subject_id", nullable = false, length = Integer.MAX_VALUE)
+    private Integer id;
 
     @Column(name = "name", nullable = false, length = Integer.MAX_VALUE)
     private String name;
@@ -24,8 +25,38 @@ public class Subject {
     @Column(name = "minimum_passing_grade")
     private BigDecimal minimumPassingGrade;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "grades_name", nullable = false)
-    private Grade gradesName;
+	public Integer getId() {
+		return id;
+	}
+
+	public void setId(Integer id) {
+		this.id = id;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public String getDescription() {
+		return description;
+	}
+
+	public void setDescription(String description) {
+		this.description = description;
+	}
+
+	public BigDecimal getMinimumPassingGrade() {
+		return minimumPassingGrade;
+	}
+
+	public void setMinimumPassingGrade(BigDecimal minimumPassingGrade) {
+		this.minimumPassingGrade = minimumPassingGrade;
+	}
+
+	
 
 }

@@ -10,14 +10,13 @@ import com.example.demo.model.Userrole;
 public interface UserService {
     // Manage user
     public User findByUsername(String name);
+    public void UpdateUser(String username, User user);
     public void updateUser(User updatedUser);
     public void deleteUser(String username);
     public List<User> getAllUsers();
 
     // Manage session (authentication)
-    public boolean authenticateUser(String username, String password);
     void registerUser(String username, String password, String name, String identificationNumber, LocalDate birthdate, String courseName);
-    public void logout();
 
     // Manage Students
     public void assignCourseStudent(String name, String courseName);
@@ -26,4 +25,5 @@ public interface UserService {
     public void assignRole(Userrole userRole);
     public void deleteRole(Userrole userRole);
     public List<User> findByRole(Role roleName);
+    List<User> findAllUsers();
 }

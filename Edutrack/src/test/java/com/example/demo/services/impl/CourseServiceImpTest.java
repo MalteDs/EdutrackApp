@@ -1,9 +1,12 @@
-package com.example.demo;
+package com.example.demo.services.impl;
 
 import com.example.demo.model.Course;
 import com.example.demo.repositories.CourseRepository;
+<<<<<<< HEAD:Edutrack/src/test/java/com/example/demo/CourseServiceImpTest.java
 import com.example.demo.services.impl.CourseServiceImpl;
 import com.example.demo.services.interfaces.CourseService;
+=======
+>>>>>>> main:Edutrack/src/test/java/com/example/demo/services/impl/CourseServiceImpTest.java
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;

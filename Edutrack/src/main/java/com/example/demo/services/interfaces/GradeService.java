@@ -6,6 +6,6 @@ import com.example.demo.model.Grade;
 
 public interface GradeService {
 	void assignFinalGrade(Grade grade);
-    BigDecimal findGradeByUserId(String userId);
+    BigDecimal findGradeByUserId(Integer userId);
     BigDecimal findGradeByStudent(String studentName);
 }

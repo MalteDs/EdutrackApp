@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title th:text="${title}">Gestión de Roles</title>
+    <title>Gestión de Roles</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
@@ -42,10 +42,10 @@
 
     <!-- Formulario para crear o editar roles -->
     <h3>Crear Rol</h3>
-    <form th:action="@{/admin/roles/save}" method="post">
+    <form th:action="@{/api/roles/createRole}" method="post">
         <div>
-            <label for="roleName">Nombre del Rol</label>
-            <input type="text" id="roleName" name="roleName" placeholder="Nombre del Rol" required>
+            <label for="name">Nombre del Rol</label>
+            <input type="text" id="roleName" name="name" placeholder="Nombre del Rol" required>
         </div>
         <button type="submit">Guardar Rol</button>
     </form>
@@ -67,6 +67,7 @@
         </div>
         <button type="submit">Asignar Permiso</button>
     </form>
+    <script src="/js/dropdown.js"></script>
 
 </body>
 </html>
