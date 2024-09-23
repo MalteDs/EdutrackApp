@@ -1,8 +1,7 @@
-package com.example.demo;
+package com.example.demo.services.impl;
 
 import com.example.demo.model.Permission;
 import com.example.demo.repositories.PermissionRepository;
-import com.example.demo.services.impl.PermissionServiceImpl;
 
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;

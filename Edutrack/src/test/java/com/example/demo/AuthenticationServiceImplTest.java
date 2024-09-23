@@ -1,8 +1,8 @@
 package com.example.demo;
 
 import com.example.demo.model.User;
-import com.example.demo.repositories.UserRepository;
-import com.example.demo.services.interfaces.UserService;
+import com.example.demo.repositories.AuthenticationRepository;
+import com.example.demo.services.impl.AuthenticationServiceImpl;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -19,13 +19,13 @@ import static org.mockito.Mockito.*;
 class AuthenticationServiceImplTest {
 
     @Mock
-    private UserRepository userRepository;
+    private AuthenticationRepository authenticationRepository;
 
     @Mock
     private PasswordEncoder passwordEncoder;
 
     @InjectMocks
-    private UserService userService;
+    private AuthenticationServiceImpl authenticationService;
 
     @BeforeEach
     void setUp() {
@@ -38,18 +38,16 @@ class AuthenticationServiceImplTest {
         String username = "testuser";
         String password = "testpassword";
         String encodedPassword = "encodedpassword";
-        User user = new User();
-        user.setUsername(username);
-        user.setPassword(password);
+
         when(passwordEncoder.encode(anyString())).thenReturn(encodedPassword);
-        when(userRepository.save(any(User.class))).thenReturn(new User());
+        when(authenticationRepository.save(any(User.class))).thenReturn(new User());
 
         // Act
-        userService.createUser(user);
+        authenticationService.registerUser(username, password);
 
         // Assert
         verify(passwordEncoder, times(1)).encode(password);
-        verify(userRepository, times(1)).save(any(User.class));
+        verify(authenticationRepository, times(1)).save(any(User.class));
     }
 
     @Test
@@ -57,17 +55,15 @@ class AuthenticationServiceImplTest {
         // Arrange
         String username = "";
         String password = "testpassword";
-        User user = new User();
-        user.setUsername(username);
-        user.setPassword(password);
+
         // Act & Assert
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
-        	userService.createUser(user);
+            authenticationService.registerUser(username, password);
         });
         assertEquals("Username cannot be null or empty", exception.getMessage());
 
         verify(passwordEncoder, never()).encode(anyString());
-        verify(userRepository, never()).save(any(User.class));
+        verify(authenticationRepository, never()).save(any(User.class));
     }
 
     @Test
@@ -75,17 +71,15 @@ class AuthenticationServiceImplTest {
         // Arrange
         String username = "testuser";
         String password = "";
-        User user = new User();
-        user.setUsername(username);
-        user.setPassword(password);
+
         // Act & Assert
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
-        	 userService.createUser(user);
+            authenticationService.registerUser(username, password);
         });
         assertEquals("Password cannot be null or empty", exception.getMessage());
 
         verify(passwordEncoder, never()).encode(anyString());
-        verify(userRepository, never()).save(any(User.class));
+        verify(authenticationRepository, never()).save(any(User.class));
     }
 
     @Test
@@ -93,17 +87,15 @@ class AuthenticationServiceImplTest {
         // Arrange
         String username = null;
         String password = "testpassword";
-        User user = new User();
-        user.setUsername(username);
-        user.setPassword(password);
+
         // Act & Assert
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
-        	 userService.createUser(user);
+            authenticationService.registerUser(username, password);
         });
         assertEquals("Username cannot be null or empty", exception.getMessage());
 
         verify(passwordEncoder, never()).encode(anyString());
-        verify(userRepository, never()).save(any(User.class));
+        verify(authenticationRepository, never()).save(any(User.class));
     }
 
     @Test
@@ -111,17 +103,15 @@ class AuthenticationServiceImplTest {
         // Arrange
         String username = "testuser";
         String password = null;
-        User user = new User();
-        user.setUsername(username);
-        user.setPassword(password);
+
         // Act & Assert
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
-        	 userService.createUser(user);
+            authenticationService.registerUser(username, password);
         });
         assertEquals("Password cannot be null or empty", exception.getMessage());
 
         verify(passwordEncoder, never()).encode(anyString());
-        verify(userRepository, never()).save(any(User.class));
+        verify(authenticationRepository, never()).save(any(User.class));
     }
 
     @Test
@@ -130,20 +120,18 @@ class AuthenticationServiceImplTest {
         String username = "existinguser";
         String password = "testpassword";
         String encodedPassword = "encodedpassword";
-        User user = new User();
-        user.setUsername(username);
-        user.setPassword(password);
+
         when(passwordEncoder.encode(anyString())).thenReturn(encodedPassword);
-        when(userRepository.findByUsername(username)).thenReturn(new User());
+        when(authenticationRepository.findByUsername(username)).thenReturn(new User());
 
         // Act & Assert
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
-        	 userService.createUser(user);
+            authenticationService.registerUser(username, password);
         });
         assertEquals("Username already exists", exception.getMessage());
 
         verify(passwordEncoder, never()).encode(anyString());
-        verify(userRepository, never()).save(any(User.class));
+        verify(authenticationRepository, never()).save(any(User.class));
     }
 
     @Test
@@ -157,16 +145,16 @@ class AuthenticationServiceImplTest {
         user.setUsername(username);
         user.setPassword(encodedPassword);
 
-        when(userRepository.findByUsername(username)).thenReturn(user);
+        when(authenticationRepository.findByUsername(username)).thenReturn(user);
         when(passwordEncoder.matches(password, encodedPassword)).thenReturn(true);
 
         // Act
-        User authenticatedUser = userService.authenticateUser(username, password);
+        User authenticatedUser = authenticationService.authenticateUser(username, password);
 
         // Assert
         assertNotNull(authenticatedUser);
         assertEquals(username, authenticatedUser.getUsername());
-        verify(userRepository, times(1)).findByUsername(username);
+        verify(authenticationRepository, times(1)).findByUsername(username);
         verify(passwordEncoder, times(1)).matches(password, encodedPassword);
     }
 
@@ -181,15 +169,15 @@ class AuthenticationServiceImplTest {
         user.setUsername(username);
         user.setPassword(encodedPassword);
 
-        when(userRepository.findByUsername(username)).thenReturn(user);
+        when(authenticationRepository.findByUsername(username)).thenReturn(user);
         when(passwordEncoder.matches(password, encodedPassword)).thenReturn(false);
 
         // Act
-        User authenticatedUser = userService.authenticateUser(username, password);
+        User authenticatedUser = authenticationService.authenticateUser(username, password);
 
         // Assert
         assertNull(authenticatedUser);
-        verify(userRepository, times(1)).findByUsername(username);
+        verify(authenticationRepository, times(1)).findByUsername(username);
         verify(passwordEncoder, times(1)).matches(password, encodedPassword);
     }
 
@@ -199,14 +187,14 @@ class AuthenticationServiceImplTest {
         String username = "nonexistinguser";
         String password = "testpassword";
 
-        when(userRepository.findByUsername(username)).thenReturn(null);
+        when(authenticationRepository.findByUsername(username)).thenReturn(null);
 
         // Act
-        User authenticatedUser = userService.authenticateUser(username, password);
+        User authenticatedUser = authenticationService.authenticateUser(username, password);
 
         // Assert
         assertNull(authenticatedUser);
-        verify(userRepository, times(1)).findByUsername(username);
+        verify(authenticationRepository, times(1)).findByUsername(username);
         verify(passwordEncoder, never()).matches(anyString(), anyString());
     }
 
@@ -216,18 +204,16 @@ class AuthenticationServiceImplTest {
         String username = "user!@#";
         String password = "testpassword";
         String encodedPassword = "encodedpassword";
-        User user = new User();
-        user.setUsername(username);
-        user.setPassword(password);
+
         when(passwordEncoder.encode(anyString())).thenReturn(encodedPassword);
-        when(userRepository.save(any(User.class))).thenReturn(new User());
+        when(authenticationRepository.save(any(User.class))).thenReturn(new User());
 
         // Act
-        userService.createUser(user);
+        authenticationService.registerUser(username, password);
 
         // Assert
         verify(passwordEncoder, times(1)).encode(password);
-        verify(userRepository, times(1)).save(any(User.class));
+        verify(authenticationRepository, times(1)).save(any(User.class));
     }
 
     @Test
@@ -236,18 +222,16 @@ class AuthenticationServiceImplTest {
         String username = "testuser";
         String password = "pass!@#";
         String encodedPassword = "encodedpassword";
-        User user = new User();
-        user.setUsername(username);
-        user.setPassword(password);
+
         when(passwordEncoder.encode(anyString())).thenReturn(encodedPassword);
-        when(userRepository.save(any(User.class))).thenReturn(new User());
+        when(authenticationRepository.save(any(User.class))).thenReturn(new User());
 
         // Act
-        userService.createUser(user);
+        authenticationService.registerUser(username, password);
 
         // Assert
         verify(passwordEncoder, times(1)).encode(password);
-        verify(userRepository, times(1)).save(any(User.class));
+        verify(authenticationRepository, times(1)).save(any(User.class));
     }
 
     @Test
@@ -261,16 +245,16 @@ class AuthenticationServiceImplTest {
         user.setUsername(username);
         user.setPassword(encodedPassword);
 
-        when(userRepository.findByUsername(username)).thenReturn(user);
+        when(authenticationRepository.findByUsername(username)).thenReturn(user);
         when(passwordEncoder.matches(password, encodedPassword)).thenReturn(true);
 
         // Act
-        User authenticatedUser = userService.authenticateUser(username, password);
+        User authenticatedUser = authenticationService.authenticateUser(username, password);
 
         // Assert
         assertNotNull(authenticatedUser);
         assertEquals(username, authenticatedUser.getUsername());
-        verify(userRepository, times(1)).findByUsername(username);
+        verify(authenticationRepository, times(1)).findByUsername(username);
         verify(passwordEncoder, times(1)).matches(password, encodedPassword);
     }
 
@@ -285,16 +269,16 @@ class AuthenticationServiceImplTest {
         user.setUsername(username);
         user.setPassword(encodedPassword);
 
-        when(userRepository.findByUsername(username)).thenReturn(user);
+        when(authenticationRepository.findByUsername(username)).thenReturn(user);
         when(passwordEncoder.matches(password, encodedPassword)).thenReturn(true);
 
         // Act
-        User authenticatedUser = userService.authenticateUser(username, password);
+        User authenticatedUser = authenticationService.authenticateUser(username, password);
 
         // Assert
         assertNotNull(authenticatedUser);
         assertEquals(username, authenticatedUser.getUsername());
-        verify(userRepository, times(1)).findByUsername(username);
+        verify(authenticationRepository, times(1)).findByUsername(username);
         verify(passwordEncoder, times(1)).matches(password, encodedPassword);
     }
 
@@ -304,18 +288,16 @@ class AuthenticationServiceImplTest {
         String username = "a".repeat(256);
         String password = "testpassword";
         String encodedPassword = "encodedpassword";
-        User user = new User();
-        user.setUsername(username);
-        user.setPassword(password);
+
         when(passwordEncoder.encode(anyString())).thenReturn(encodedPassword);
-        when(userRepository.save(any(User.class))).thenReturn(new User());
+        when(authenticationRepository.save(any(User.class))).thenReturn(new User());
 
         // Act
-        userService.createUser(user);
+        authenticationService.registerUser(username, password);
 
         // Assert
         verify(passwordEncoder, times(1)).encode(password);
-        verify(userRepository, times(1)).save(any(User.class));
+        verify(authenticationRepository, times(1)).save(any(User.class));
     }
 
     @Test
@@ -324,18 +306,16 @@ class AuthenticationServiceImplTest {
         String username = "testuser";
         String password = "a".repeat(256);
         String encodedPassword = "encodedpassword";
-        User user = new User();
-        user.setUsername(username);
-        user.setPassword(password);
+
         when(passwordEncoder.encode(anyString())).thenReturn(encodedPassword);
-        when(userRepository.save(any(User.class))).thenReturn(new User());
+        when(authenticationRepository.save(any(User.class))).thenReturn(new User());
 
         // Act
-        userService.createUser(user);
+        authenticationService.registerUser(username, password);
 
         // Assert
         verify(passwordEncoder, times(1)).encode(password);
-        verify(userRepository, times(1)).save(any(User.class));
+        verify(authenticationRepository, times(1)).save(any(User.class));
     }
 
     @Test
@@ -349,16 +329,16 @@ class AuthenticationServiceImplTest {
         user.setUsername(username);
         user.setPassword(encodedPassword);
 
-        when(userRepository.findByUsername(username)).thenReturn(user);
+        when(authenticationRepository.findByUsername(username)).thenReturn(user);
         when(passwordEncoder.matches(password, encodedPassword)).thenReturn(true);
 
         // Act
-        User authenticatedUser = userService.authenticateUser(username, password);
+        User authenticatedUser = authenticationService.authenticateUser(username, password);
 
         // Assert
         assertNotNull(authenticatedUser);
         assertEquals(username, authenticatedUser.getUsername());
-        verify(userRepository, times(1)).findByUsername(username);
+        verify(authenticationRepository, times(1)).findByUsername(username);
         verify(passwordEncoder, times(1)).matches(password, encodedPassword);
     }
 
@@ -373,16 +353,16 @@ class AuthenticationServiceImplTest {
         user.setUsername(username);
         user.setPassword(encodedPassword);
 
-        when(userRepository.findByUsername(username)).thenReturn(user);
+        when(authenticationRepository.findByUsername(username)).thenReturn(user);
         when(passwordEncoder.matches(password, encodedPassword)).thenReturn(true);
 
         // Act
-        User authenticatedUser = userService.authenticateUser(username, password);
+        User authenticatedUser = authenticationService.authenticateUser(username, password);
 
         // Assert
         assertNotNull(authenticatedUser);
         assertEquals(username, authenticatedUser.getUsername());
-        verify(userRepository, times(1)).findByUsername(username);
+        verify(authenticationRepository, times(1)).findByUsername(username);
         verify(passwordEncoder, times(1)).matches(password, encodedPassword);
     }
 
@@ -391,17 +371,15 @@ class AuthenticationServiceImplTest {
         // Arrange
         String username = " ";
         String password = "testpassword";
-        User user = new User();
-        user.setUsername(username);
-        user.setPassword(password);
+
         // Act & Assert
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
-        	 userService.createUser(user);
+            authenticationService.registerUser(username, password);
         });
         assertEquals("Username cannot be null or empty", exception.getMessage());
 
         verify(passwordEncoder, never()).encode(anyString());
-        verify(userRepository, never()).save(any(User.class));
+        verify(authenticationRepository, never()).save(any(User.class));
     }
 
     @Test
@@ -409,17 +387,15 @@ class AuthenticationServiceImplTest {
         // Arrange
         String username = "testuser";
         String password = " ";
-        User user = new User();
-        user.setUsername(username);
-        user.setPassword(password);
+
         // Act & Assert
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
-        	 userService.createUser(user);
+            authenticationService.registerUser(username, password);
         });
         assertEquals("Password cannot be null or empty", exception.getMessage());
 
         verify(passwordEncoder, never()).encode(anyString());
-        verify(userRepository, never()).save(any(User.class));
+        verify(authenticationRepository, never()).save(any(User.class));
     }
 
     @Test
@@ -428,14 +404,14 @@ class AuthenticationServiceImplTest {
         String username = " ";
         String password = "testpassword";
 
-        when(userRepository.findByUsername(username)).thenReturn(null);
+        when(authenticationRepository.findByUsername(username)).thenReturn(null);
 
         // Act
-        User authenticatedUser = userService.authenticateUser(username, password);
+        User authenticatedUser = authenticationService.authenticateUser(username, password);
 
         // Assert
         assertNull(authenticatedUser);
-        verify(userRepository, times(1)).findByUsername(username);
+        verify(authenticationRepository, times(1)).findByUsername(username);
         verify(passwordEncoder, never()).matches(anyString(), anyString());
     }
 
@@ -449,15 +425,15 @@ class AuthenticationServiceImplTest {
         user.setUsername(username);
         user.setPassword("encodedpassword");
 
-        when(userRepository.findByUsername(username)).thenReturn(user);
+        when(authenticationRepository.findByUsername(username)).thenReturn(user);
         when(passwordEncoder.matches(password, user.getPassword())).thenReturn(false);
 
         // Act
-        User authenticatedUser = userService.authenticateUser(username, password);
+        User authenticatedUser = authenticationService.authenticateUser(username, password);
 
         // Assert
         assertNull(authenticatedUser);
-        verify(userRepository, times(1)).findByUsername(username);
+        verify(authenticationRepository, times(1)).findByUsername(username);
         verify(passwordEncoder, times(1)).matches(password, user.getPassword());
     }
 
@@ -466,17 +442,15 @@ class AuthenticationServiceImplTest {
         // Arrange
         String username = null;
         String password = null;
-        User user = new User();
-        user.setUsername(username);
-        user.setPassword(password);
+
         // Act & Assert
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
-        	 userService.createUser(user);
+            authenticationService.registerUser(username, password);
         });
         assertEquals("Username cannot be null or empty", exception.getMessage());
 
         verify(passwordEncoder, never()).encode(anyString());
-        verify(userRepository, never()).save(any(User.class));
+        verify(authenticationRepository, never()).save(any(User.class));
     }
 
     @Test
@@ -484,17 +458,15 @@ class AuthenticationServiceImplTest {
         // Arrange
         String username = "";
         String password = "";
-        User user = new User();
-        user.setUsername(username);
-        user.setPassword(password);
+
         // Act & Assert
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
-        	 userService.createUser(user);
+            authenticationService.registerUser(username, password);
         });
         assertEquals("Username cannot be null or empty", exception.getMessage());
 
         verify(passwordEncoder, never()).encode(anyString());
-        verify(userRepository, never()).save(any(User.class));
+        verify(authenticationRepository, never()).save(any(User.class));
     }
 
     @Test
@@ -503,14 +475,14 @@ class AuthenticationServiceImplTest {
         String username = null;
         String password = null;
 
-        when(userRepository.findByUsername(username)).thenReturn(null);
+        when(authenticationRepository.findByUsername(username)).thenReturn(null);
 
         // Act
-        User authenticatedUser = userService.authenticateUser(username, password);
+        User authenticatedUser = authenticationService.authenticateUser(username, password);
 
         // Assert
         assertNull(authenticatedUser);
-        verify(userRepository, times(1)).findByUsername(username);
+        verify(authenticationRepository, times(1)).findByUsername(username);
         verify(passwordEncoder, never()).matches(anyString(), anyString());
     }
 
@@ -520,14 +492,14 @@ class AuthenticationServiceImplTest {
         String username = "";
         String password = "";
 
-        when(userRepository.findByUsername(username)).thenReturn(null);
+        when(authenticationRepository.findByUsername(username)).thenReturn(null);
 
         // Act
-        User authenticatedUser = userService.authenticateUser(username, password);
+        User authenticatedUser = authenticationService.authenticateUser(username, password);
 
         // Assert
         assertNull(authenticatedUser);
-        verify(userRepository, times(1)).findByUsername(username);
+        verify(authenticationRepository, times(1)).findByUsername(username);
         verify(passwordEncoder, never()).matches(anyString(), anyString());
     }
 }

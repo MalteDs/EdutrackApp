@@ -15,6 +15,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.model.Course;
+import com.example.demo.exeptions.IllegalArgumentException;
 import com.example.demo.model.Role;
 import com.example.demo.model.User;
 import com.example.demo.model.Userrole;
@@ -37,7 +38,6 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 
     @Autowired
     private CourseRepository courseRepo;
-    
     @Autowired
     private RoleService roleService;
 
@@ -54,6 +54,33 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     public User findByUsername(String username) {
         return userRepository.findByUsername(username);
     }
+
+	
+	@Override
+	public void UpdateUser (String username, User updatedUser) {
+
+    User existingUser = findByUsername(username);
+		if (existingUser != null) {
+
+			existingUser.setName(updatedUser.getName());
+			existingUser.setId(updatedUser.getId());
+			existingUser.setCourse(updatedUser.getCourse());
+			existingUser.setIdentificationNumber(updatedUser.getIdentificationNumber());
+			existingUser.setBirthdate(updatedUser.getBirthdate());
+			existingUser.setGrades(updatedUser.getGrades());
+			existingUser.setPassword(updatedUser.getPassword());
+			existingUser.setUsername(updatedUser.getUsername());
+
+			userRepository.save(existingUser);
+		}else {
+			throw new IllegalArgumentException("Not found the user in the BD");
+		}
+	}
+	
+	
+	/*
+	 * Manage sesion
+	 */
 
     @Override
     public void updateUser(User updatedUser) {
@@ -136,7 +163,6 @@ public class UserServiceImpl implements UserService, UserDetailsService {
         userRepository.save(user);
     }
 
-
     @Override
     public boolean authenticateUser(String username, String password) {
         // Validar si el nombre de usuario es nulo o vacío
@@ -177,27 +203,19 @@ public class UserServiceImpl implements UserService, UserDetailsService {
             throw new UsernameNotFoundException("User not found");
             
         }
-        //List<String> roles = roleService.getUserPermissions(user).stream().map(p -> p.getName()).toList();
+        List<String> roles = roleService.getUserPermissions(user).stream().map(p -> p.getName()).toList();
         UserDetails userDetails = org.springframework.security.core.userdetails.User.builder()
             .username(user.getUsername())
             .password("{noop}"+user.getPassword())
-            //.roles(roles.toArray(new String[roles.size()]))
+            .roles(roles.toArray(new String[roles.size()]))
             .build();
         return userDetails;
 	}
 
     
-
-
-    @Override
-    public void logout() {
-        // Manejo de sesión o tokens, si aplica.
-    }
-
     /*
      * Manejo de Estudiantes
      */
-	
     @Override
     @PreAuthorize("hasAnyRole('Student')")
     public void assignCourseStudent(String name, String courseName) {
@@ -223,6 +241,11 @@ public class UserServiceImpl implements UserService, UserDetailsService {
             e.printStackTrace(); // Esto imprimirá el stack trace completo de la excepción
         }
  }
+	@Override
+	public void logout() {
+	
+	}
+	
 
 	/*
 	 * Manage User-Rol
@@ -233,7 +256,6 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 	}
 	@Override
 	public void deleteRole(Userrole userRole) {
-		// TODO Auto-generated method stub
 		userRoleRepository.delete(userRole);
 	}
 	@Override
@@ -246,4 +268,6 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 		}
 		return userList;
 	}
+
+
 }
