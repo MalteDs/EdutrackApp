@@ -29,9 +29,7 @@ public class CourseServiceImpl implements CourseService {
         }
 
         Course course = courseRepository.findByName(name);
-        if (course == null) {
-            throw new RuntimeException("Course with name " + name + " not found");
-        }
+        
         return course;
     }
 }

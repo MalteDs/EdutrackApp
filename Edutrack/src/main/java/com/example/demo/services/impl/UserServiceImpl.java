@@ -144,11 +144,11 @@ public class UserServiceImpl implements UserService, UserDetailsService {
             throw new IllegalArgumentException("El nombre de usuario ya existe");
         }
 
-        // Buscar el curso por el nombre
+        /*// Buscar el curso por el nombre
         Course course = courseRepo.findByName(courseName);
         if (course == null) {
             throw new IllegalArgumentException("El curso especificado no existe");
-        }
+        }*/
 
         // Crear el nuevo usuario
         User user = new User();
@@ -157,7 +157,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
         user.setName(name);
         user.setIdentificationNumber(identificationNumber);
         user.setBirthdate(birthdate);
-        user.setCourse(course); // Asignar el curso
+        //user.setCourse(course); // Asignar el curso
 
         // Guardar el nuevo usuario
         userRepository.save(user);
