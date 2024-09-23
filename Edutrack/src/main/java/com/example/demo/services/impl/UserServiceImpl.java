@@ -2,10 +2,12 @@ package com.example.demo.services.impl;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.time.LocalDate;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.repository.CrudRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -19,10 +21,13 @@ import com.example.demo.model.Role;
 import com.example.demo.model.User;
 import com.example.demo.model.Userrole;
 import com.example.demo.repositories.CourseRepository;
+import com.example.demo.repositories.RoleRepository;
 import com.example.demo.repositories.UserRepository;
 import com.example.demo.repositories.UserRoleRepository;
 import com.example.demo.services.interfaces.RoleService;
 import com.example.demo.services.interfaces.UserService;
+
+import jakarta.transaction.Transactional;
 
 @Service
 public class UserServiceImpl implements UserService, UserDetailsService {
@@ -37,6 +42,8 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     private CourseRepository courseRepo;
     @Autowired
     private RoleService roleService;
+    @Autowired
+    private RoleRepository roleRepository;
 
     
     //Constraseñas
@@ -214,9 +221,25 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 	 * Manage User-Rol
 	 */
 	@Override
-	public void assignRole(Userrole userRole) {
-		userRoleRepository.save(userRole);
-	}
+    @Transactional
+    public void assignRole(Userrole userRole) {
+        if (userRole == null || userRole.getId() == null) {
+            throw new IllegalArgumentException("Userrole or its ID cannot be null");
+        }
+
+        // Verifica que el usuario y el rol existan antes de guardar
+        User user = userRole.getUserCourse();
+        Role role = userRole.getRole();
+
+        if (user == null || role == null) {
+            throw new IllegalArgumentException("User or Role cannot be null in Userrole");
+        }
+
+        // Guarda la relación en la base de datos
+        userRoleRepository.save(userRole);
+    }
+
+
 	@Override
 	public void deleteRole(Userrole userRole) {
 		userRoleRepository.delete(userRole);

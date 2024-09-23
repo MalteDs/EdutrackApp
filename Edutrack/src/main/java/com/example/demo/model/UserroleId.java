@@ -16,7 +16,7 @@ public class UserroleId implements Serializable {
     private static final long serialVersionUID = 3095484627834070549L;
     @Column(name = "user_course_id", nullable = false, length = 10)
     private String userCourseId;
-
+    
     @Column(name = "role_id", nullable = false)
     private Integer roleId;
 

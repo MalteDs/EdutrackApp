@@ -31,6 +31,10 @@ public class User {
     @Column(name = "password", length = Integer.MAX_VALUE)
     private String password;
 
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+	@JoinColumn(name = "role_id", nullable = false)
+	private Role role;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "course_id", nullable = false)
     private Course course;
