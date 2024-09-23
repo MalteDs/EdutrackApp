@@ -10,7 +10,7 @@ public interface UserRepository extends JpaRepository<User, Integer> {
     // Devuelve un Optional para manejo seguro de nulos
     User findByUsername(String username);
     @Transactional
-    void deleteById(@SuppressWarnings("null") String id);
+    void deleteById(@SuppressWarnings("null") Integer id);
 
     
 }

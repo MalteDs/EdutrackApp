@@ -206,7 +206,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
         List<String> roles = roleService.getUserPermissions(user).stream().map(p -> p.getName()).toList();
         UserDetails userDetails = org.springframework.security.core.userdetails.User.builder()
             .username(user.getUsername())
-            .password("{noop}"+user.getPassword())
+            .password(user.getPassword())
             .roles(roles.toArray(new String[roles.size()]))
             .build();
         return userDetails;

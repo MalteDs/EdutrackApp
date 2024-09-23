@@ -27,9 +27,6 @@ public class Permission {
     @Column(name = "name", nullable = false, length = Integer.MAX_VALUE)
     private String name;
 
-	@ManyToOne
-    @JoinColumn(name = "user_id", nullable = false) 
-    private User user;
 
 	public Integer getId() {
 		return id;
