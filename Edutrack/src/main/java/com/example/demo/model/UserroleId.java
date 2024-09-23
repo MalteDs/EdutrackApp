@@ -16,7 +16,7 @@ import java.util.Objects;
 @Embeddable
 public class UserroleId implements Serializable {
     private static final long serialVersionUID = 3095484627834070549L;
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    //@GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "user_course_id", nullable = false, length = 10)
     private Integer userCourseId;
 

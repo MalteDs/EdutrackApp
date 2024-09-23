@@ -54,4 +54,28 @@ public class AuthController {
         }
     }
 
+    @GetMapping("/getAll")
+    public ResponseEntity<List<User>> getAllUsers() {
+        try {
+            List<User> users = userService.findAllUsers();
+            return new ResponseEntity<>(users, HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @GetMapping("/findByUsername")
+    public ResponseEntity<User> getUserByUsername(@RequestParam String username) {
+        try {
+            User user = userService.findByUsername(username);
+            if (user != null) {
+                return new ResponseEntity<>(user, HttpStatus.OK);
+            } else {
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            }
+        } catch (Exception e) {
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
 }

@@ -16,7 +16,7 @@ import java.util.Objects;
 @Embeddable
 public class RolepermissionId implements Serializable {
     private static final long serialVersionUID = -8361773536897746941L;
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    //@GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "role_id", nullable = false)
     private Integer roleId;
 
