@@ -41,6 +41,14 @@ public class User {
 	@OneToMany(mappedBy = "user")
     private List<Grade> grades;
 
+	public List<Grade> getGrades() {
+		return grades;
+	}
+
+	public void setGrades(List<Grade> grades) {
+		this.grades = grades;
+	}
+
 	public void setCourse(Course course) {
 		this.course = course;
 	}

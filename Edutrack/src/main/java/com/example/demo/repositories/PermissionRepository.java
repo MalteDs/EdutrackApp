@@ -11,5 +11,5 @@ import com.example.demo.model.Permission;
 public interface PermissionRepository extends JpaRepository<Permission, Integer> {
 	Permission findByName(String name);
 	@Query("SELECT p FROM Permission p WHERE p.user.id = ?1")
-	List<Permission> findByUser(String userId);	
+	List<Permission> findByUser(Integer userId);	
 }
