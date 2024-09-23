@@ -10,6 +10,8 @@ import org.springframework.security.web.SecurityFilterChain;
 
 import com.example.demo.services.impl.UserServiceImpl;
 
+import jakarta.annotation.PostConstruct;
+
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
@@ -20,9 +22,10 @@ public class SecurityConfig  {
 
     private UserServiceImpl myUserDetailService;
     
+    
     @Autowired
     public void setMyUserDetailService(UserServiceImpl myUserDetailService) {
-    	this.myUserDetailService=myUserDetailService;
+    this.myUserDetailService=myUserDetailService;
     }
     
 

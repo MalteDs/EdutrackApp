@@ -6,7 +6,7 @@ import org.springframework.stereotype.Repository;
 import com.example.demo.model.Schedule;
 
 @Repository
-public interface ScheduleRepository extends JpaRepository<Schedule, String>{
+public interface ScheduleRepository extends JpaRepository<Schedule, Integer>{
 
 	
 }

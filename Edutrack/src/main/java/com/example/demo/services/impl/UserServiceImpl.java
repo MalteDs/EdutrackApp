@@ -6,6 +6,7 @@ import java.util.UUID;
 import java.time.LocalDate;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -23,6 +24,8 @@ import com.example.demo.repositories.UserRepository;
 import com.example.demo.repositories.UserRoleRepository;
 import com.example.demo.services.interfaces.RoleService;
 import com.example.demo.services.interfaces.UserService;
+
+import jakarta.annotation.PostConstruct;
 
 @Service
 public class UserServiceImpl implements UserService, UserDetailsService {
@@ -149,7 +152,6 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 
         // Crear el nuevo usuario
         User user = new User();
-        user.setId(UUID.randomUUID().toString()); // Generar un ID único
         user.setUsername(username);
         user.setPassword(passwordEncoder().encode(password)); // Codificar la contraseña
         user.setName(name);
@@ -195,10 +197,11 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     
     @Override
 	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-		
+		// TODO Auto-generated method stub
         User user = userRepository.findByUsername(username);
         if(user == null) {
             throw new UsernameNotFoundException("User not found");
+            
         }
         List<String> roles = roleService.getUserPermissions(user).stream().map(p -> p.getName()).toList();
         UserDetails userDetails = org.springframework.security.core.userdetails.User.builder()
@@ -213,20 +216,36 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     /*
      * Manejo de Estudiantes
      */
+    @Override
+    @PreAuthorize("hasAnyRole('Student')")
+    public void assignCourseStudent(String name, String courseName) {
+        User usertemp = findByUsername(name);
+        Course course = courseRepo.findByName(courseName);
+        if (usertemp != null && course != null) {
+            usertemp.setCourse(course);
+            userRepository.save(usertemp);
+        }
+    }
+    @PostConstruct
+    public void init() {
+    	try {
+            User user = new User();
+            user.setUsername("admin");
+            user.setPassword(passwordEncoder().encode("admin"));
+            user.setName("Alberto Admin");
+            user.setIdentificationNumber("123456");
+            user.setBirthdate(LocalDate.of(1990, 1, 1));
+            user.setCourse(null);
+            userRepository.save(user);
+        } catch (Exception e) {
+            e.printStackTrace(); // Esto imprimirá el stack trace completo de la excepción
+        }
+ }
 	@Override
 	public void logout() {
 	
 	}
 	
-	/*
-	 * Manage Students
-	 */
-	@Override
-	public void assignCourseStudent(String name,String courseName) {
-		User usertemp=findByUsername(name);
-		Course course=courseRepo.findByName(courseName);
-		usertemp.setCourse(course);
-	}
 
 	/*
 	 * Manage User-Rol
@@ -245,7 +264,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 		List<User> userList = new ArrayList<User>();
 		
 		for (Userrole userRol : userRolList) {
-			userList.add(userRol.getUserCourse());
+			userList.add(userRol.getUser());
 		}
 		return userList;
 	}

@@ -2,6 +2,8 @@ package com.example.demo.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.Hibernate;
@@ -14,10 +16,27 @@ import java.util.Objects;
 @Embeddable
 public class UserroleId implements Serializable {
     private static final long serialVersionUID = 3095484627834070549L;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "user_course_id", nullable = false, length = 10)
-    private String userCourseId;
+    private Integer userCourseId;
 
-    @Column(name = "role_id", nullable = false)
+    public Integer getUserCourseId() {
+		return userCourseId;
+	}
+
+	public void setUserCourseId(Integer userCourseId) {
+		this.userCourseId = userCourseId;
+	}
+
+	public Integer getRoleId() {
+		return roleId;
+	}
+
+	public void setRoleId(Integer roleId) {
+		this.roleId = roleId;
+	}
+
+	@Column(name = "role_id", nullable = false)
     private Integer roleId;
 
     @Override
