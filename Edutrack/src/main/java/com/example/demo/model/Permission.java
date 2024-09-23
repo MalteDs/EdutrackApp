@@ -6,6 +6,8 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -24,6 +26,10 @@ public class Permission {
 
     @Column(name = "name", nullable = false, length = Integer.MAX_VALUE)
     private String name;
+
+	@ManyToOne
+    @JoinColumn(name = "user_id", nullable = false) 
+    private User user;
 
 	public Integer getId() {
 		return id;
