@@ -3,6 +3,7 @@ package com.example.demo.controllers;
 import com.example.demo.model.Role;
 import com.example.demo.model.Permission;
 import com.example.demo.model.Rolepermission;
+import com.example.demo.model.RolepermissionId;
 import com.example.demo.model.User;
 import com.example.demo.services.interfaces.PermissionService;
 import com.example.demo.services.interfaces.RoleService;
@@ -22,6 +23,60 @@ public class RoleController {
 
     @Autowired
     private PermissionService permissionService;
+
+
+    // Crear un nuevo permiso
+    @GetMapping("/createPermission")
+    public ResponseEntity<String> createPermission(
+            @RequestParam String name, 
+            @RequestParam String description) {
+        try {
+            // Crear el objeto Permission
+            Permission permission = new Permission();
+            permission.setName(name);
+            permission.setDescription(description);
+
+            // Guardar el permiso utilizando el servicio
+            permissionService.savePermission(permission);
+
+            return new ResponseEntity<>("Permiso creado exitosamente", HttpStatus.CREATED);
+        } catch (Exception e) {
+            return new ResponseEntity<>("Error al crear el permiso: " + e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    // Endpoint para asociar un permiso a un rol
+    @PostMapping("/assignPermission")
+    public ResponseEntity<String> assignPermissionToRole(
+            @RequestParam String roleName, 
+            @RequestParam String permissionName) {
+        try {
+            Role role = roleService.findByName(roleName);
+            Permission permission = permissionService.findByName(permissionName);
+
+            if (role == null || permission == null) {
+                return new ResponseEntity<>("Rol o permiso no encontrado", HttpStatus.NOT_FOUND);
+            }
+
+            // Crear la clave compuesta
+            RolepermissionId rolePermissionId = new RolepermissionId();
+            /*rolePermissionId.setRoleId(role.getId());
+            rolePermissionId.setPermissionId(permission.getId());*/
+
+            // Crear la relación entre el rol y el permiso
+            Rolepermission rolePermission = new Rolepermission();
+            rolePermission.setId(rolePermissionId);
+            rolePermission.setRole(role);
+            rolePermission.setPermission(permission);
+
+            // Guardar la relación
+            roleService.addPermission(rolePermission);
+
+            return new ResponseEntity<>("Permiso asignado exitosamente", HttpStatus.CREATED);
+        } catch (Exception e) {
+            return new ResponseEntity<>("Error al asignar permiso: " + e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
     // Endpoint para obtener todos los roles
     @GetMapping("/getAllRoles")
     public ResponseEntity<List<Role>> getAllRoles() {

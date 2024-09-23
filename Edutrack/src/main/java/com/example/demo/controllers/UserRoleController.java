@@ -1,10 +1,12 @@
 package com.example.demo.controllers;
 
+import com.example.demo.model.Permission;
 import com.example.demo.model.Role;
 import com.example.demo.model.User;
 import com.example.demo.model.Userrole;
 import com.example.demo.model.UserroleId;
 import com.example.demo.services.impl.UserServiceImpl;
+import com.example.demo.services.interfaces.PermissionService;
 import com.example.demo.services.interfaces.RoleService;
 
 import org.springframework.beans.factory.annotation.Autowired;

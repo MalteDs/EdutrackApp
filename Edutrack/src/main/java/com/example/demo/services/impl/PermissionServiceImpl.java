@@ -30,4 +30,9 @@ public class PermissionServiceImpl implements PermissionService {
 		permissionRepo.delete(permission);
 	}
 
+	@Override
+	public Permission findByName(String name) {
+		return permissionRepo.findByName(name);  // Asegúrate de que este método esté definido en tu repositorio
+	}
+
 }
