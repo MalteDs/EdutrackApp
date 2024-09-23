@@ -8,6 +8,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import com.example.demo.services.interfaces.UserService;
 import com.example.demo.services.impl.UserServiceImpl;
 import com.example.demo.services.interfaces.RoleService;
+import com.example.demo.services.interfaces.PermissionService;
+import com.example.demo.services.impl.PermissionServiceImpl;
 
 import java.util.List;
 import java.util.Map;
@@ -16,6 +18,8 @@ import java.util.HashMap;
 
 import com.example.demo.model.User;
 import com.example.demo.model.Role;
+import com.example.demo.model.Permission;
+
 @Controller
 public class AdminController {
 
@@ -25,6 +29,8 @@ public class AdminController {
     @Autowired
     private RoleService roleService;
 
+    @Autowired
+    private PermissionService permissionService;
 
 
     @GetMapping("/admin/users")
@@ -48,7 +54,9 @@ public class AdminController {
     @GetMapping("/admin/roles")
     public String listRoles(Model model) {
         List<Role> roles = roleService.getAllRoles();
+        List<Permission> permissions = permissionService.showAllPermissions();
         model.addAttribute("roles", roles);
+        model.addAttribute("permissions", permissions);
         model.addAttribute("title", "Gestión de Roles");
         return "admin/role_management";
     }

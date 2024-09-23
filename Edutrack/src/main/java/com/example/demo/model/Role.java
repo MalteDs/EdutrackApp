@@ -14,6 +14,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Getter
 @Setter
@@ -24,6 +25,15 @@ public class Role {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "role_id", nullable = false)
     private Integer id;
+
+	@Column(name = "name", nullable = false, length = Integer.MAX_VALUE)
+    private String name;
+
+    @Column(name = "description", length = Integer.MAX_VALUE)
+    private String description;
+
+    @OneToMany(mappedBy = "role", cascade = CascadeType.ALL)
+    private List<Rolepermission> rolepermissions;
 
     public String getName() {
 		return name;
@@ -53,14 +63,12 @@ public class Role {
 		this.id = id;
 	}
 
-	@Column(name = "name", nullable = false, length = Integer.MAX_VALUE)
-    private String name;
-
-    @Column(name = "description", length = Integer.MAX_VALUE)
-    private String description;
-
-    @OneToMany(mappedBy = "role", cascade = CascadeType.ALL)
-    private List<Rolepermission> rolepermissions;
+	public List<Permission> getPermissions() {
+        return rolepermissions.stream()
+                              .map(Rolepermission::getPermission)
+                              .collect(Collectors.toList());
+    }
+	
 
     public Integer getId() {
 		return id;
