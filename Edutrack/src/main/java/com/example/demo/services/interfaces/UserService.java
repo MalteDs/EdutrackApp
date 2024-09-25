@@ -28,4 +28,5 @@ public interface UserService {
     public List<User> findByRole(Role roleName);
     List<User> findAllUsers();
     public Map<String, Object> getAllUsersWithRoles();
+    public User findById(Integer id);
 }

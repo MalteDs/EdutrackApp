@@ -12,6 +12,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
+import org.springframework.security.web.authentication.logout.LogoutSuccessHandler;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
 import com.example.demo.services.impl.UserServiceImpl;
@@ -56,7 +57,8 @@ public class SecurityConfig  {
                 .logoutRequestMatcher(new AntPathRequestMatcher("/logout", "GET"))
                 .invalidateHttpSession(true)
                 .deleteCookies("JSESSIONID")// Permitir GET
-                .logoutSuccessUrl("/login")  
+                .logoutSuccessUrl("/login") 
+                .logoutSuccessHandler(customLogoutSuccessHandler())
                 .permitAll()
 			)
 			.exceptionHandling(exceptionHandling -> 
@@ -79,6 +81,15 @@ public class SecurityConfig  {
     public AuthenticationSuccessHandler customAuthenticationSuccessHandler() {
         return (request, response, authentication) -> {
             String targetUrl = buildUrlWithForwardedHeaders(request, "/");
+            response.sendRedirect(targetUrl);
+        };
+    }
+
+    @Bean
+    public LogoutSuccessHandler customLogoutSuccessHandler() {
+        return (request, response, authentication) -> {
+            // Construye la URL con los encabezados x-forwarded-* y redirige al usuario tras el logout
+            String targetUrl = buildUrlWithForwardedHeaders(request, "/login?logout");
             response.sendRedirect(targetUrl);
         };
     }

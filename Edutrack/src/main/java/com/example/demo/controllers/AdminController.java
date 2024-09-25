@@ -48,8 +48,6 @@ public class AdminController {
     }
 
 
-
-
     // Página para la gestión de roles y permisos
     @GetMapping("/admin/roles")
     public String listRoles(Model model) {

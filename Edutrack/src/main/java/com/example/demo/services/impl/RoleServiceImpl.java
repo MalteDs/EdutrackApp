@@ -9,6 +9,8 @@ import com.example.demo.model.Role;
 import com.example.demo.model.Rolepermission;
 import com.example.demo.model.User;
 import com.example.demo.model.Permission;
+import com.example.demo.repositories.RoleRepository;
+
 import com.example.demo.repositories.PermissionRepository;
 import com.example.demo.repositories.RoleRepository;
 import com.example.demo.repositories.RolePermissionRepository;
@@ -73,4 +75,10 @@ public class RoleServiceImpl implements RoleService {
 	public List<Permission> getUserPermissions(User user) {
 		return permissionRepository.findByUser(user.getId());
 	}
+
+    @Override
+    public Role findById(Integer id) {
+        return rolRepo.findById(id)
+                .orElse(null); // Devolver null si no se encuentra el rol
+    }
 }

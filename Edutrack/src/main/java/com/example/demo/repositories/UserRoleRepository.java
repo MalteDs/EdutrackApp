@@ -15,4 +15,5 @@ public interface UserRoleRepository extends JpaRepository<Userrole, UserroleId> 
 	
 	List<Userrole> findByRole(Role role);
 	List<Userrole> findByUser(User user);
+	void deleteByUserIdAndRoleId(Integer userId, Integer roleId); 
 }

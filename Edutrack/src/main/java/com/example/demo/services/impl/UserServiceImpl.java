@@ -161,11 +161,6 @@ public class UserServiceImpl implements UserService, UserDetailsService {
             throw new IllegalArgumentException("El nombre de usuario ya existe");
         }
 
-        /*// Buscar el curso por el nombre
-        Course course = courseRepo.findByName(courseName);
-        if (course == null) {
-            throw new IllegalArgumentException("El curso especificado no existe");
-        }*/
 
         // Crear el nuevo usuario
         User user = new User();
@@ -204,7 +199,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
      * Manejo de Estudiantes
      */
     @Override
-    @PreAuthorize("hasAnyRole('Student')")
+    @PreAuthorize("hasAnyRole('MANAGE-UER')")
     public void assignCourseStudent(String name, String courseName) {
         User usertemp = findByUsername(name);
         Course course = courseRepo.findByName(courseName);
@@ -288,5 +283,17 @@ public class UserServiceImpl implements UserService, UserDetailsService {
         List<Userrole> userroles = userRoleRepository.findByUser(user);
         return userroles.stream().map(Userrole::getRole).collect(Collectors.toList());
     }
+
+    @Override
+    public User findById(Integer id) {
+        return userRepository.findById(id).orElse(null);
+    }
+
+    @Transactional
+    public void removeRole(Integer userId, Integer roleId) {
+        // Llamar al repositorio para eliminar el Userrole basado en userId y roleId
+        userRoleRepository.deleteByUserIdAndRoleId(userId, roleId);
+    }
+    
 }
 
