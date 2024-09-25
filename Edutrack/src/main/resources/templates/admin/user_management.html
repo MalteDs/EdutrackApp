@@ -41,12 +41,12 @@
                     </ul>
                 </td>
                 <td>
-                    <!-- Botón para eliminar roles de un usuario -->
-                    <button th:each="role : ${userRoles.get(user.id)}"
-                    th:onclick="|window.location.href='/admin/users/remove-role/${user.id}/${role.id}'|">
-                    Eliminar Rol
-                    </button>
-
+                    <!-- Formulario para eliminar roles de un usuario -->
+                    <form th:each="role : ${userRoles.get(user.id)}" 
+                          th:action="@{/admin/users/remove-role/{userId}/{roleId}(userId=${user.id},roleId=${role.id})}" 
+                          method="post">
+                        <button type="submit">Eliminar Rol</button>
+                    </form>
                 </td>
             </tr>
         </tbody>
