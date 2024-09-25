@@ -36,4 +36,9 @@ public class PermissionServiceImpl implements PermissionService {
 		return permissionRepo.findByName(name);  // Asegúrate de que este método esté definido en tu repositorio
 	}
 
+	@Override
+    public Permission findById(Integer id) {
+        return permissionRepo.findById(id).orElse(null);
+    }
+
 }

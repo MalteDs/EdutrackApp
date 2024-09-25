@@ -9,4 +9,6 @@ public interface PermissionService {
 	public void savePermission(Permission permission); 
 	public void deletePermission(Permission permission);
 	public Permission findByName(String name);  
+	Permission findById(Integer id);
+
 }

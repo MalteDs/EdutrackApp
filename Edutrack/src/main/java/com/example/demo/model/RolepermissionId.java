@@ -36,4 +36,8 @@ public class RolepermissionId implements Serializable {
         return Objects.hash(roleId, permissionsId);
     }
 
+    public void setPermissionId(Integer permissionId) {
+        this.permissionsId = permissionId;
+    }
+
 }
