@@ -40,4 +40,8 @@ public class RolepermissionId implements Serializable {
         this.permissionsId = permissionId;
     }
 
+	public void setRoleId(Integer roleId) {
+		this.roleId = roleId;
+	}
+
 }

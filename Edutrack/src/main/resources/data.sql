@@ -44,12 +44,13 @@ INSERT INTO "user" (name, identification_number, birthdate, username, password, 
 ('Ana Torres', '2233445566', '1985-02-28', 'ana.torres', '{bcrypt}$2a$10$uQ1Finar3etMXR4SQPWHDOBFht2eu8jW0oIV5j7KVx78y4xJU7URG', NULL),  -- Coordinador
 ('Luis Martínez', '3344556677', '1990-05-12', 'luis.martinez', '{bcrypt}$2a$10$uQ1Finar3etMXR4SQPWHDOBFht2eu8jW0oIV5j7KVx78y4xJU7URG', NULL);  -- Asistente
 INSERT INTO userrole (user_id, role_id) VALUES 
-(1, 3),  -- Juan Pérez (Estudiante) asignado como Estudiante
+(1, 1),  -- Admin (Admin) asignado como Admin
 (2, 3),  -- Juan Pérez (Estudiante) asignado como Estudiante
-(3, 1),  -- María López (Administrador) asignado como Administrador
-(4, 2),  -- Carlos Gómez (Profesor) asignado como Profesor
-(5, 4),  -- Ana Torres (Coordinador) asignado como Coordinador
-(6, 5);  -- Luis Martínez (Asistente) asignado como Asistente
+(3, 3),  -- Carlos Zuluaga (Estudiante) asignado como Estudiante
+(4, 1),  -- María López (Administrador) asignado como Administrador
+(5, 2),  -- Carlos Gómez (Profesor) asignado como Profesor
+(6, 4),  -- Ana Torres (Coordinador) asignado como Coordinador
+(7, 5);  -- Luis Martínez (Asistente) asignado como Asistente
 INSERT INTO grades (final_grade, observations, user_course_id, subject_id) VALUES 
 (4.5, 'Excelente desempeño en matemáticas.', 1, 1),  -- Estudiante en curso 1-A, materia Matemáticas
 (3.8, 'Buena participación en lengua y literatura.', 1, 2),  -- Estudiante en curso 1-A, materia Lengua y Literatura

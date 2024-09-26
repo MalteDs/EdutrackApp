@@ -65,7 +65,7 @@ public class Role {
 
 	public List<Permission> getPermissions() {
         return rolepermissions.stream()
-                              .map(Rolepermission::getPermission)
+                              .map(Rolepermission::getPermissions)
                               .collect(Collectors.toList());
     }
 	

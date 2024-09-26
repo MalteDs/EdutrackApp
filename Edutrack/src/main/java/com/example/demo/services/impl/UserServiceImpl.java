@@ -191,6 +191,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
             .password(user.getPassword())
             .roles(roles.toArray(new String[roles.size()]))
             .build();
+        System.out.println(roles);
         return userDetails;
 	}
 

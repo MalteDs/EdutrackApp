@@ -4,6 +4,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import com.example.demo.services.interfaces.UserService;
 import com.example.demo.services.impl.UserServiceImpl;
@@ -34,6 +35,7 @@ public class AdminController {
 
 
     @GetMapping("/admin/users")
+    @PreAuthorize("hasRole('MANAGE_USERS')")
     public String listUsers(Model model) {
         Map<String, Object> usersData = userService.getAllUsersWithRoles();
         List<User> users = (List<User>) usersData.get("users");
@@ -50,6 +52,7 @@ public class AdminController {
 
     // Página para la gestión de roles y permisos
     @GetMapping("/admin/roles")
+    @PreAuthorize("hasRole('MANAGE_USERS')")
     public String listRoles(Model model) {
         List<Role> roles = roleService.getAllRoles();
         List<Permission> permissions = permissionService.showAllPermissions();

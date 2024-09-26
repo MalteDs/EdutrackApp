@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -34,6 +35,7 @@ public class AuthController {
     private UserService userService;
     // Crear un usuario (método POST)
     @PostMapping("/register")
+    @PreAuthorize("hasRole('MANAGE_USERS')")
     public ResponseEntity<String> registerUser(
         @RequestParam String username,
         @RequestParam String password,
@@ -55,6 +57,7 @@ public class AuthController {
     }
 
     @GetMapping("/getAll")
+    @PreAuthorize("hasRole('MANAGE_USERS')")
     public ResponseEntity<List<User>> getAllUsers() {
         try {
             List<User> users = userService.findAllUsers();
@@ -65,6 +68,7 @@ public class AuthController {
     }
 
     @GetMapping("/findByUsername")
+    @PreAuthorize("hasRole('MANAGE_USERS')")
     public ResponseEntity<User> getUserByUsername(@RequestParam String username) {
         try {
             User user = userService.findByUsername(username);

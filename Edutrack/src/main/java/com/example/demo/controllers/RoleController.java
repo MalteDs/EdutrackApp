@@ -7,6 +7,7 @@ import com.example.demo.model.RolepermissionId;
 import com.example.demo.services.interfaces.PermissionService;
 import com.example.demo.services.interfaces.RoleService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -23,6 +24,7 @@ public class RoleController {
 
     // Crear un nuevo rol
     @PostMapping("/create")
+    @PreAuthorize("hasRole('MANAGE_USERS')")
     public String createRole(@RequestParam String name, RedirectAttributes redirectAttributes) {
         try {
             Role role = new Role();
@@ -37,6 +39,7 @@ public class RoleController {
 
     // Eliminar un rol
     @GetMapping("/delete/{id}")
+    @PreAuthorize("hasRole('MANAGE_USERS')")
     public String deleteRole(@PathVariable Integer id, RedirectAttributes redirectAttributes) {
         try {
             Role role = roleService.findById(id);
@@ -54,6 +57,7 @@ public class RoleController {
 
     // Asignar permiso a un rol
     @PostMapping("/assign-permission")
+    @PreAuthorize("hasRole('MANAGE_USERS')")
     public String assignPermissionToRole(
             @RequestParam("roleId") Integer roleId,
             @RequestParam("permissionId") Integer permissionId,
@@ -83,4 +87,12 @@ public class RoleController {
         }
         return "redirect:/admin/roles";
     }
+
+	public RoleService getRoleService() {
+		return roleService;
+	}
+
+	public void setRoleService(RoleService roleService) {
+		this.roleService = roleService;
+	}
 }

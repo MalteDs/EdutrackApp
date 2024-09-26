@@ -7,6 +7,7 @@ import com.example.demo.model.UserroleId;
 import com.example.demo.services.impl.UserServiceImpl;
 import com.example.demo.services.interfaces.RoleService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -24,6 +25,7 @@ public class UserRoleController {
 
     // Asignar un rol a un usuario
     @PostMapping("/assign-role")
+    @PreAuthorize("hasRole('MANAGE_USERS') or hasRole('MANAGE_ROLES')")
     public String assignRole(
             @RequestParam("userId") Integer userId, 
             @RequestParam("roleId") Integer roleId, 
