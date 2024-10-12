@@ -200,13 +200,14 @@ public class UserServiceImpl implements UserService, UserDetailsService {
      * Manejo de Estudiantes
      */
     @Override
-    @PreAuthorize("hasAnyRole('MANAGE-UER')")
+    @PreAuthorize("hasAnyRole('MANAGE_USERS')")
     public void assignCourseStudent(String name, String courseName) {
         User usertemp = findByUsername(name);
         Course course = courseRepo.findByName(courseName);
         if (usertemp != null && course != null) {
             usertemp.setCourse(course);
             userRepository.save(usertemp);
+            
         }
     }
     @PostConstruct
