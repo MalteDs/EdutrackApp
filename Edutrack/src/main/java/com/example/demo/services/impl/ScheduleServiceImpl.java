@@ -5,14 +5,17 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.example.demo.model.Schedule;
+import com.example.demo.model.User;
 import com.example.demo.repositories.ScheduleRepository;
 import com.example.demo.services.interfaces.ScheduleService;
+import com.example.demo.services.interfaces.UserService;
 
 public class ScheduleServiceImpl implements ScheduleService{
 
 	@Autowired
     private ScheduleRepository scheduleRepo;
-
+	@Autowired
+    private UserService userService;
 
 	@Override
 	public void createSchedule(Schedule newSchedule) {
@@ -41,25 +44,26 @@ public class ScheduleServiceImpl implements ScheduleService{
 	
 	@Override
 	public List<Schedule> getScheduleByTeacher(Integer teacherID) {
-		// TODO Auto-generated method stub
-		return null;
+		return scheduleRepo.findByTeacher(teacherID);
 	}
 
 	@Override
 	public List<Schedule> getScheduleByCourse(Integer courseID) {
-		// TODO Auto-generated method stub
-		return null;
+		return scheduleRepo.findByTeacher(courseID);
 	}
 
 	@Override
 	public Schedule getScheduleByID(Integer scheduleID) {
-		// TODO Auto-generated method stub
-		return null;
+		
+		return scheduleRepo.findById(scheduleID).get();
 	}
 
 	@Override
 	public void setTeacherFromSchedule(Integer scheduleID, Integer newteacherID) {
-		// TODO Auto-generated method stub
+		Schedule schedule = getScheduleByID(scheduleID);
+		User newTeacher= userService.findById(newteacherID);
+		
+		scheduleRepo.save(schedule);
 		
 	}
 
