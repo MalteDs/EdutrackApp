@@ -13,13 +13,8 @@ import java.util.Optional;
 @Repository
 public interface ScheduleRepository extends JpaRepository<Schedule, Integer>{
 
-	/*@Query(value = "Select final_grade from grades where"
-			+ "user_course_id = ?1 and subject_id = ?2 ",
-			nativeQuery = true)
-	BigDecimal findGradeByStudentSubject(Integer studentId, Integer subjectId);
-	*/
-	@Query(value = "Select * from schedule where"
-			+ "user_course_id = ?1 ",
+	@Query(value = "Select * from schedule where "
+			+ "user_course_id = ?1",
 			nativeQuery = true)
 	List<Schedule> findByTeacher(Integer teacherID);
 	

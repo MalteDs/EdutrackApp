@@ -45,6 +45,7 @@ public class SecurityConfig  {
     @Bean
 	SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		http
+			.csrf(c -> c.disable())
 			.authorizeHttpRequests((authorize) -> authorize
 				.requestMatchers("/", "/login",  "/css/**", "/images/**").permitAll()  // acceso público a login, register y recursos estáticos
 				.anyRequest().authenticated()  // Requiere autenticación para las demás rutas

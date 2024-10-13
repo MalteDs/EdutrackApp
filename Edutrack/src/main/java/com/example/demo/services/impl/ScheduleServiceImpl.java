@@ -2,14 +2,16 @@ package com.example.demo.services.impl;
 
 import java.util.List;
 
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.example.demo.model.Schedule;
 import com.example.demo.model.User;
 import com.example.demo.repositories.ScheduleRepository;
 import com.example.demo.services.interfaces.ScheduleService;
 import com.example.demo.services.interfaces.UserService;
-
+@Service
 public class ScheduleServiceImpl implements ScheduleService{
 
 	@Autowired
@@ -54,7 +56,6 @@ public class ScheduleServiceImpl implements ScheduleService{
 
 	@Override
 	public Schedule getScheduleByID(Integer scheduleID) {
-		
 		return scheduleRepo.findById(scheduleID).get();
 	}
 
@@ -62,9 +63,8 @@ public class ScheduleServiceImpl implements ScheduleService{
 	public void setTeacherFromSchedule(Integer scheduleID, Integer newteacherID) {
 		Schedule schedule = getScheduleByID(scheduleID);
 		User newTeacher= userService.findById(newteacherID);
-		
+		schedule.setUserCourse(newTeacher);
 		scheduleRepo.save(schedule);
-		
 	}
 
 
