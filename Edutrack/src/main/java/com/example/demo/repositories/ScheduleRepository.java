@@ -18,7 +18,7 @@ public interface ScheduleRepository extends JpaRepository<Schedule, Integer>{
 			nativeQuery = true)
 	List<Schedule> findByTeacher(Integer teacherID);
 	
-	@Query(value = "Select * from schedule where"
+	@Query(value = "Select * from schedule where "
 			+ "course_id = ?1 ",
 			nativeQuery = true)
 	List<Schedule> findByCourse(Integer courseID);

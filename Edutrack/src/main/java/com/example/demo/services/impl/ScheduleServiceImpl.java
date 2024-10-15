@@ -51,7 +51,7 @@ public class ScheduleServiceImpl implements ScheduleService{
 
 	@Override
 	public List<Schedule> getScheduleByCourse(Integer courseID) {
-		return scheduleRepo.findByTeacher(courseID);
+		return scheduleRepo.findByCourse(courseID);
 	}
 
 	@Override
