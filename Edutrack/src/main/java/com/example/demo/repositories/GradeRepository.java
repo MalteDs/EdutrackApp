@@ -17,10 +17,10 @@ public interface GradeRepository extends JpaRepository<Grade, Integer> {
 			nativeQuery = true)
 	BigDecimal findGradeByStudentSubject(Integer studentId, Integer subjectId);
 	
-	@Query(value = "Select final_grade from grades where "
+	@Query(value = "Select * from grades where "
 			+ "user_course_id = ?1",
 			nativeQuery = true)
-	List<BigDecimal> findAllGradeByStudent(Integer studentId);
+	List<Grade> findAllGradeByStudent(Integer studentId);
 	
 	@Query(value = "Select * from grades where "
 			+ "user_course_id = ?1 and subject_id = ?2 ",

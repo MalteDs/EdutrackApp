@@ -2,15 +2,12 @@ package com.example.demo.services.impl;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
 import java.time.LocalDate;
 import java.util.stream.Collectors;
 import java.util.Map;
 import java.util.HashMap;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.repository.CrudRepository;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -25,7 +22,6 @@ import com.example.demo.model.Role;
 import com.example.demo.model.User;
 import com.example.demo.model.Userrole;
 import com.example.demo.repositories.CourseRepository;
-import com.example.demo.repositories.RoleRepository;
 import com.example.demo.repositories.UserRepository;
 import com.example.demo.repositories.UserRoleRepository;
 import com.example.demo.services.interfaces.RoleService;
@@ -47,8 +43,6 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     private CourseRepository courseRepo;
     @Autowired
     private RoleService roleService;
-    @Autowired
-    private RoleRepository roleRepository;
 
     
     //Constraseñas

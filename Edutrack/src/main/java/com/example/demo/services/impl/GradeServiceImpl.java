@@ -28,7 +28,7 @@ public class GradeServiceImpl implements GradeService{
 	}
 
 	@Override
-	public List<BigDecimal> findAllGradeStudent(Integer studentId) {
+	public List<Grade> findAllGradeStudent(Integer studentId) {
 		return gradeRepository.findAllGradeByStudent(studentId);
 	}
 
@@ -38,8 +38,5 @@ public class GradeServiceImpl implements GradeService{
 		gradeStudent.setFinalGrade(newGrade);
 		assigGrade(gradeStudent);
 	}
-	
-	
-	
 
 }

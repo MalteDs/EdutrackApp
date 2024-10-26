@@ -8,6 +8,7 @@ import com.example.demo.model.Grade;
 public interface GradeService {
 	void assigGrade(Grade grade);
 	BigDecimal findGradeStudentSubject(Integer studentId, Integer subjectId);
-	List<BigDecimal> findAllGradeStudent(Integer studentId);
+	List<Grade> findAllGradeStudent(Integer studentId);
 	void updateGradeStudentSubject(Integer studentId, Integer subjectId, BigDecimal newGrade);
+	
 }

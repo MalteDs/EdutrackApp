@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.demo.model.Grade;
 import com.example.demo.model.Schedule;
 import com.example.demo.model.Subject;
 import com.example.demo.services.interfaces.GradeService;
@@ -93,9 +94,23 @@ public class TempController {
 	 }
 	 
 	 @GetMapping("grade/student/{id}")
-	 public  List<BigDecimal> gradeStudenbySubject(@PathVariable("id") Integer idS) {
-		 return gradeService.findAllGradeStudent(idS);
+	 public List<GradeDTO> allGradesStuden(@PathVariable("id") Integer id) {
+		 List<Grade> studentGrades=gradeService.findAllGradeStudent(id);
+		 return studentGrades.stream()
+	                .map(grade -> {
+	                    GradeDTO dto = new GradeDTO();
+	                    dto.setStudent(grade.getUser().getName());
+	                    dto.setObservations(grade.getObservations());
+	                    dto.setGrade(grade.getFinalGrade());
+	                    dto.setSubject(grade.getSubjectGrade().getName());
+	                    dto.setPass(grade.getFinalGrade().compareTo(grade.getSubjectGrade().getMinimumPassingGrade())>=0  );
+	                    return dto;
+	                })
+	                .collect(Collectors.toList());
+		 
 	 }
+	 
+	
 	 
 	 
 }
