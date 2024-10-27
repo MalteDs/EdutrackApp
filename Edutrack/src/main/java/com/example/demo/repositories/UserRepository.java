@@ -11,6 +11,4 @@ public interface UserRepository extends JpaRepository<User, Integer> {
     User findByUsername(String username);
     @Transactional
     void deleteById(@SuppressWarnings("null") Integer id);
-
-    
 }

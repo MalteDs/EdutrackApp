@@ -11,8 +11,6 @@ import com.example.demo.model.User;
 import com.example.demo.repositories.ScheduleRepository;
 import com.example.demo.services.interfaces.ScheduleService;
 import com.example.demo.services.interfaces.UserService;
-
-
 @Service
 public class ScheduleServiceImpl implements ScheduleService{
 
