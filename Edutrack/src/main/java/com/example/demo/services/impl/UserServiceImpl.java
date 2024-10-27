@@ -22,7 +22,6 @@ import com.example.demo.model.Role;
 import com.example.demo.model.User;
 import com.example.demo.model.Userrole;
 import com.example.demo.repositories.CourseRepository;
-import com.example.demo.repositories.RoleRepository;
 import com.example.demo.repositories.UserRepository;
 import com.example.demo.repositories.UserRoleRepository;
 import com.example.demo.services.interfaces.RoleService;
@@ -44,8 +43,6 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     private CourseRepository courseRepo;
     @Autowired
     private RoleService roleService;
-    @Autowired
-    private RoleRepository roleRepository;
 
     
     //Constraseñas
@@ -197,13 +194,14 @@ public class UserServiceImpl implements UserService, UserDetailsService {
      * Manejo de Estudiantes
      */
     @Override
-    @PreAuthorize("hasAnyRole('MANAGE-UER')")
+    @PreAuthorize("hasAnyRole('MANAGE_USERS')")
     public void assignCourseStudent(String name, String courseName) {
         User usertemp = findByUsername(name);
         Course course = courseRepo.findByName(courseName);
         if (usertemp != null && course != null) {
             usertemp.setCourse(course);
             userRepository.save(usertemp);
+            
         }
     }
     @PostConstruct
@@ -294,4 +292,3 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     }
     
 }
-

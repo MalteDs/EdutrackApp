@@ -4,6 +4,11 @@ import com.example.demo.model.Schedule;
 
 
 public interface ScheduleService {
-	public List<Schedule> showAllSchedules();
-
+	void createSchedule(Schedule newSchedule);
+	List<Schedule> getScheduleByTeacher(Integer teacherID);
+	List<Schedule> getScheduleByCourse(Integer courseID);
+	Schedule getScheduleByID(Integer scheduleID);
+	void setTeacherFromSchedule(Integer scheduleID, Integer newteacherID);
+	
+	
 }

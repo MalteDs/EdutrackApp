@@ -1,6 +1,5 @@
 package com.example.demo.controllers;
 
-import com.example.demo.dto.TeacherAssignmentDTO;
 import com.example.demo.model.User;
 import com.example.demo.model.Course;
 import com.example.demo.services.interfaces.UserService;
@@ -23,17 +22,21 @@ public class TeacherController {
     @Autowired
     private CourseService courseService;
 
-    // Asigna un docente a una materia
+    // Asigna un docente a una materia usando RequestParam
     @PostMapping("/assign")
-    public ResponseEntity<String> assignTeacherToCourse(@RequestBody TeacherAssignmentDTO assignmentDTO) {
-        User teacher = userService.findByUsername(assignmentDTO.getTeacherId());
-        Course course = courseService.findByName(assignmentDTO.getCourseId());
+    public ResponseEntity<String> assignTeacherToCourse(
+            @RequestParam String teacherName, 
+            @RequestParam String courseName) {
+        
+        User teacher = userService.findByUsername(teacherName);
+        Course course = courseService.findByName(courseName);
 
         if (teacher == null || course == null) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Docente o materia no encontrada");
         }
 
-        userService.assignCourseStudent(teacher.getUsername(), course.getName());
+        teacher.setCourse(course); // Asigna el curso al docente
+        courseService.saveCourse(course); // Guarda los cambios en el curso
 
         return ResponseEntity.ok("Docente asignado a la materia exitosamente");
     }

@@ -12,7 +12,6 @@ import com.example.demo.model.Permission;
 import com.example.demo.repositories.RoleRepository;
 
 import com.example.demo.repositories.PermissionRepository;
-import com.example.demo.repositories.RoleRepository;
 import com.example.demo.repositories.RolePermissionRepository;
 import com.example.demo.services.interfaces.RoleService;
 

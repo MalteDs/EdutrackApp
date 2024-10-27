@@ -1,4 +1,5 @@
-INSERT INTO course (name, capacity) VALUES ('1-A', 30),
+INSERT INTO course (name, capacity) VALUES
+('1-A', 30),
 ('1-B', 30),
 ('8-A', 25),
 ('8-B', 25),

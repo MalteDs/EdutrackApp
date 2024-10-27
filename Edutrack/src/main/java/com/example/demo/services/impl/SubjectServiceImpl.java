@@ -3,11 +3,13 @@ package com.example.demo.services.impl;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.example.demo.model.Subject;
 import com.example.demo.repositories.SubjectRepository;
 import com.example.demo.services.interfaces.SubjectService;
 
+@Service
 public class SubjectServiceImpl implements SubjectService{
 
 	@Autowired
