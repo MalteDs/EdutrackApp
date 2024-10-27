@@ -23,7 +23,6 @@ public class GradeServiceImpl implements GradeService{
 
 	@Override
 	public BigDecimal findGradeStudentSubject(Integer studentId, Integer subjectId) {
-		// TODO Auto-generated method stub
 		return gradeRepository.findGradeByStudentSubject(studentId, subjectId);
 	}
 
