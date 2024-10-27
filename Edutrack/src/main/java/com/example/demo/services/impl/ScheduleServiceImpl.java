@@ -21,7 +21,6 @@ public class ScheduleServiceImpl implements ScheduleService{
 
 	@Override
 	public void createSchedule(Schedule newSchedule) {
-		// TODO Auto-generated method stub
 		String startTime=newSchedule.getStartTime();
 		String endTime=newSchedule.getEndTime();
 		if(validateHour(startTime, endTime)) {

@@ -24,7 +24,7 @@ public class CourseServiceImpl implements CourseService {
 
     @Override
     public Course findByName(String name) {
-        if (name == null || name.trim().isEmpty()) {
+        if (name == null) {
             throw new IllegalArgumentException("Course name cannot be null or empty");
         }
 

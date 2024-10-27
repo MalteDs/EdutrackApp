@@ -41,7 +41,7 @@ public class AuthController {
         @RequestParam String password,
         @RequestParam String name,
         @RequestParam String identificationNumber,
-        @RequestParam String birthdate  // Formato esperado: YYYY-MM-DD
+        @RequestParam String birthdate 
         ) {
 
         try {

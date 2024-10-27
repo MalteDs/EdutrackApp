@@ -7,16 +7,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 
 import com.example.demo.services.interfaces.UserService;
-import com.example.demo.services.impl.UserServiceImpl;
 import com.example.demo.services.interfaces.RoleService;
 import com.example.demo.services.interfaces.PermissionService;
-import com.example.demo.services.impl.PermissionServiceImpl;
-
 import java.util.List;
 import java.util.Map;
-import java.util.HashMap;
-
-
 import com.example.demo.model.User;
 import com.example.demo.model.Role;
 import com.example.demo.model.Permission;
