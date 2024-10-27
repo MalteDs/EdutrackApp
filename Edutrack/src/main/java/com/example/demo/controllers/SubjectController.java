@@ -15,8 +15,7 @@ import com.example.demo.model.Subject;
 
     
 @RestController
-@RequestMapping("/api")
-
+@RequestMapping("/api/subject")
 public class SubjectController {
 
     @Autowired
@@ -27,7 +26,7 @@ public class SubjectController {
 		return subjectService.showAllSubjects();
 	}
 	 
-	@GetMapping("/subject/{name}")
+	@GetMapping("/{name}")
 	public Subject  showOneSubject(@PathVariable("name") String name) {
 		return subjectService.findByName(name);
 	}

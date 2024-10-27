@@ -17,18 +17,18 @@ import com.example.demo.services.interfaces.GradeService;
 import com.example.demo.DTO.GradeDTO;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/grade")
 public class GradesController{
 	
 	@Autowired
 	GradeService gradeService;
 	
-	@GetMapping("grade/student/subject")
+	@GetMapping("student/subject")
 	public BigDecimal gradeStudenOneSubject(@RequestParam("idS") Integer idS, @RequestParam("idSubject") Integer idSubject) { 
 		return gradeService.findGradeStudentSubject(idS, idSubject);
 	 }
 	 
-	@GetMapping("grade/student/{id}")
+	@GetMapping("student/{id}")
 	public List<GradeDTO> allGradesStuden(@PathVariable("id") Integer id) {
 		List<Grade> studentGrades=gradeService.findAllGradeStudent(id);
 		return studentGrades.stream()
