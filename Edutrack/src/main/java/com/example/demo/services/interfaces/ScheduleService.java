@@ -9,6 +9,4 @@ public interface ScheduleService {
 	List<Schedule> getScheduleByCourse(Integer courseID);
 	Schedule getScheduleByID(Integer scheduleID);
 	void setTeacherFromSchedule(Integer scheduleID, Integer newteacherID);
-	
-	
 }

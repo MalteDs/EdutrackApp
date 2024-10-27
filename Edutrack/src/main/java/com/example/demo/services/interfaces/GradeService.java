@@ -10,5 +10,4 @@ public interface GradeService {
 	BigDecimal findGradeStudentSubject(Integer studentId, Integer subjectId);
 	List<Grade> findAllGradeStudent(Integer studentId);
 	void updateGradeStudentSubject(Integer studentId, Integer subjectId, BigDecimal newGrade);
-	
 }
