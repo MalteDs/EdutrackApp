@@ -186,19 +186,8 @@
 						"method": "POST",
 						"header": [],
 						"body": {
-							"mode": "formdata",
-							"formdata": [
-								{
-									"key": "name",
-									"value": "z-1",
-									"type": "text"
-								},
-								{
-									"key": "capacity",
-									"value": "40",
-									"type": "text"
-								}
-							]
+							"mode": "raw",
+							"raw": "{\r\n    \"id\":6,\r\n    \"name\": \"z-1\",\r\n    \"capacity\":40\r\n}"
 						},
 						"url": {
 							"raw": "localhost:8080/Edutrack/api/course",
@@ -452,7 +441,7 @@
 			"name": "Subject",
 			"item": [
 				{
-					"name": "New Request",
+					"name": "showSubjects",
 					"request": {
 						"method": "GET",
 						"header": [],
@@ -473,13 +462,13 @@
 					"response": []
 				},
 				{
-					"name": "New Request",
+					"name": "saveSubject",
 					"request": {
 						"method": "POST",
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"id\": 6,\r\n\"name\": \"Sistemas\",\r\n\"description\": \"sistemas de computo\",\r\n\"minimum_passing_grade\": 3.0\r\n}",
+							"raw": "{\r\n    \"id\": 6,\r\n\"name\": \"Sistemas\",\r\n\"description\": \"sistemas de computo\",\r\n\"minimumPassingGrade\": 3.0\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -502,7 +491,7 @@
 					"response": []
 				},
 				{
-					"name": "New Request",
+					"name": "showOneSubject",
 					"request": {
 						"method": "GET",
 						"header": [],
@@ -523,7 +512,7 @@
 					"response": []
 				},
 				{
-					"name": "New Request Copy",
+					"name": "deleteSubject",
 					"request": {
 						"method": "DELETE",
 						"header": [],
@@ -557,7 +546,7 @@
 			"name": "permission",
 			"item": [
 				{
-					"name": "New Request",
+					"name": "getAllPermissions",
 					"request": {
 						"method": "GET",
 						"header": [],
@@ -577,7 +566,7 @@
 					"response": []
 				},
 				{
-					"name": "New Request",
+					"name": "getPermissionByName",
 					"request": {
 						"method": "GET",
 						"header": []
@@ -585,7 +574,7 @@
 					"response": []
 				},
 				{
-					"name": "New Request",
+					"name": "createPermission",
 					"request": {
 						"method": "POST",
 						"header": [],
@@ -620,7 +609,7 @@
 					"response": []
 				},
 				{
-					"name": "New Request",
+					"name": "deletePermission",
 					"request": {
 						"method": "DELETE",
 						"header": [],
@@ -666,7 +655,7 @@
 			"name": "grades",
 			"item": [
 				{
-					"name": "New Request",
+					"name": "get grade to student in subject",
 					"request": {
 						"method": "GET",
 						"header": []
@@ -674,10 +663,109 @@
 					"response": []
 				},
 				{
-					"name": "New Request",
+					"name": "asign grade to user",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"grade\": 3.2,\r\n  \"student\": 2,\r\n  \"subject\": 1,\r\n  \"observations\": \"Desempeño Regular\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/Edutrack/api/grade/grade",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"Edutrack",
+								"api",
+								"grade",
+								"grade"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "view grade",
 					"request": {
 						"method": "GET",
-						"header": []
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/Edutrack/api/grade/student/2",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"Edutrack",
+								"api",
+								"grade",
+								"student",
+								"2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "edit grade",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\"final-grade\": 5,\r\n  \"user_course_id\": 2,\r\n  \"subject_id\": 1,\r\n  \"observations\": \"Desempeño Excelente\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/Edutrack/grade/grade/student/2/subject/1",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"Edutrack",
+								"grade",
+								"grade",
+								"student",
+								"2",
+								"subject",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "view grade Copy",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/Edutrack/api/grade/student/2",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"Edutrack",
+								"api",
+								"grade",
+								"student",
+								"2"
+							]
+						}
 					},
 					"response": []
 				}
@@ -687,55 +775,148 @@
 			"name": "schedule",
 			"item": [
 				{
-					"name": "New Request",
+					"name": "get teacher in schedule",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/Edutrack/api/schedule/teacher/3",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"Edutrack",
+								"api",
+								"schedule",
+								"teacher",
+								"3"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get course in schedule",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/Edutrack/api/schedule/course/2",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"Edutrack",
+								"api",
+								"schedule",
+								"course",
+								"2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "createSchedule",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"startTime\": \"08:00\",\r\n  \"endTime\": \"10:30\",\r\n  \"classroom\": \"A1\",\r\n  \"days\": \"Sabado, Domingo\",\r\n  \"course\": 2,\r\n  \"subject\": 1,\r\n  \"userCourse\": 3\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/Edutrack/api/schedule/",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"Edutrack",
+								"api",
+								"schedule",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get teacher in schedule Copy",
 					"request": {
 						"method": "GET",
 						"header": []
 					},
 					"response": []
+				},
+				{
+					"name": "updateTeacherInSchedule",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Successful POST request\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/Edutrack/api/schedule/5/5",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"Edutrack",
+								"api",
+								"schedule",
+								"5",
+								"5"
+							]
+						},
+						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+					},
+					"response": []
+				},
+				{
+					"name": "get course in schedule Copy",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/Edutrack/api/schedule/teacher/5",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"Edutrack",
+								"api",
+								"schedule",
+								"teacher",
+								"5"
+							]
+						}
+					},
+					"response": []
 				}
 			]
-		},
-		{
-			"name": "Post data",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"pm.test(\"Successful POST request\", function () {",
-							"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-							"});",
-							""
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\n\t\"name\": \"Add your name in the body\"\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "{{base_url}}/info",
-					"host": [
-						"{{base_url}}"
-					],
-					"path": [
-						"info"
-					]
-				},
-				"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
-			},
-			"response": []
 		},
 		{
 			"name": "Update data",
