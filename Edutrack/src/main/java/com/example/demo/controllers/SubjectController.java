@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/subject")
 public class SubjectController {
 
     @Autowired
@@ -39,7 +39,7 @@ public class SubjectController {
         }
     }
 
-    @GetMapping("/subject/{name}")
+    @GetMapping("/{name}")
     public ResponseEntity<SubjectDTO> showOneSubject(@PathVariable("name") String name) {
         try {
             Subject subject = subjectService.findByName(name);
@@ -58,7 +58,7 @@ public class SubjectController {
         }
     }
 
-    @PostMapping("/subject")
+    @PostMapping("/")
     public ResponseEntity<String> saveSubject(@RequestBody SubjectDTO subjectDTO) {
         try {
             Subject subject = new Subject();
@@ -75,7 +75,7 @@ public class SubjectController {
         }
     }
 
-    @DeleteMapping("/subject")
+    @DeleteMapping("/")
     public ResponseEntity<String> deleteSubject(@RequestBody SubjectDTO subjectDTO) {
         try {
             Subject subject = new Subject();

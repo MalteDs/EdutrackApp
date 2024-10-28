@@ -1,3 +1,4 @@
+
 	package com.example.demo.controllers;
 
 	import java.util.List;
@@ -23,6 +24,8 @@
 	import com.example.demo.services.interfaces.UserService;
 	import com.example.demo.model.User;
 
+  @RestController
+  @RequestMapping("/api/schedule")
 	public class ScheduleController {
 		@Autowired
 		ScheduleService scheduleService;
@@ -33,7 +36,7 @@
 		@Autowired
 		UserService userService;
 		
-		@GetMapping("/schedule/teacher/{id}")
+		@GetMapping("/teacher/{id}")
 		public List<ScheduleDTO> shecduleTeacher(@PathVariable("id") Integer id){
 			List<Schedule> schedules=scheduleService.getScheduleByTeacher(id);
 			
@@ -54,7 +57,7 @@
 
 		}
 		
-		@GetMapping("schedule/course/{id}")
+		@GetMapping("course/{id}")
 		public List<ScheduleDTO> scheduleCourse(@PathVariable("id") Integer id){
 			List<Schedule> schedules=scheduleService.getScheduleByCourse(id);
 			
@@ -75,7 +78,7 @@
 		}
 
 
-		@PostMapping("/schedule")
+		@PostMapping("/")
 		public ResponseEntity<String> createSchedule(@RequestBody ScheduleDTO scheduleDTO) {
 			try {
 				Schedule newSchedule = new Schedule();
@@ -107,7 +110,7 @@
 		}
 
 
-		@PutMapping("/schedule/{scheduleID}/teacher")
+		@PutMapping("/{scheduleID}/teacher")
 		public ResponseEntity<String> updateTeacherInSchedule(
 				@PathVariable Integer scheduleID,
 				@RequestParam Integer newTeacherID) {
@@ -128,4 +131,5 @@
 			}
 		}
 	}
+
 

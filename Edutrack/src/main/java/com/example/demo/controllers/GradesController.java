@@ -25,7 +25,7 @@ import com.example.demo.DTO.GradeDTO;
 import com.example.demo.model.User;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/grade")
 public class GradesController{
 	
 	@Autowired
@@ -36,12 +36,12 @@ public class GradesController{
 	SubjectService subjectService;
     
 	
-	@GetMapping("grade/student/subject")
+	@GetMapping("student/subject")
 	public BigDecimal gradeStudenOneSubject(@RequestParam("idS") Integer idS, @RequestParam("idSubject") Integer idSubject) { 
 		return gradeService.findGradeStudentSubject(idS, idSubject);
 	}
 	 
-	@GetMapping("grade/student/{id}")
+	@GetMapping("student/{id}")
 	public List<GradeDTO> allGradesStuden(@PathVariable("id") Integer id) {
 		List<Grade> studentGrades=gradeService.findAllGradeStudent(id);
 		return studentGrades.stream()
