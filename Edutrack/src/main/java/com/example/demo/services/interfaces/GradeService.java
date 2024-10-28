@@ -1,11 +1,13 @@
 package com.example.demo.services.interfaces;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 import com.example.demo.model.Grade;
 
 public interface GradeService {
-	void assignFinalGrade(Grade grade);
-    BigDecimal findGradeByUserId(Integer userId);
-    BigDecimal findGradeByStudent(String studentName);
+	void assigGrade(Grade grade);
+	BigDecimal findGradeStudentSubject(Integer studentId, Integer subjectId);
+	List<Grade> findAllGradeStudent(Integer studentId);
+	void updateGradeStudentSubject(Integer studentId, Integer subjectId, BigDecimal newGrade);
 }
