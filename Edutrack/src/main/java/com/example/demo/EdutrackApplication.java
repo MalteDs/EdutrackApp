@@ -4,7 +4,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-import com.example.demo.configs.SecurityConfig;
+
+import com.example.demo.security.SecurityConfig;
 
 import java.util.logging.Logger;
 @SpringBootApplication

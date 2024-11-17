@@ -1,16 +1,19 @@
-package com.example.demo.configs;
+package com.example.demo.security;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.security.web.authentication.logout.LogoutSuccessHandler;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
@@ -23,11 +26,15 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.core.AuthenticationException;
 
+import com.example.demo.security.JwtFilter;
+
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
 public class SecurityConfig  {
 
+    @Autowired
+    private JwtFilter jwtFilter;
 
     private UserServiceImpl myUserDetailService;
     
@@ -37,14 +44,37 @@ public class SecurityConfig  {
     this.myUserDetailService=myUserDetailService;
     }
     
+    @Bean
+    @Order(1)
+    public SecurityFilterChain apiSecurityFilterChain(HttpSecurity http) throws Exception {
+        http
+            .securityMatcher("/api/**")
+            .csrf(csrf -> csrf.disable())
+            .sessionManagement(session -> 
+                session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .authorizeHttpRequests(authorize -> authorize
+                .requestMatchers("/api/auth/**").permitAll()
+                .requestMatchers("/api/admin/**").hasAuthority("ROLE_ADMINISTRADOR")
+                .requestMatchers("/api/profesor/**").hasAuthority("ROLE_PROFESOR")
+                .requestMatchers("/api/estudiante/**").hasAuthority("ROLE_ESTUDIANTE")
+                .requestMatchers("/api/coordinador/**").hasAuthority("ROLE_COORDINADOR")
+                .anyRequest().authenticated()
+            )
+            .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
+            
+        return http.build();
+    }
+
 
     @Bean
+    @Order(2)
 	SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		http
 			.csrf(c -> c.disable())
 			.authorizeHttpRequests((authorize) -> authorize
 				.requestMatchers("/", "/login",  "/css/**", "/images/**").permitAll()  // acceso público a login, register y recursos estáticos
-				.anyRequest().authenticated()  // Requiere autenticación para las demás rutas
+                // .requestMatchers("/admin/**").hasRole("ADMINISTRADOR")
+                .anyRequest().authenticated()  // Requiere autenticación para las demás rutas
 			)
 			.formLogin((form) -> form
 				.loginPage("/login")
