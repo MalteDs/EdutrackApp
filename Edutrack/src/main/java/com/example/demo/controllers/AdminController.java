@@ -46,7 +46,7 @@ public class AdminController {
 
     // Página para la gestión de roles y permisos
     @GetMapping("/admin/roles")
-    @PreAuthorize("hasRole('MANAGE_USERS')")
+    @PreAuthorize("hasRole('MANAGE_USERS') or hasRole('MANAGE_ROLES')")
     public String listRoles(Model model) {
         List<Role> roles = roleService.getAllRoles();
         List<Permission> permissions = permissionService.showAllPermissions();

@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.access.prepost.PreAuthorize;
+
 
 import com.example.demo.DTO.ScheduleDTO;
 import com.example.demo.model.Course;
@@ -38,100 +40,104 @@ public class ScheduleController {
 	@Autowired
 	UserService userService;
 	
-		@GetMapping("/teacher/{id}")
-		public List<ScheduleDTO> shecduleTeacher(@PathVariable("id") Integer id){
-			List<Schedule> schedules=scheduleService.getScheduleByTeacher(id);
-			
-			return schedules.stream()
-						.map(schedule -> {
-							ScheduleDTO dto = new ScheduleDTO();
-							dto.setStartTime(schedule.getStartTime());
-							dto.setEndTime(schedule.getEndTime());
-							dto.setClassroom(schedule.getClassroom());
-							dto.setDays(schedule.getDays());
-							dto.setCourse(schedule.getCourse().getName()); 
-							dto.setSubject(schedule.getSubject().getName());
-							dto.setUserCourse(schedule.getUserCourse().getName()); 
-							return dto;
-						})
-						.collect(Collectors.toList());
-
-
-		}
+	@GetMapping("/teacher/{id}")
+	@PreAuthorize("hasRole('ASSIGN_TEACHERS_TO_CLASSES')")
+	public List<ScheduleDTO> shecduleTeacher(@PathVariable("id") Integer id){
+		List<Schedule> schedules=scheduleService.getScheduleByTeacher(id);
 		
-		@GetMapping("course/{id}")
-		public List<ScheduleDTO> scheduleCourse(@PathVariable("id") Integer id){
-			List<Schedule> schedules=scheduleService.getScheduleByCourse(id);
-			
-			return schedules.stream()
-						.map(schedule -> {
-							ScheduleDTO dto = new ScheduleDTO();
-							dto.setStartTime(schedule.getStartTime());
-							dto.setEndTime(schedule.getEndTime());
-							dto.setClassroom(schedule.getClassroom());
-							dto.setDays(schedule.getDays());
-							dto.setCourse(schedule.getCourse().getName()); 
-							dto.setSubject(schedule.getSubject().getName());
-							dto.setUserCourse(schedule.getUserCourse().getName()); 
-							return dto;
-						})
-						.collect(Collectors.toList());
-			
-		}
+		return schedules.stream()
+					.map(schedule -> {
+						ScheduleDTO dto = new ScheduleDTO();
+						dto.setStartTime(schedule.getStartTime());
+						dto.setEndTime(schedule.getEndTime());
+						dto.setClassroom(schedule.getClassroom());
+						dto.setDays(schedule.getDays());
+						dto.setCourse(schedule.getCourse().getName()); 
+						dto.setSubject(schedule.getSubject().getName());
+						dto.setUserCourse(schedule.getUserCourse().getName()); 
+						return dto;
+					})
+					.collect(Collectors.toList());
 
 
-		@PostMapping("/")
-		public ResponseEntity<String> createSchedule(@RequestBody ScheduleDTO scheduleDTO) {
-			try {
-				Schedule newSchedule = new Schedule();
-				newSchedule.setStartTime(scheduleDTO.getStartTime());
-				newSchedule.setEndTime(scheduleDTO.getEndTime());
-				newSchedule.setClassroom(scheduleDTO.getClassroom());
-				newSchedule.setDays(scheduleDTO.getDays());
+	}
+	
+	@GetMapping("course/{id}")
+	@PreAuthorize("hasRole('ASSIGN_TEACHERS_TO_CLASSES') or hasRole('ENROLL_STUDENTS')")
+	public List<ScheduleDTO> scheduleCourse(@PathVariable("id") Integer id){
+		List<Schedule> schedules=scheduleService.getScheduleByCourse(id);
+		
+		return schedules.stream()
+					.map(schedule -> {
+						ScheduleDTO dto = new ScheduleDTO();
+						dto.setStartTime(schedule.getStartTime());
+						dto.setEndTime(schedule.getEndTime());
+						dto.setClassroom(schedule.getClassroom());
+						dto.setDays(schedule.getDays());
+						dto.setCourse(schedule.getCourse().getName()); 
+						dto.setSubject(schedule.getSubject().getName());
+						dto.setUserCourse(schedule.getUserCourse().getName()); 
+						return dto;
+					})
+					.collect(Collectors.toList());
+		
+	}
 
-				// Aquí se deben obtener las entidades `Course`, `Subject` y `User` según los datos de `scheduleDTO`
-				Course course = courseService.findByName(scheduleDTO.getCourse());
-				Subject subject = subjectService.findByName(scheduleDTO.getSubject());
-				User teacher = userService.findByUsername(scheduleDTO.getUserCourse());
 
-				if (course == null || subject == null || teacher == null) {
-					return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-										.body("Curso, materia o docente no encontrado");
-				}
+	@PostMapping("/create")
+	@PreAuthorize("hasRole('ASSIGN_TEACHERS_TO_CLASSES')")
+	public ResponseEntity<String> createSchedule(@RequestBody ScheduleDTO scheduleDTO) {
+		try {
+			Schedule newSchedule = new Schedule();
+			newSchedule.setStartTime(scheduleDTO.getStartTime());
+			newSchedule.setEndTime(scheduleDTO.getEndTime());
+			newSchedule.setClassroom(scheduleDTO.getClassroom());
+			newSchedule.setDays(scheduleDTO.getDays());
 
-				newSchedule.setCourse(course);
-				newSchedule.setSubject(subject);
-				newSchedule.setUserCourse(teacher);
+			// Aquí se deben obtener las entidades `Course`, `Subject` y `User` según los datos de `scheduleDTO`
+			Course course = courseService.findByName(scheduleDTO.getCourse());
+			Subject subject = subjectService.findByName(scheduleDTO.getSubject());
+			User teacher = userService.findByUsername(scheduleDTO.getUserCourse());
 
-				scheduleService.createSchedule(newSchedule);
-				return ResponseEntity.status(HttpStatus.CREATED).body("Horario creado exitosamente");
-			} catch (Exception e) {
-				return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-									.body("Error al crear el horario: " + e.getMessage());
+			if (course == null || subject == null || teacher == null) {
+				return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+									.body("Curso, materia o docente no encontrado");
 			}
+
+			newSchedule.setCourse(course);
+			newSchedule.setSubject(subject);
+			newSchedule.setUserCourse(teacher);
+
+			scheduleService.createSchedule(newSchedule);
+			return ResponseEntity.status(HttpStatus.CREATED).body("Horario creado exitosamente");
+		} catch (Exception e) {
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+								.body("Error al crear el horario: " + e.getMessage());
 		}
+	}
 
 
-		@PutMapping("/{scheduleID}/teacher")
-		public ResponseEntity<String> updateTeacherInSchedule(
-				@PathVariable Integer scheduleID,
-				@RequestParam Integer newTeacherID) {
-			try {
-				// Obtener el profesor (User) por el nuevo ID proporcionado
-				User newTeacher = userService.findById(newTeacherID);
-				if (newTeacher == null) {
-					return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-										.body("Profesor no encontrado con ID: " + newTeacherID);
-				}
-
-				// Llamar al servicio para actualizar el profesor en el Schedule
-				scheduleService.setTeacherFromSchedule(scheduleID, newTeacherID);
-				return ResponseEntity.ok("Profesor actualizado exitosamente en el horario.");
-			} catch (Exception e) {
-				return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-									.body("Error al actualizar el profesor en el horario: " + e.getMessage());
+	@PutMapping("/{scheduleID}/teacher")
+	@PreAuthorize("hasRole('ASSIGN_TEACHERS_TO_CLASSES')")
+	public ResponseEntity<String> updateTeacherInSchedule(
+			@PathVariable Integer scheduleID,
+			@RequestParam Integer newTeacherID) {
+		try {
+			// Obtener el profesor (User) por el nuevo ID proporcionado
+			User newTeacher = userService.findById(newTeacherID);
+			if (newTeacher == null) {
+				return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+									.body("Profesor no encontrado con ID: " + newTeacherID);
 			}
+
+			// Llamar al servicio para actualizar el profesor en el Schedule
+			scheduleService.setTeacherFromSchedule(scheduleID, newTeacherID);
+			return ResponseEntity.ok("Profesor actualizado exitosamente en el horario.");
+		} catch (Exception e) {
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+								.body("Error al actualizar el profesor en el horario: " + e.getMessage());
 		}
+	}
 }
 
 

@@ -26,8 +26,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.core.AuthenticationException;
 
-import com.example.demo.security.JwtFilter;
-
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
@@ -60,8 +58,11 @@ public class SecurityConfig  {
                 .requestMatchers("/api/coordinador/**").hasAuthority("ROLE_COORDINADOR")
                 .anyRequest().authenticated()
             )
-            .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
-            
+            .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
+            .exceptionHandling(exceptionHandling -> 
+                exceptionHandling.accessDeniedPage("/error/403")
+            );
+
         return http.build();
     }
 
@@ -72,7 +73,7 @@ public class SecurityConfig  {
 		http
 			.csrf(c -> c.disable())
 			.authorizeHttpRequests((authorize) -> authorize
-				.requestMatchers("/", "/login",  "/css/**", "/images/**").permitAll()  // acceso público a login, register y recursos estáticos
+				.requestMatchers("/", "/index", "/login",  "/css/**", "/images/**", "/error/**").permitAll()  // acceso público a login, register y recursos estáticos
                 // .requestMatchers("/admin/**").hasRole("ADMINISTRADOR")
                 .anyRequest().authenticated()  // Requiere autenticación para las demás rutas
 			)
@@ -98,6 +99,9 @@ public class SecurityConfig  {
                         return buildUrlWithForwardedHeaders(request, loginUrl);
                     }
                 })
+            )
+            .exceptionHandling(exceptionHandling -> 
+                exceptionHandling.accessDeniedPage("/error/403")
             );
 			// .requiresChannel()  // Requiere HTTPS para todas las rutas
 			// .anyRequest().requiresSecure();  // Requiere que las peticiones sean hechas sobre HTTPS

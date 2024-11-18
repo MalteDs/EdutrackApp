@@ -5,6 +5,7 @@ import com.example.demo.model.Course;
 import com.example.demo.services.interfaces.CourseService;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,6 +18,7 @@ public class CourseController {
     private CourseService courseService;
 
     @PostMapping("/course")
+    @PreAuthorize("hasRole('Coordinador') or hasRole('Profesor') or hasRole('Asistente') or hasRole ('COURSE_ENROLLABLE') or hasRole('Administrador')")
     public ResponseEntity<String> saveCourse(@RequestBody CourseDTO courseDTO) {
         try {
             Course course = new Course();
@@ -32,6 +34,7 @@ public class CourseController {
     }
 
     @GetMapping("/course/{name}")
+    @PreAuthorize("hasRole('Coordinador') or hasRole('Profesor') or hasRole('Asistente') or hasRole ('COURSE_ENROLLABLE') or hasRole('Administrador')")
     public ResponseEntity<CourseDTO> getCourseByName(@PathVariable("name") String name) {
         try {
             Course course = courseService.findByName(name);

@@ -6,6 +6,7 @@ import com.example.demo.model.Permission;
 import com.example.demo.services.interfaces.PermissionService;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -21,6 +22,7 @@ public class PermissionController {
     private PermissionService permissionService;
 
     @GetMapping("/permissions")
+    @PreAuthorize("hasRole('MANAGE_PERMISSIONS')")
     public List<PermissionDTO> getAllPermissions() {
         List<Permission> permissions = permissionService.showAllPermissions();
         return permissions.stream()
@@ -35,6 +37,7 @@ public class PermissionController {
     }
 
     @GetMapping("/permissions/{name}")
+    @PreAuthorize("hasRole('MANAGE_PERMISSIONS')")
     public ResponseEntity<PermissionDTO> getPermissionByName(@PathVariable("name") String name) {
         Permission permission = permissionService.findByName(name);
         if (permission == null) {
@@ -50,6 +53,7 @@ public class PermissionController {
     }
 
     @PostMapping("/permission")
+    @PreAuthorize("hasRole('MANAGE_PERMISSIONS')")
     public ResponseEntity<String> createPermission(@RequestBody PermissionDTO permissionDTO) {
         try {
             Permission permission = new Permission();
@@ -65,6 +69,7 @@ public class PermissionController {
     }
 
     @PutMapping("/permission/{id}")
+    @PreAuthorize("hasRole('MANAGE_PERMISSIONS')")
     public ResponseEntity<String> updatePermission(@PathVariable("id") Integer id, @RequestBody PermissionDTO permissionDTO) {
         Permission existingPermission = permissionService.findById(id);
         if (existingPermission == null) {
@@ -79,6 +84,7 @@ public class PermissionController {
     }
 
     @DeleteMapping("/permission/{id}")
+    @PreAuthorize("hasRole('MANAGE_PERMISSIONS')")
     public ResponseEntity<String> deletePermission(@PathVariable("id") Integer id) {
         Permission permission = permissionService.findById(id);
         if (permission == null) {

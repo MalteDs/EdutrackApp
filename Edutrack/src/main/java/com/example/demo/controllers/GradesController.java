@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -37,11 +38,13 @@ public class GradesController{
     
 	
 	@GetMapping("student/subject")
+	@PreAuthorize("hasRole('GRADE_ASSIGMENT') or #idS == authentication.principal.id")
 	public BigDecimal gradeStudenOneSubject(@RequestParam("idS") Integer idS, @RequestParam("idSubject") Integer idSubject) { 
 		return gradeService.findGradeStudentSubject(idS, idSubject);
 	}
 	 
 	@GetMapping("student/{id}")
+	@PreAuthorize("hasRole('GRADE_ASSIGNMENT') or #id == authentication.principal.id")
 	public List<GradeDTO> allGradesStuden(@PathVariable("id") Integer id) {
 		List<Grade> studentGrades=gradeService.findAllGradeStudent(id);
 		return studentGrades.stream()
@@ -59,6 +62,7 @@ public class GradesController{
 	}
 
 	@PutMapping("grade/student/{studentId}/subject/{subjectId}")
+	@PreAuthorize("hasRole('GRADE_ASSIGNMENT')")
 	public ResponseEntity<String> updateGradeStudentSubject(
 			@PathVariable Integer studentId,
 			@PathVariable Integer subjectId,
@@ -83,6 +87,7 @@ public class GradesController{
 	}
 
 	@PostMapping("grade")
+	@PreAuthorize("hasRole('GRADE_ASSIGNMENT')")
     public ResponseEntity<String> createGrade(@RequestBody GradeDTO gradeDTO) {
         // Buscamos al estudiante y la materia por sus nombres
         User student = userService.findByUsername(gradeDTO.getStudent());

@@ -5,6 +5,7 @@ import com.example.demo.model.Subject;
 import com.example.demo.services.interfaces.SubjectService;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,6 +21,7 @@ public class SubjectController {
     private SubjectService subjectService;
 
     @GetMapping("/subjects")
+    @PreAuthorize("hasRole('ENROLL_STUDENTS') or hasRole('ASSIGN_TEACHERS_TO_CLASSES')")
     public ResponseEntity<List<SubjectDTO>> showSubjects() {
         try {
             List<SubjectDTO> subjects = subjectService.showAllSubjects().stream()
@@ -40,6 +42,7 @@ public class SubjectController {
     }
 
     @GetMapping("/{name}")
+    @PreAuthorize("hasRole('ENROLL_STUDENTS') or hasRole('ASSIGN_TEACHERS_TO_CLASSES')")
     public ResponseEntity<SubjectDTO> showOneSubject(@PathVariable("name") String name) {
         try {
             Subject subject = subjectService.findByName(name);
@@ -59,6 +62,7 @@ public class SubjectController {
     }
 
     @PostMapping("/")
+    @PreAuthorize("hasRole('ASSIGN_TEACHERS_TO_CLASSES')")
     public ResponseEntity<String> saveSubject(@RequestBody SubjectDTO subjectDTO) {
         try {
             Subject subject = new Subject();
@@ -76,6 +80,7 @@ public class SubjectController {
     }
 
     @DeleteMapping("/")
+    @PreAuthorize("hasRole('ASSIGN_TEACHERS_TO_CLASSES')")
     public ResponseEntity<String> deleteSubject(@RequestBody SubjectDTO subjectDTO) {
         try {
             Subject subject = new Subject();
