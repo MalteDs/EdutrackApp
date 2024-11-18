@@ -57,6 +57,7 @@ public class UserRoleController {
 
     // Eliminar un rol de un usuario
     @PostMapping("/remove-role/{userId}/{roleId}")
+    @PreAuthorize("hasRole('MANAGE_USERS') or hasRole('MANAGE_ROLES')")
     public String deleteRole(
             @PathVariable("userId") Integer userId,  // Cambiado a Integer
             @PathVariable("roleId") Integer roleId,  // Cambiado a Integer
