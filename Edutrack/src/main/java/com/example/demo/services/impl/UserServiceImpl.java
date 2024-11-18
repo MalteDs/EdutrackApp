@@ -62,6 +62,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     public List<User> getAllUsers() {
         return userRepository.findAll();
     }
+    
     public List<User> findAllUsers() {
         return userRepository.findAll(); // Asegúrate de que userRepository tenga este método
     }
@@ -70,7 +71,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 	@Override
 	public void UpdateUser (String username, User updatedUser) {
 
-    User existingUser = findByUsername(username);
+        User existingUser = findByUsername(username);
 		if (existingUser != null) {
 
 			existingUser.setName(updatedUser.getName());
